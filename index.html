@@ -1355,6 +1355,61 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 @media (max-width:640px){.rs-btn-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:430px){.start-more .field-row{grid-template-columns:1fr}}
 
+
+/* ═══════════ v10.4-off: 학급 정보 · 학생용 QR · 서버 없음 배지 · 새 입장 화면 ═══════════ */
+.class-badge-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.class-badge{display:inline-flex;align-items:center;gap:6px;background:var(--teal-soft);color:var(--teal-deep);border:1px solid #bfdedd;border-radius:999px;padding:8px 14px;font-weight:900;font-size:15px;line-height:1.25}
+.start-fields .field{margin:0 0 9px}
+.start-fields .field>span{display:block;font-size:12.5px;font-weight:800;color:var(--quiet);margin-bottom:4px}
+.start-fields input,.start-fields select{width:100%;min-height:48px;font-size:16px;border-radius:12px}
+.start-card .start-fields .start-row-3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-bottom:9px}
+.start-fields.qr-locked .start-row-3{grid-template-columns:1fr}
+.start-fields.qr-locked #fieldNum input{font-size:21px;font-weight:800;min-height:56px;text-align:center}
+.start-fields .start-name-field{margin-bottom:6px}
+.server-badge-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.server-badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;background:var(--fill);color:var(--quiet);border:1px solid var(--line);line-height:1.4}
+.server-badge.local{background:var(--teal-soft);color:var(--teal-deep);border-color:#bfdedd}
+.server-badge.sheet{background:var(--gold-soft);color:var(--gold-ink);border-color:#ead7a6}
+.classinfo-grid{display:grid;grid-template-columns:1.5fr .8fr .8fr;gap:8px;margin:8px 0}
+.classinfo-grid .field{margin:0}
+.qr-wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:10px}
+.qr-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.qr-box svg{display:block;width:168px;height:168px}
+.qr-url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;background:var(--fill);border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.5}
+.app-version{text-align:center;font-size:12px;color:var(--faint);margin:14px 0 4px}
+.app-version b{color:var(--teal-deep)}
+@media (max-width:560px){
+  .start-wrap{padding-top:10px}
+  .start-hero{padding:2px 0 8px}
+  .start-hero .hero-badge{font-size:11px;padding:4px 10px}
+  .hero-title{font-size:30px;margin:6px 0 4px}
+  .hero-sub{font-size:12.5px;line-height:1.45;margin:2px 0 0}
+  .hero-art{flex-direction:row;justify-content:center;gap:8px;margin-top:8px}
+  .hero-art img{width:72px;height:72px;border-radius:16px}
+  .speech{font-size:12.5px;padding:6px 12px;border-radius:14px;max-width:220px;text-align:left}
+  .speech b{font-size:1.05em}
+  .speech::before{display:none}
+  .teacher-entry{margin-bottom:6px}
+  .teacher-entry-btn{min-height:38px;padding:0 14px;font-size:13px}
+  .start-card{padding:14px}
+  .start-card .card-title{font-size:17px}
+  .start-lead{margin:-2px 0 8px;font-size:12px}
+  .saved-login{margin-bottom:6px}
+  .start-fields input,.start-fields select{min-height:42px;font-size:15px}
+  .start-fields .field{margin-bottom:6px}
+  .start-card .start-fields .start-row-3{margin-bottom:6px}
+  .server-badge-row{margin:4px 0 8px}
+  .start-card #btnStart{min-height:48px;font-size:16.5px}
+}
+@media (max-width:430px){
+  .start-fields .start-row-3{gap:6px}
+  .start-fields .field>span{font-size:12px}
+  .classinfo-grid{grid-template-columns:1.4fr .8fr .8fr;gap:6px}
+  .qr-box svg{width:140px;height:140px}
+}
+@media print{
+  .qr-print-sheet{width:210mm;min-height:290mm;display:flex;flex-direction:column;align-items:center;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -1365,6 +1420,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
     <div class="start-wrap">
       <header class="start-hero">
         <span class="hero-badge">👑 초등 1~6학년 · 국립국어원 기준</span>
+        <span class="hero-badge">💾 배포용 v10.4-off · 서버 없음</span>
         <h1 class="hero-title">세종대왕의<br><em>우리말 맞춤법</em></h1>
         <p class="hero-sub">세종대왕이 알려 주는 자주 틀리는 우리말!<br>단어장 · 퀴즈 · 오답 단어장으로 정복해요.</p>
         <div class="hero-art">
@@ -1382,8 +1438,8 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 
       <div class="start-grid">
         <section class="card start-card" id="startCard">
-          <h2 class="card-title">👋 이름만 쓰고 바로 시작!</h2>
-          <p class="muted start-lead">로그인 없이 <b>내 이름</b>만 넣고 버튼을 누르면 돼요. 학년·번호는 보통 그대로 두면 알아서 맞춰요.</p>
+          <h2 class="card-title">👋 인적 사항을 쓰고 바로 시작!</h2>
+          <p class="muted start-lead"><b>학교 이름 · 학년 · 반 · 번호 · 이름</b>을 넣고 <b>입장하기</b>를 누르면 돼요. 선생님이 알려 준 <b>QR</b>로 들어오면 학교·학년·반은 저절로 채워져요.</p>
           <div class="saved-login" id="savedLoginBox" hidden>
             <div class="sl-head"><span class="sl-ico" aria-hidden="true">👋</span><span id="savedLoginLabel"></span></div>
             <div class="sl-btns">
@@ -1391,31 +1447,43 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
               <button class="btn ghost small" id="btnForgetLogin" type="button">지우기</button>
             </div>
           </div>
-          <label class="field start-name-field"><span>내 이름</span>
-            <input id="inName" type="text" maxlength="12" placeholder="예: 김민수" autocomplete="off" aria-label="내 이름">
-          </label>
+          <div class="class-badge-row" id="classBadgeRow" hidden>
+            <span class="class-badge" id="classBadgeText">🏫</span>
+            <button class="btn tiny ghost" id="btnEditClassInfo" type="button">바꾸기</button>
+          </div>
+          <div class="start-fields" id="startInfoFields">
+            <label class="field" id="fieldSchool"><span>학교 이름</span>
+              <input id="inSchool" type="text" maxlength="30" placeholder="예: 전주부설초" autocomplete="off" aria-label="학교 이름">
+            </label>
+            <div class="field-row start-row-3">
+              <label class="field" id="fieldGrade"><span>학년</span>
+                <select id="inGradeStart" aria-label="학년">
+                  <option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option>
+                  <option value="4">4학년</option><option value="5">5학년</option><option value="6">6학년</option>
+                </select>
+              </label>
+              <label class="field" id="fieldClassNum"><span>반</span>
+                <input id="inClassNum" type="text" maxlength="4" placeholder="예: 1" autocomplete="off" aria-label="반">
+              </label>
+              <label class="field" id="fieldNum"><span>번호</span>
+                <input id="inNum" type="text" inputmode="numeric" maxlength="3" placeholder="예: 5" autocomplete="off" aria-label="번호">
+              </label>
+            </div>
+            <label class="field start-name-field" id="fieldName"><span>이름</span>
+              <input id="inName" type="text" maxlength="12" placeholder="예: 김민수" autocomplete="off" aria-label="이름">
+            </label>
+          </div>
+          <div class="server-badge-row">
+            <span class="server-badge local">💾 이 기기 저장 · 서버 없음</span>
+            <span class="server-badge sheet">📗 구글 시트 연결 가능</span>
+          </div>
           <button class="btn primary big" id="btnStart" type="button">입장하기 →</button>
           <div id="startErr" class="err-msg" role="alert"></div>
-          <details class="start-more" id="startMore">
-            <summary>학년 · 번호 · 반 코드 바꾸기 (선택)</summary>
-            <div class="field">
-              <span>학년 <small class="muted">(안 고르면 명단의 학년, 없으면 2학년)</small></span>
-              <div id="gradeChipsStart" class="chip-row"></div>
-            </div>
-            <div class="field-row">
-              <label class="field"><span>학급 번호 (선택)</span>
-                <input id="inNum" type="text" inputmode="numeric" maxlength="3" placeholder="예: 5" autocomplete="off">
-              </label>
-              <label class="field" id="classCodeField"><span>반 코드</span>
-                <input id="inClassCode" type="text" inputmode="numeric" maxlength="4" placeholder="예: 2121" autocomplete="off" aria-label="반 코드">
-              </label>
-            </div>
-            <p class="muted class-hint">같은 이름 친구가 있으면 번호까지 넣어 구별해요. 반 코드는 선생님이 바꾼 경우에만 고쳐요.</p>
-          </details>
           <label class="remember-row" for="chkRemember">
             <input type="checkbox" id="chkRemember">
             <span class="rm-text"><b>학생 기록하기</b><small>다음에 이 기기에서 바로 로그인할 수 있어요</small></span>
           </label>
+          <div class="app-version">세종대왕의 우리말 맞춤법 <b>v10.4-off</b> · 배포용 · 서버 없음</div>
         </section>
 
       </div>
@@ -1441,7 +1509,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <div class="tab-title-row">
             <h2>🏆 우리반 현황</h2>
           </div>
-          <p class="tab-sub">조선시대 과거시험처럼 1등은 <b>장원</b>·2등은 <b>방안</b>·3등은 <b>탐화</b> 단상에 올라요. 우리 반 친구들의 맞춤법 순위를 한눈에 봐요. 친구들이 문제를 풀면 점수가 실시간으로 모여요!</p>
+          <p class="tab-sub">조선시대 과거시험처럼 1등은 <b>장원</b>·2등은 <b>방안</b>·3등은 <b>탐화</b> 단상에 올라요. 우리 반 친구들의 맞춤법 순위를 한눈에 봐요. 친구들이 문제를 풀면 점수가 이 기기에 차곡차곡 쌓여요. (이 기기 저장 · 서버 없음)</p>
         </div>
         <div class="card podium-card" id="podiumCard"></div>
         <div class="card rank-card" id="rankCard"></div>
@@ -1551,7 +1619,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 
         <div class="card setup-card" id="classEntryCard">
           <h3 class="ts-title">🏫 우리말 과거시험</h3>
-          <p class="muted">선생님이 알려 준 <b>4자리 시험 코드</b>를 넣으면 우리 반 모두 같은 문제·순서로 함께 응시해요. 제출하면 선생님 대시보드에 자동으로 모여요.</p>
+          <p class="muted">선생님이 알려 준 <b>4자리 시험 코드</b>를 넣으면 같은 문제·순서로 응시해요. 제출하면 이 기기의 교사 대시보드에 저장돼요. (이 기기 저장 · 서버 없음)</p>
           <div class="code-row">
             <input id="inExamCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="우리말 과거시험 코드 4자리" autocomplete="off">
             <button class="btn primary" id="btnEnterExamCode" type="button">입장</button>
@@ -1592,7 +1660,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
         </div>
         <div class="card exam-tab-card">
           <h3 class="ts-title">🏫 시험 코드로 입장</h3>
-          <p class="muted">선생님이 칠판이나 TV에 띄워 준 4자리 시험 코드를 넣어 주세요. 우리 반 모두 같은 문제·순서로 함께 응시해요.</p>
+          <p class="muted">선생님이 이 기기에서 만든 시험의 4자리 시험 코드를 넣어 주세요. 같은 문제·순서로 응시해요. (이 기기 저장 · 서버 없음)</p>
           <div class="code-row">
             <input id="examTabCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="우리말 과거시험 코드 4자리" autocomplete="off">
             <button class="btn primary" id="examTabGo" type="button">입장</button>
@@ -1655,7 +1723,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <!-- 교사: 기록 -->
           <div id="ts-records" class="ts-pane">
             <div class="sync-bar" id="recSyncBar">
-              <div id="recSyncStatus" class="sync-status">☁ 실시간 동기화 확인 중…</div>
+              <div id="recSyncStatus" class="sync-status local">💾 이 기기 저장 · 서버 없음 · 📗 구글 시트 연결 가능</div>
               <div class="sync-actions">
                 <button class="btn small ghost" id="btnRecRefresh" type="button">🔄 새로고침</button>
                 <button class="btn small teal" id="btnBulkRoster" type="button">📋 학생 명단 일괄 등록</button>
@@ -1779,7 +1847,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
           <div id="ts-leveltest" class="ts-pane" hidden>
             <div class="card lt-teacher-card">
               <h3 class="ts-title">🌟 실력테스트 구성</h3>
-              <p class="muted">학생이 첫 로그인 팝업이나 <b>퀴즈 → 🌟 실력 테스트</b>에서 응시하는 문항 세트를 교사가 직접 구성해요. 문항을 담지 않으면 기본 24문항(1~6학년 각 4문항 랜덤)으로 운영돼요. <b>교사가 고른 세트는 Firebase에 자동 저장(동기화)</b>되어 같은 반 아이들 패드에도 똑같이 떠요. <b>기본 24문항으로 복원</b>하면 저장된 세트도 지워져요.</p>
+              <p class="muted">학생이 첫 로그인 팝업이나 <b>퀴즈 → 🌟 실력 테스트</b>에서 응시하는 문항 세트를 교사가 직접 구성해요. 문항을 담지 않으면 기본 24문항(1~6학년 각 4문항 랜덤)으로 운영돼요. <b>교사가 고른 세트는 이 기기에 자동 저장</b>되어 이 기기로 응시하는 아이들 모두에게 똑같이 떠요. <b>기본 24문항으로 복원</b>하면 저장된 세트도 지워져요.</p>
               <div id="ltSummary" class="bank-summary"></div>
               <div id="ltCurrentHead" class="ltc-head"></div>
               <div id="ltGradeDist" class="ltc-dist"></div>
@@ -1855,14 +1923,44 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 
           <!-- 교사: 설정 -->
           <div id="ts-settings" class="ts-pane" hidden>
-            <div class="card settings-card" id="classCodeCard">
-              <h3>🏫 반 코드</h3>
-              <p class="muted">학생이 <b>로그인</b>할 때 넣는 반 코드예요. 기본값은 <b>2121</b>이고, 여기서 바꿀 수 있어요. 같은 반 학생의 학습·시험 기록이 이 코드로 묶여요.</p>
-              <div class="inline-row">
-                <input id="classCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="예: 2121" aria-label="반 코드">
-                <button class="btn teal" id="btnSaveClassCode" type="button">반 코드 저장</button>
+            <div class="card settings-card" id="classInfoCard">
+              <h3>🏫 학급 정보 &amp; 학생용 QR 만들기</h3>
+              <div class="server-badge-row">
+                <span class="server-badge local">💾 이 기기 저장 · 서버 없음</span>
+                <span class="server-badge sheet">📗 구글 시트 연결 가능</span>
               </div>
-              <div id="classCodeStatus" class="muted"></div>
+              <p class="muted">학교 이름 · 학년 · 반을 넣으면 학생용 주소와 <b>QR 코드</b>가 바로 만들어져요. 학생은 QR을 찍고 <b>번호 · 이름</b>만 넣으면 입장해요. <b>구글 시트 주소·토큰은 QR에 절대 넣지 않아요.</b></p>
+              <div class="classinfo-grid">
+                <label class="field"><span>학교 이름</span>
+                  <input id="ciSchool" type="text" maxlength="30" placeholder="예: 전주부설초" autocomplete="off" aria-label="학급 학교 이름">
+                </label>
+                <label class="field"><span>학년</span>
+                  <select id="ciGrade" aria-label="학급 학년">
+                    <option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option>
+                    <option value="4">4학년</option><option value="5">5학년</option><option value="6">6학년</option>
+                  </select>
+                </label>
+                <label class="field"><span>반</span>
+                  <input id="ciClassNum" type="text" maxlength="4" placeholder="예: 1" autocomplete="off" aria-label="학급 반">
+                </label>
+              </div>
+              <div class="inline-row">
+                <button class="btn teal" id="btnSaveClassInfo" type="button">🏫 학급 정보 저장</button>
+              </div>
+              <div id="classInfoStatus" class="muted"></div>
+              <div id="qrPanel" hidden>
+                <div class="qr-wrap">
+                  <div class="qr-box" id="qrBox"></div>
+                  <div style="flex:1;min-width:190px">
+                    <div class="muted" id="qrCaption"></div>
+                    <div class="qr-url" id="qrUrlText"></div>
+                    <div class="inline-row" style="margin-top:8px">
+                      <button class="btn small ghost" id="btnCopyStudentUrl" type="button">📋 주소 복사</button>
+                      <button class="btn small primary" id="btnQrBig" type="button">🔍 QR 크게 보기 / 인쇄</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="card settings-card">
               <h3>🆔 교사용 아이디 바꾸기</h3>
@@ -1886,16 +1984,6 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
               <p class="muted">이미 제출한 학생이 같은 시험에 다시 응시할 수 있게 할지 정해요. 허용하면 확인 모달을 거쳐 다시 응시하고, 이전 결과도 함께 남아요.</p>
               <label class="inline-check"><input type="checkbox" id="setAllowRetake"> <span>재응시 허용</span></label>
               <div id="allowRetakeStatus" class="muted"></div>
-            </div>
-            <div class="card settings-card">
-              <h3>☁ Firebase RTDB 주소 (기본 자동 연동 내장)</h3>
-              <p class="muted">교실 패드 20대가 <b>실시간으로 같은 시험을 보고 제출 결과를 모으게</b> 하기 위해 <b>기본 자동 연동 주소가 내장되어 있어요</b>. 아이들 패드는 주소 입력 없이 열자마자 자동으로 연동돼요. 교사가 다른 주소로 바꾸면 그 주소를 사용하고, 주소를 비우고 저장하면 내장 주소로 돌아와요. 인터넷이 막힌 곳에서는 자동으로 이 기기 모드로 조용히 동작해요.</p>
-              <div class="inline-row">
-                <input id="fbUrl" type="text" placeholder="기본 내장 주소 사용 중" autocomplete="off" aria-label="Firebase RTDB 주소">
-                <button class="btn teal" id="btnSaveFb" type="button">저장</button>
-              </div>
-              <div id="fbStatus" class="muted"></div>
-              <div id="fbRulesHint" class="muted"></div>
             </div>
             <div class="card settings-card gsheet-card" id="gsheetCard">
               <h3>📗 구글 스프레드시트 연동</h3>
@@ -1933,6 +2021,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
                 <label class="btn ghost file-btn">⬆ JSON 백업 복원<input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
               </div>
             </div>
+            <div class="app-version">세종대왕의 우리말 맞춤법 <b>v10.4-off</b> · 배포용 · 서버 없음 · 💾 이 기기 저장 / 📗 구글 시트 연결 가능</div>
             <div class="card settings-card danger-zone">
               <h3>🧹 기록 초기화</h3>
               <p class="muted">‘학습 기록 초기화’는 기록·오답·통계·시험 결과만 지워요(학생 명단·설정·시험지는 남아요). ‘전체 데이터 초기화’는 모든 것을 처음 상태로 되돌려요.</p>
@@ -1989,7 +2078,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
  * ═══════════════════════════════════════════════════════════════════════════
  */
 
-var SECRET_TOKEN = '';       // 예: 'sjsheet-2121-secret' — 비워 두면 토큰 검사 안 함
+var SECRET_TOKEN = '';       // 예: 'sjsheet-my-class-secret' — 비워 두면 토큰 검사 안 함
 var SPREADSHEET_ID = '';     // 비워 두면 이 스크립트가 붙어 있는 구글 시트를 사용해요
 
 var APP_NAME = 'sejong-spelling';
@@ -1998,8 +2087,8 @@ var SHEET_NAMES = ['이번 판 요약', '학생별 기록', '자주 틀린 단�
 
 /** 시트를 처음 만들 때 넣는 머리글. 앱이 headers 를 보내 주면 그 머리글을 먼저 써요. */
 var DEFAULT_HEADERS = {
-  '이번 판 요약': ['판 ID', '판 이름', '종류', '시험 코드', '반 코드', '판 일시', '참여 학생', '평균 점수', '최고 점수', '최고 학생', '가장 많이 틀린 낱말', '저장 시각'],
-  '학생별 기록': ['판 ID', '판 이름', '순위', '이름', '번호', '학년', '맞힌 문항', '전체 문항', '정답률(%)', '힌트', '틀린 낱말', '시각', '비고', '저장 시각'],
+  '이번 판 요약': ['판 ID', '판 이름', '종류', '시험 코드', '학교', '학년', '반', '판 일시', '참여 학생', '평균 점수', '최고 점수', '최고 학생', '가장 많이 틀린 낱말', '저장 시각'],
+  '학생별 기록': ['판 ID', '판 이름', '순위', '학교', '학년', '반', '번호', '이름', '맞힌 문항', '전체 문항', '정답률(%)', '힌트', '틀린 낱말', '시각', '비고', '저장 시각'],
   '자주 틀린 단어': ['판 ID', '판 이름', '순위', '바른 낱말', '자주 쓴 오답', '틀린 형태들', '틀린 횟수', '틀린 학생 수', '틀린 학생', '저장 시각']
 };
 
@@ -2199,6 +2288,212 @@ function testPing() {
 </script>
 
 <script>
+/* v10.4-off: 외부 CDN 없이 동작하는 순수 JS QR 코드 생성기 (byte mode · ECC M/L · 버전 1~15) */
+/* Minimal self-contained QR Code encoder (byte mode, ECC level M/L, versions 1-15, auto M→L fallback).
+   API: QR.svg(text, {ecl:'M'|'L', quiet:4, dark:'#111'}) -> SVG string
+   QR.encode returns {size, modules, version, ecl} */
+(function (global) {
+  'use strict';
+  var ECC_FMT = { L: 1, M: 0, Q: 3, H: 2 };
+  var MAX_VER = 15;
+  // [ecCodewordsPerBlock, [[blockCount, dataCodewords], ...]] — Version 1~15 (M, L)
+  var RS = {
+    M: { 1: [10, [[1, 16]]], 2: [16, [[1, 28]]], 3: [26, [[1, 44]]], 4: [18, [[2, 32]]], 5: [24, [[2, 43]]],
+      6: [16, [[4, 27]]], 7: [18, [[4, 31]]], 8: [22, [[2, 38], [2, 39]]], 9: [22, [[3, 36], [2, 37]]], 10: [26, [[4, 43], [1, 44]]],
+      11: [30, [[1, 50], [4, 51]]], 12: [22, [[6, 36], [2, 37]]], 13: [22, [[8, 37], [1, 38]]], 14: [24, [[4, 40], [5, 41]]], 15: [24, [[5, 41], [5, 42]]] },
+    L: { 1: [7, [[1, 19]]], 2: [10, [[1, 34]]], 3: [15, [[1, 55]]], 4: [20, [[1, 80]]], 5: [26, [[1, 108]]],
+      6: [18, [[2, 68]]], 7: [20, [[2, 78]]], 8: [24, [[2, 97]]], 9: [30, [[2, 116]]], 10: [18, [[2, 68], [2, 69]]],
+      11: [20, [[4, 81]]], 12: [24, [[2, 92], [2, 93]]], 13: [26, [[4, 107]]], 14: [30, [[1, 66], [5, 67]]], 15: [22, [[5, 87], [1, 88]]] }
+  };
+  var ALIGN = { 1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50],
+    11: [6, 30, 54], 12: [6, 32, 58], 13: [6, 34, 62], 14: [6, 26, 46, 66], 15: [6, 26, 48, 70] };
+
+  // GF(256) tables, primitive polynomial 0x11D
+  var EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+  function mul(a, b) { return (a && b) ? EXP[LOG[a] + LOG[b]] : 0; }
+  function rsPoly(deg) {
+    var g = [1];
+    for (var i = 0; i < deg; i++) {
+      var ng = new Array(g.length + 1).fill(0);
+      for (var j = 0; j < g.length; j++) { ng[j] ^= mul(g[j], 1); ng[j + 1] ^= mul(g[j], EXP[i]); }
+      g = ng;
+    }
+    return g;
+  }
+  function rsRem(data, deg) {
+    var g = rsPoly(deg), rem = new Uint8Array(deg);
+    for (var i = 0; i < data.length; i++) {
+      var f = data[i] ^ rem[0];
+      rem.copyWithin(0, 1); rem[deg - 1] = 0;
+      for (var j = 0; j < deg; j++) rem[j] ^= mul(g[j + 1], f);
+    }
+    return rem;
+  }
+  function utf8(str) {
+    if (typeof TextEncoder !== 'undefined') return Array.from(new TextEncoder().encode(str));
+    var out = []; for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); if (c < 128) out.push(c); else if (c < 2048) { out.push(192 | c >> 6, 128 | c & 63); } else { out.push(224 | c >> 12, 128 | c >> 6 & 63, 128 | c & 63); } } return out;
+  }
+  function getBit(x, i) { return ((x >>> i) & 1) !== 0; }
+
+  function fits(ecl, v, byteLen) {
+    var tbl = RS[ecl][v]; var dataCw = 0; tbl[1].forEach(function (b) { dataCw += b[0] * b[1]; });
+    var cciBits = v < 10 ? 8 : 16;
+    return 4 + cciBits + byteLen * 8 <= dataCw * 8;
+  }
+  function choose(text, ecl) {
+    var bytes = utf8(text), order = [ecl || 'M'];
+    if (order[0] !== 'L') order.push('L');
+    for (var oi = 0; oi < order.length; oi++) {
+      var e = order[oi];
+      for (var v = 1; v <= MAX_VER; v++) if (fits(e, v, bytes.length)) return { ver: v, ecl: e, bytes: bytes };
+    }
+    throw new Error('QR: text too long');
+  }
+  function encode(text, ecl) {
+    ecl = ecl || 'M';
+    var pick = choose(text, ecl), bytes = pick.bytes, ver = pick.ver; ecl = pick.ecl;
+    var tbl = RS[ecl][ver];
+    var ecPer = tbl[0], groups = tbl[1], dataCw = 0; groups.forEach(function (b) { dataCw += b[0] * b[1]; });
+    // bit stream
+    var bits = [];
+    function pushBits(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    pushBits(4, 4);
+    pushBits(bytes.length, ver < 10 ? 8 : 16);
+    bytes.forEach(function (b) { pushBits(b, 8); });
+    var cap = dataCw * 8;
+    for (var t = 0; t < 4 && bits.length < cap; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var cw = [];
+    for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; cw.push(b); }
+    var pad = [0xEC, 0x11], pi = 0;
+    while (cw.length < dataCw) cw.push(pad[pi++ % 2]);
+    // split blocks
+    var blocks = [], idx = 0;
+    groups.forEach(function (g) {
+      for (var c = 0; c < g[0]; c++) { var d = cw.slice(idx, idx + g[1]); idx += g[1]; blocks.push({ data: d, ecc: Array.from(rsRem(d, ecPer)) }); }
+    });
+    var out = [];
+    var maxD = Math.max.apply(null, blocks.map(function (b) { return b.data.length; }));
+    for (var j = 0; j < maxD; j++) blocks.forEach(function (b) { if (j < b.data.length) out.push(b.data[j]); });
+    for (var e = 0; e < ecPer; e++) blocks.forEach(function (b) { out.push(b.ecc[e]); });
+
+    var size = 17 + 4 * ver;
+    var modules = [], fn = [];
+    for (var y = 0; y < size; y++) { modules.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+    function setFn(x, y, dark) { if (x < 0 || y < 0 || x >= size || y >= size) return; modules[y][x] = !!dark; fn[y][x] = true; }
+    // finders
+    [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (c) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var dist = Math.max(Math.abs(dx), Math.abs(dy));
+        setFn(c[0] + dx, c[1] + dy, dist !== 2 && dist !== 4);
+      }
+    });
+    // timing
+    for (var i2 = 0; i2 < size; i2++) { if (!fn[6][i2]) setFn(i2, 6, i2 % 2 === 0); if (!fn[i2][6]) setFn(6, i2, i2 % 2 === 0); }
+    // alignment
+    var ac = ALIGN[ver];
+    for (var ai = 0; ai < ac.length; ai++) for (var aj = 0; aj < ac.length; aj++) {
+      var ax = ac[ai], ay = ac[aj];
+      if ((ax <= 8 && ay <= 8) || (ax >= size - 9 && ay <= 8) || (ax <= 8 && ay >= size - 9)) continue;
+      for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++) setFn(ax + dx2, ay + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+    }
+    // reserve format areas
+    for (var f = 0; f < 9; f++) { if (f !== 6) { setFn(8, f, false); setFn(f, 8, false); } }
+    for (var f2 = 0; f2 < 8; f2++) { setFn(size - 1 - f2, 8, false); setFn(8, size - 1 - f2, false); }
+    setFn(8, size - 8, true);
+    // version info
+    if (ver >= 7) {
+      var rem = ver;
+      for (var r = 0; r < 12; r++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      var vbits = (ver << 12) | rem;
+      for (var vb = 0; vb < 18; vb++) {
+        var bit = getBit(vbits, vb), a = size - 11 + vb % 3, b2 = Math.floor(vb / 3);
+        setFn(a, b2, bit); setFn(b2, a, bit);
+      }
+    }
+    // data zigzag
+    var bi = 0, totalBits = out.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var j2 = 0; j2 < 2; j2++) {
+          var x = right - j2, upward = ((right + 1) & 2) === 0, yy = upward ? size - 1 - vert : vert;
+          if (!fn[yy][x] && bi < totalBits) { modules[yy][x] = getBit(out[bi >>> 3], 7 - (bi & 7)); bi++; }
+        }
+      }
+    }
+    function maskAt(m, x, y) {
+      switch (m) {
+        case 0: return (x + y) % 2 === 0;
+        case 1: return y % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+        case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+        case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+        default: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+      }
+    }
+    function penalty(md) {
+      var p = 0, s = md.length, row, col, x3, y3, run, prev;
+      for (var ry = 0; ry < s; ry++) { run = 1; prev = md[ry][0]; for (var cx = 1; cx < s; cx++) { if (md[ry][cx] === prev) run++; else { if (run >= 5) p += 3 + run - 5; run = 1; prev = md[ry][cx]; } } if (run >= 5) p += 3 + run - 5; }
+      for (var cx2 = 0; cx2 < s; cx2++) { run = 1; prev = md[0][cx2]; for (var ry2 = 1; ry2 < s; ry2++) { if (md[ry2][cx2] === prev) run++; else { if (run >= 5) p += 3 + run - 5; run = 1; prev = md[ry2][cx2]; } } if (run >= 5) p += 3 + run - 5; }
+      for (var y4 = 0; y4 < s - 1; y4++) for (var x4 = 0; x4 < s - 1; x4++) { var c = md[y4][x4]; if (c === md[y4][x4 + 1] && c === md[y4 + 1][x4] && c === md[y4 + 1][x4 + 1]) p += 3; }
+      var pat1 = [true, false, true, true, true, false, true, false, false, false, false], pat2 = [false, false, false, false, true, false, true, true, true, false, true];
+      function chk(arr, off) { var ok1 = true, ok2 = true; for (var k = 0; k < 11; k++) { if (arr[off + k] !== pat1[k]) ok1 = false; if (arr[off + k] !== pat2[k]) ok2 = false; } return ok1 || ok2; }
+      for (var y5 = 0; y5 < s; y5++) { var rowArr = md[y5]; for (var x5 = 0; x5 <= s - 11; x5++) if (chk(rowArr, x5)) p += 40; }
+      for (var x6 = 0; x6 < s; x6++) { var colArr = []; for (var y6 = 0; y6 < s; y6++) colArr.push(md[y6][x6]); for (var y7 = 0; y7 <= s - 11; y7++) if (chk(colArr, y7)) p += 40; }
+      var dark = 0; for (var y8 = 0; y8 < s; y8++) for (var x8 = 0; x8 < s; x8++) if (md[y8][x8]) dark++;
+      var pct = dark * 100 / (s * s); p += Math.floor(Math.abs(pct - 50) / 5) * 10;
+      return p;
+    }
+    function applyMask(m) {
+      var md = modules.map(function (r) { return r.slice(); });
+      for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) if (!fn[y][x] && maskAt(m, x, y)) md[y][x] = !md[y][x];
+      // format bits
+      var data = (ECC_FMT[ecl] << 3) | m, rem2 = data;
+      for (var i3 = 0; i3 < 10; i3++) rem2 = (rem2 << 1) ^ ((rem2 >>> 9) * 0x537);
+      var fb = ((data << 10) | rem2) ^ 0x5412;
+      for (var i4 = 0; i4 <= 5; i4++) md[i4][8] = getBit(fb, i4);
+      md[7][8] = getBit(fb, 6); md[8][8] = getBit(fb, 7); md[8][7] = getBit(fb, 8);
+      for (var i5 = 9; i5 < 15; i5++) md[8][14 - i5] = getBit(fb, i5);
+      for (var i6 = 0; i6 < 8; i6++) md[8][size - 1 - i6] = getBit(fb, i6);
+      for (var i7 = 8; i7 < 15; i7++) md[size - 15 + i7][8] = getBit(fb, i7);
+      md[size - 8][8] = true;
+      return md;
+    }
+    var best = null, bestP = 1e9;
+    for (var m = 0; m < 8; m++) { var cand = applyMask(m); var pp = penalty(cand); if (pp < bestP) { bestP = pp; best = cand; } }
+    return { size: size, modules: best, version: ver, ecl: ecl };
+  }
+
+  function svg(text, opts) {
+    opts = opts || {};
+    var q = opts.quiet == null ? 4 : opts.quiet;
+    var res = encode(text, opts.ecl || 'M'), s = res.size, n = s + q * 2, d = '';
+    for (var y = 0; y < s; y++) {
+      var x = 0;
+      while (x < s) {
+        if (!res.modules[y][x]) { x++; continue; }
+        var x0 = x; while (x < s && res.modules[y][x]) x++;
+        d += 'M' + (x0 + q) + ' ' + (y + q) + 'h' + (x - x0) + 'v1h-' + (x - x0) + 'z';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="QR">' +
+      '<rect width="' + n + '" height="' + n + '" fill="' + (opts.light || '#ffffff') + '"/>' +
+      '<path d="' + d + '" fill="' + (opts.dark || '#111827') + '"/></svg>';
+  }
+  global.QR = { encode: encode, svg: svg, maxVersion: MAX_VER, choose: choose };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+
+<script>
 'use strict';
 /* ═══════════════════════════════════════════════════════════════
    세종대왕의 우리말 맞춤법 — 앱 스크립트
@@ -2228,8 +2523,8 @@ const LS = {
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
-const DEFAULT_CLASS = '2121';
-const DEFAULT_FB_URL = 'https://koreamunbub-default-rtdb.asia-southeast1.firebasedatabase.app';
+const APP_VERSION_LABEL = 'v10.4-off';   // 배포용 · 서버 없음
+const APP_EDITION_LABEL = '배포용 · 서버 없음';
 /* ── v5 상수: 점수 상한 · 해시 PIN · 재시도 ── */
 const POINTS_CAP = 20000;          // P1: 비정상 점수(예: 99999) 차단 상한
 const FB_TIMEOUT_MS = 7000;        // P8: 저장 타임아웃 여유 (기존 2.6초)
@@ -2403,7 +2698,7 @@ function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); 
 
 let settings = load(LS.settings, {});
 if (!settings || typeof settings !== 'object') settings = {};
-settings = Object.assign({ sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS, allowRetake: true, hideTeacherBtn: false }, settings);
+settings = Object.assign({ sound: true, allowRetake: true, hideTeacherBtn: false, school: '', classGrade: '', classNum: '' }, settings);
 /* P2: 평문 pin 은 저장하지 않아요. 예전에 저장된 pin 이 있으면 해시(pinHash)로 바꿔 두고 지워요. */
 if (settings.pin) { if (!settings.pinHash) settings.pinHash = hashPin(normPin(settings.pin)); }
 delete settings.pin;
@@ -2413,13 +2708,15 @@ delete settings.teacherId;
 if (typeof settings.teacherIdHash !== 'string' || !/^[0-9a-f]{64}$/.test(settings.teacherIdHash)) settings.teacherIdHash = '';
 settings.allowRetake = settings.allowRetake !== false;
 settings.hideTeacherBtn = settings.hideTeacherBtn === true;
-/* v10.3: 구글 스프레드시트 연동 설정 (이 기기의 교사 설정에만 저장 · DB 동기화 안 함) */
+/* v10.4-off: 완전 서버리스 — 학급 정보(학교·학년·반)만 이 기기에 저장해요. 외부 DB 설정은 남기지 않아요. */
+settings.school = normSchool(settings.school);
+settings.classGrade = normGrade(settings.classGrade) || '';
+settings.classNum = normClassNum(settings.classNum);
+delete settings.classCode;
+/* v10.3: 구글 스프레드시트 연동 설정 (이 기기의 교사 설정에만 저장 · 서버 없음) */
 settings.gsheetUrl = String(settings.gsheetUrl || '').trim();
 settings.gsheetToken = String(settings.gsheetToken || '').trim();
 settings.gsheetAuto = settings.gsheetAuto === true;
-if (!String(settings.firebaseUrl || '').trim()) settings.firebaseUrl = DEFAULT_FB_URL;
-if (normClassCode(settings.classCode).length !== 4) settings.classCode = DEFAULT_CLASS;
-else settings.classCode = normClassCode(settings.classCode);
 let students = load(LS.students, []); if (!Array.isArray(students)) students = [];
 let records = load(LS.records, []); if (!Array.isArray(records)) records = [];
 let stats = load(LS.stats, {}); if (!stats || typeof stats !== 'object') stats = {};
@@ -2552,25 +2849,46 @@ function uiConfirm(title, msg, okLabel, cb, cancelLabel) {
     '<button class="btn primary" type="button" data-act="cf-ok">' + esc(okLabel || '확인') + '</button></div>');
 }
 
-/* ── 학생 · 반 코드 ── */
-function normClassCode(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, 4); }
-function clsCode() { return normClassCode(settings.classCode) || DEFAULT_CLASS; }
-function classOf(obj) { return (obj && obj.classCode) ? String(obj.classCode) : DEFAULT_CLASS; }
-/* studentKey: 학년 + 번호(숫자만) + 이름(앞뒤·중복 공백 정리)으로 만들어 어느 기기에서 로그인해도 같은 학생으로 묶여요 */
-function studentKey(name, num, grade) {
-  return 'g' + (Number(grade) || 0) + '|' + (normNum(num) || '0') + '|' + norm(name);
+/* ── 학생 · 학급 정보 (학교·학년·반·번호·이름) ── */
+function normSchool(v) { return String(v == null ? '' : v).replace(/\|/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30); }
+function normClassNum(v) { return String(v == null ? '' : v).replace(/[^0-9A-Za-z가-힣]/g, '').slice(0, 6); }
+function normGrade(v) { var n = Number(v); return (n >= 1 && n <= 6) ? n : 0; }
+function classTagOf(obj) {
+  if (!obj) return '';
+  var parts = [];
+  var sc = normSchool(obj.school); if (sc) parts.push(sc);
+  var g = Number(obj.grade) || 0; if (g) parts.push(g + '학년');
+  var cn = normClassNum(obj.classNum); if (cn) parts.push(cn + '반');
+  return parts.join(' ');
 }
-function touchStudent(name, num, grade, classCode) {
-  var nm = norm(name), nu = normNum(num), gr = Number(grade);
-  var cc = normClassCode(classCode);
-  var key = studentKey(nm, nu, gr);
+function classOf(obj) { return classTagOf(obj) || '학급 미지정'; }
+function currentClassTag() { return classTagOf({ school: settings.school, grade: settings.classGrade, classNum: settings.classNum }); }
+function classInfoLabel() { return currentClassTag() || '학급 정보 미설정'; }
+function inCurrentClass(obj) {
+  var cur = currentClassTag();
+  if (!cur) return true;
+  return classTagOf(obj) === cur;
+}
+function studentLabel(st) {
+  if (!st) return '';
+  var out = classTagOf(st);
+  if (st.num) out += (out ? ' ' : '') + st.num + '번';
+  if (st.name) out += (out ? ' ' : '') + st.name;
+  return out;
+}
+/* studentKey: 학교·학년·반·번호·이름을 모두 합쳐 동명이인도 정확히 구분해요 */
+function studentKey(name, num, grade, school, classNum) {
+  return 'g' + (Number(grade) || 0) + '|' + (normNum(num) || '0') + '|' + norm(name) + '|' + normSchool(school) + '|' + normClassNum(classNum);
+}
+function touchStudent(name, num, grade, school, classNum) {
+  var nm = norm(name), nu = normNum(num), gr = Number(grade) || 0;
+  var sc = normSchool(school) || normSchool(settings.school);
+  var cn = normClassNum(classNum) || normClassNum(settings.classNum);
+  var key = studentKey(nm, nu, gr, sc, cn);
   var st = students.find(function (s) { return s.key === key; });
-  if (!st) { st = { key: key, name: nm, num: nu, grade: gr, classCode: cc || clsCode(), lastSeen: nowIso(), cloudV: '' }; students.push(st); }
-  else { st.name = nm; st.num = nu; st.grade = gr; if (cc) st.classCode = cc; st.lastSeen = nowIso(); }
+  if (!st) { st = { key: key, school: sc, grade: gr, classNum: cn, num: nu, name: nm, lastSeen: nowIso() }; students.push(st); }
+  else { st.name = nm; st.num = nu; st.grade = gr; st.school = sc; st.classNum = cn; st.lastSeen = nowIso(); }
   save(LS.students, students);
-  /* P4: 로그인할 때 전체 문서를 0점으로 PUT 하지 않아요. 먼저 원격 문서를 GET 해서 기존 점수·기록을 보존하고,
-     lastSeenAt 같은 필요한 필드만 PATCH 해요. */
-  if (fbBase()) { try { adoptCloudStudent(st); } catch (e) {} }
   return st;
 }
 function setCurrent(st) {
@@ -2882,7 +3200,7 @@ function syncCurrentFromStudent(st) {
 var cloudSyncState = { ok: null, at: 0, err: '' };
 var cloudSyncBusy = false, cloudSyncAt = 0;
 var cloudStudentsSyncing = false, cloudStudentsAt = 0;
-function classCodeOfStudent(s) { return normClassCode(s && s.classCode) || clsCode(); }
+function classCodeOfStudent(s) { return classOf(s); }
 
 /* ── P1: 서버에서 읽어온 문서 검증/정리 (이상 점수·형식 위반 차단) ── */
 function clampInt(v, min, max, def) {
@@ -2895,7 +3213,7 @@ function clampInt(v, min, max, def) {
   return n;
 }
 function validStudentKey(k) {
-  return typeof k === 'string' && k.length <= 32 && /^g[1-6]\|\d{0,4}\|[^|]{1,20}$/.test(k);
+  return typeof k === 'string' && k.length <= 96 && /^g[1-6]\|\d{0,4}\|[^|]{1,20}\|[^|]*\|[^|]*$/.test(k);
 }
 function parseLearnedIds(v) {
   if (typeof v === 'string') return v.split(',').map(function (s) { return norm(s); }).filter(Boolean);
@@ -2917,7 +3235,7 @@ function sanitizeStudentDoc(d, pathKey) {
   if (!isFinite(rawPts) || rawPts < 0 || rawPts > POINTS_CAP) return null; // P1: 99999 같은 조작값 거부
   var out = {
     key: key, num: num, name: name, grade: Math.floor(grade),
-    classCode: normClassCode(d.classCode),
+    school: normSchool(d.school), classNum: normClassNum(d.classNum),
     lastSeenAt: typeof d.lastSeenAt === 'string' ? d.lastSeenAt.slice(0, 40) : '',
     points: Math.floor(rawPts),
     learnedCount: clampInt(d.learnedCount, 0, ITEMS.length, 0),
@@ -2950,7 +3268,7 @@ function sanitizeRecord(r, pathId) {
   var mode = REC_MODES[r.mode] ? r.mode : 'manual';
   var rec = {
     id: id, studentKey: sk, name: norm(r.name).slice(0, 20), num: normNum(r.num).slice(0, 4),
-    grade: clampInt(r.grade, 1, 6, 1), classCode: normClassCode(r.classCode),
+    grade: clampInt(r.grade, 1, 6, 1), school: normSchool(r.school), classNum: normClassNum(r.classNum),
     mode: mode, modeLabel: String(r.modeLabel || mode).slice(0, 40), source: String(r.source || '').slice(0, 20),
     correct: correct, total: total,
     score: (r.score === undefined || r.score === null || r.score === '') ? null : clampInt(r.score, 0, 100, 0),
@@ -3058,7 +3376,7 @@ function studentDocOf(st) {
   };
 }
 function studentIdentityPatch(st) {
-  return { key: st.key, num: st.num || '', name: st.name, grade: Number(st.grade), classCode: classCodeOfStudent(st), deleted: null };
+  return { key: st.key, num: st.num || '', name: st.name, grade: Number(st.grade), school: normSchool(st.school), classNum: normClassNum(st.classNum), deleted: null };
 }
 function studentProgressPatch(st, p) {
   return {
@@ -3097,7 +3415,7 @@ function putCloudStudent(st, opts) {
 /* P1: 규칙이 DELETE 를 막아도 교사 삭제가 되도록 소프트 삭제(deleted:true)로 표시해요 */
 function deleteCloudStudent(cc, key) {
   if (!fbBase()) return Promise.resolve({ ok: false, skipped: true });
-  return fbWrite('c_students/' + (normClassCode(cc) || clsCode()) + '/' + encodeURIComponent(key), 'PATCH', { deleted: true, deletedAt: nowIso() }, { kind: 'student', noQueue: true });
+  return fbWrite('c_students/' + (normClassNum(cc) || '') + '/' + encodeURIComponent(key), 'PATCH', { deleted: true, deletedAt: nowIso() }, { kind: 'student', noQueue: true });
 }
 function putCloudRecord(rec) {
   if (!fbBase() || !rec || !rec.id) return Promise.resolve({ ok: false, skipped: true });
@@ -3177,7 +3495,7 @@ function mergeCloudStudents(map) {
     if (!st) {
       st = {
         key: key, name: d.name, num: d.num, grade: Number(d.grade) || 0,
-        classCode: d.classCode || clsCode(), lastSeen: v || nowIso(), cloudV: v, cloud: true
+        school: normSchool(d.school), classNum: normClassNum(d.classNum), lastSeen: v || nowIso(), cloudV: v, cloud: true
       };
       POINT_FIELDS.forEach(function (f) { st[f] = Number(d[f]) || 0; });
       st.levelScore = Number(d.levelScore) || 0;
@@ -3186,7 +3504,8 @@ function mergeCloudStudents(map) {
       if (d.wrongbook != null && restoreWrongbook(key, d.wrongbook)) { changed = true; reseed[key] = 1; }
       return;
     }
-    if (!st.classCode && d.classCode) { st.classCode = d.classCode; changed = true; }
+    if (!st.school && d.school) { st.school = normSchool(d.school); changed = true; }
+    if (!st.classNum && d.classNum) { st.classNum = normClassNum(d.classNum); changed = true; }
     if (!st.num && d.num) { st.num = normNum(d.num); changed = true; }
     if (!st.grade && d.grade) { st.grade = Number(d.grade); changed = true; }
     var cv = String(st.cloudV || '');
@@ -3261,11 +3580,11 @@ function flushMetaBump() {
   var payload = { ver: String(Date.now()) + '_' + Math.floor(Math.random() * 1e6), at: nowIso() };
   if (metaBumpKind) payload.kind = metaBumpKind.slice(0, 12);
   metaBumpKind = '';
-  return fbReq('c_meta/' + clsCode(), 'PATCH', payload);
+  return fbReq('c_meta/' + '', 'PATCH', payload);
 }
 async function checkCloudMeta(kind) {
   if (!fbBase()) return { known: false };
-  var r = await fbReq('c_meta/' + clsCode(), 'GET');
+  var r = await fbReq('c_meta/' + '', 'GET');
   if (r && r.ok && r.data && typeof r.data === 'object' && r.data.ver) {
     var v = String(r.data.ver);
     if (kind === 'teacher' && metaSeen.teacher === v) return { known: true, changed: false, ver: v };
@@ -3285,7 +3604,7 @@ function syncClassCloud(opts) {
   }
   if (!force && now - cloudSyncAt < 3000) return Promise.resolve(false);
   cloudSyncBusy = true; cloudSyncAt = now;
-  var cc = clsCode();
+  var cc = '';
   return (async function () {
     var changed = false;
     try {
@@ -3334,7 +3653,7 @@ function syncClassStudentsFromCloud(force) {
       var m = await checkCloudMeta('students');
       if (!force && m.known && !m.changed) return false;
       if (m.known) metaSeen.students = m.ver;
-      var r = await fbReq('c_students/' + clsCode(), 'GET');
+      var r = await fbReq('c_students/' + '', 'GET');
       if (!r || !r.ok) return false;
       statusLoaded = true;
       return mergeCloudStudents(r.data);
@@ -3353,16 +3672,13 @@ function syncClassStudentsFromCloud(force) {
   })();
 }
 function rankEntries() {
-  var cc = clsCode();
   var map = {};
-  students.forEach(function (s) { if (classCodeOfStudent(s) === cc) map[s.key] = s; });
+  students.forEach(function (s) { if (inCurrentClass(s)) map[s.key] = s; });
   records.forEach(function (r) {
     if (!r || !r.studentKey) return;
-    if (classOf(r) === cc && !map[r.studentKey]) map[r.studentKey] = { key: r.studentKey, name: r.name, grade: r.grade, num: r.num, classCode: cc, points: 0 };
+    if (inCurrentClass(r) && !map[r.studentKey]) map[r.studentKey] = { key: r.studentKey, school: r.school || '', name: r.name, grade: r.grade, classNum: r.classNum || '', num: r.num, points: 0 };
   });
-  if (current && current.key && !map[current.key] && classCodeOfStudent(current) === cc) map[current.key] = current;
-  /* v9: 내 점수도 친구들이 보는 것과 똑같이 '동기화된 학생 문서(c_students)의 점수'를 써요.
-     (예전에는 내 행만 이 기기의 기록으로 다시 계산해서, 내 화면의 내 점수와 친구들 화면의 내 점수가 달라질 수 있었어요) */
+  if (current && current.key && !map[current.key] && inCurrentClass(current)) map[current.key] = current;
   var list = Object.keys(map).map(function (k) {
     var s = map[k];
     var isMe = !!(current && current.key === s.key);
@@ -3371,6 +3687,7 @@ function rankEntries() {
   list.sort(function (a, b) { return b.points - a.points || String(a.name).localeCompare(String(b.name)); });
   return list;
 }
+
 /* ── v7: 조선시대 과거시험 배지 — 1등 장원(壯元) · 2등 방안(榜眼) · 3등 탐화(探花) ── */
 var JB_TITLES = { 1: '장원', 2: '방안', 3: '탐화' };
 var JB_HANJA = { 1: '壯元', 2: '榜眼', 3: '探花' };
@@ -3495,7 +3812,7 @@ function renderPodium() {
   }).join('');
   var loading = !!(fbBase() && !statusLoaded);
   var html = '<div class="podium-head"><h3><span class="pod-h3-ico" aria-hidden="true">🏮</span> 과거시험 장원 단상</h3>' +
-    '<span class="podium-sub">반 코드 ' + esc(clsCode()) + ' · ' + list.length + '명' + (loading ? ' · 불러오는 중…' : '') + '</span></div>' +
+    '<span class="podium-sub">' + esc(classInfoLabel()) + ' · ' + list.length + '명 · 💾 이 기기 저장</span></div>' +
     '<div class="podium-plaque" aria-hidden="true"><b>우리반 과거시험 발표</b></div>' +
     '<div class="podium" role="list" aria-label="우리 반 장원·방안·탐화 과거시험 단상">' + cols + '</div>' +
     '<div class="podium-floor" aria-hidden="true"></div>';
@@ -3594,7 +3911,7 @@ function renderRankCard() {
       '</ul>' +
       '<h4>호칭</h4>' +
       '<div class="rank-grades"><span>🌱 한글 새싹 (0~99점)</span><span>✏️ 집현전 견습생 (100~299점)</span><span>📜 지혜로운 선비 (300~699점)</span><span>👑 어전 장원급제 (700점~)</span></div>' +
-      '<p class="muted">점수는 우리 반 친구들의 기록과 함께 실시간으로 모여요. 같은 반(반 코드 ' + esc(clsCode()) + ') 친구들과 겨루는 순위예요.</p>' +
+      '<p class="muted">점수는 이 기기에 저장된 우리 학급 친구들의 기록으로 모여요. (이 기기 저장 · 서버 없음)</p>' +
     '</div>';
   }
   box.innerHTML = html;
@@ -3626,21 +3943,63 @@ function setSeg(container, list, selected, onPick) {
 }
 
 /* ═══════════════ 첫 화면 ═══════════════ */
+var qrClassLocked = false;
+function parseQrClassParams() {
+  try {
+    var q = new URLSearchParams(location.search || '');
+    var sc = normSchool(q.get('school') || '');
+    var gr = normGrade(q.get('grade'));
+    var cn = normClassNum(q.get('class') || q.get('classNum') || '');
+    if (sc || gr || cn) return { school: sc, grade: gr || 0, classNum: cn };
+  } catch (e) {}
+  return null;
+}
+function getStartClassValues() {
+  var sc = normSchool($('#inSchool') ? $('#inSchool').value : '');
+  var gr = normGrade($('#inGradeStart') ? $('#inGradeStart').value : '') || 0;
+  var cn = normClassNum($('#inClassNum') ? $('#inClassNum').value : '');
+  return { school: sc, grade: gr, classNum: cn };
+}
+function setStartClassValues(sc, gr, cn) {
+  if ($('#inSchool')) $('#inSchool').value = sc || '';
+  if ($('#inGradeStart')) $('#inGradeStart').value = String(gr || 2);
+  if ($('#inClassNum')) $('#inClassNum').value = cn || '';
+}
+function applyStartClassLayout() {
+  var box = $('#startInfoFields');
+  if (box) box.classList.toggle('qr-locked', qrClassLocked);
+  ['fieldSchool', 'fieldGrade', 'fieldClassNum'].forEach(function (id) {
+    var el = $('#' + id); if (el) el.hidden = qrClassLocked;
+  });
+  var tag = classTagOf(getStartClassValues());
+  var row = $('#classBadgeRow'), badge = $('#classBadgeText');
+  if (row) row.hidden = !(qrClassLocked && tag);
+  if (badge) badge.textContent = '🏫 ' + (tag || '학급 정보');
+}
+function applyClassInfoToStartForm(useQuery) {
+  var q = useQuery ? parseQrClassParams() : null;
+  if (q) {
+    if (q.school) settings.school = q.school;
+    if (q.grade) settings.classGrade = q.grade;
+    if (q.classNum) settings.classNum = q.classNum;
+    save(LS.settings, settings);
+    qrClassLocked = true;
+  } else {
+    qrClassLocked = false;
+  }
+  setStartClassValues(settings.school, settings.classGrade || 2, settings.classNum);
+  applyStartClassLayout();
+  var r = getRememberedLogin();
+  if (r && !qrClassLocked) fillStartFields(r);
+}
 function showStart() {
   $('#shell').hidden = true;
   $('#screenStart').hidden = false;
   gsheetClearDomSecrets();
   syncTeacherEntryVisibility();
-  prefillStartClassCode();
-  renderStartGradeChips();
+  applyClassInfoToStartForm(true);
   renderRememberedLogin();
-  syncSettingsFromDb();
   window.scrollTo(0, 0);
-}
-/* v10.2: 이름만으로 간편 입장 — 반 코드 자동 채움 · 학년 자동(명단의 학년 → 없으면 2학년) */
-function prefillStartClassCode() {
-  var iC = $('#inClassCode');
-  if (iC && !normClassCode(iC.value)) iC.value = clsCode();
 }
 function matchedStudentByName(nm) {
   var n = norm(nm); if (!n) return null;
@@ -3649,37 +4008,29 @@ function matchedStudentByName(nm) {
   cands.sort(function (a, b) { return String(b.lastSeen || '').localeCompare(String(a.lastSeen || '')); });
   return cands[0];
 }
-function effectiveStartGrade() {
-  if (startGrade) return Number(startGrade);
-  var m = matchedStudentByName($('#inName') ? $('#inName').value : '');
-  if (m && m.grade) return Number(m.grade);
-  return 2;
-}
-function renderStartGradeChips() {
-  var eff = effectiveStartGrade();
-  setChips($('#gradeChipsStart'),
-    [1, 2, 3, 4, 5, 6].map(function (g) { return { value: String(g), label: GRADE_NAMES[g] }; }),
-    String(eff),
-    function (v) { startGrade = Number(v); startGradePicked = true; $('#startErr').textContent = ''; renderStartGradeChips(); });
-}
+function renderStartGradeChips() { /* v10.4-off: 학년은 #inGradeStart 선택칸으로 직접 골라요 */ }
 
-/* ── v7: 학생 기록하기(로그인 기억) — 이 기기에 마지막 로그인 정보를 저장해 다음에 바로 로그인 ── */
+/* ── v10.3: 학생 기록하기(로그인 기억) — 다음에 이 기기에서 바로 로그인 ── */
 function getRememberedLogin() {
   var r = load(LS.remember, null);
   if (!r || typeof r !== 'object') return null;
   var nm = norm(r.name); if (!nm) return null;
-  var gr = Number(r.grade); if (!(gr >= 1 && gr <= 6)) return null;
-  var cc = normClassCode(r.classCode) || clsCode();
-  return { classCode: cc, grade: gr, num: normNum(r.num), name: nm, savedAt: r.savedAt || '' };
+  var gr = normGrade(r.grade); if (!gr) return null;
+  return {
+    school: normSchool(r.school || settings.school), grade: gr,
+    classNum: normClassNum(r.classNum || settings.classNum), num: normNum(r.num), name: nm, savedAt: r.savedAt || ''
+  };
 }
 function fillStartFields(r) {
   if (!r) return;
-  var iN = $('#inName'), iU = $('#inNum'), iC = $('#inClassCode');
-  if (iN) iN.value = r.name || '';
-  if (iU) iU.value = r.num || '';
-  if (iC) iC.value = r.classCode || '';
-  startGrade = Number(r.grade) || null;
-  renderStartGradeChips();
+  if (!qrClassLocked) {
+    if ($('#inSchool')) $('#inSchool').value = r.school || settings.school || '';
+    if ($('#inGradeStart')) $('#inGradeStart').value = String(r.grade || settings.classGrade || 2);
+    if ($('#inClassNum')) $('#inClassNum').value = r.classNum || settings.classNum || '';
+  }
+  if ($('#inNum')) $('#inNum').value = r.num || '';
+  if ($('#inName')) $('#inName').value = r.name || '';
+  applyStartClassLayout();
 }
 function renderRememberedLogin() {
   var r = getRememberedLogin();
@@ -3688,7 +4039,7 @@ function renderRememberedLogin() {
     if (box) box.hidden = true;
     return;
   }
-  if (label) label.textContent = (GRADE_NAMES[r.grade] || (r.grade + '학년')) + ' ' + (r.num ? r.num + '번 ' : '') + r.name + ' 님';
+  if (label) label.textContent = studentLabel(r) + ' 님';
   if (box) box.hidden = false;
   fillStartFields(r);
   if (chk) chk.checked = true;
@@ -3696,8 +4047,8 @@ function renderRememberedLogin() {
 function saveRememberedLogin(st) {
   if (!st) return;
   var data = {
-    classCode: normClassCode(st.classCode) || clsCode(),
-    grade: Number(st.grade) || 0, num: normNum(st.num), name: norm(st.name), savedAt: nowIso()
+    school: normSchool(st.school), grade: Number(st.grade) || 0, classNum: normClassNum(st.classNum),
+    num: normNum(st.num), name: norm(st.name), savedAt: nowIso()
   };
   save(LS.remember, data);
   renderRememberedLogin();
@@ -3706,15 +4057,11 @@ function clearRememberedLogin(opts) {
   try { localStorage.removeItem(LS.remember); } catch (e) {}
   var box = $('#savedLoginBox'); if (box) box.hidden = true;
   if (opts && opts.resetForm) {
-    var iN = $('#inName'), iU = $('#inNum'), iC = $('#inClassCode'), chk = $('#chkRemember');
+    var iN = $('#inName'), iU = $('#inNum'), chk = $('#chkRemember');
     if (iN) iN.value = '';
     if (iU) iU.value = '';
-    if (iC) iC.value = '';
-    startGrade = null;
-    startGradePicked = false;
     if (chk) chk.checked = false;
     var err = $('#startErr'); if (err) err.textContent = '';
-    renderStartGradeChips();
   }
 }
 function handleRememberOnLogin(st) {
@@ -3725,40 +4072,33 @@ function handleRememberOnLogin(st) {
 }
 function quickLoginFromRemembered() {
   var r = getRememberedLogin();
-  if (!r) { toast('저장된 학생 정보가 없어요. 이름과 학년을 넣고 로그인해 주세요.', 2400); return; }
-  var err = $('#startErr');
-  if (r.classCode !== clsCode()) {
-    fillStartFields(r);
-    if (err) err.textContent = '반 코드가 바뀌었어요. 선생님께 새 반 코드를 확인해 주세요!';
-    if ($('#inClassCode')) $('#inClassCode').focus();
+  if (!r) { toast('저장된 학생 정보가 없어요. 학교·학년·반·번호·이름을 넣고 입장해 주세요.', 2400); return; }
+  var cur = getStartClassValues();
+  if (qrClassLocked && classTagOf(r) !== classTagOf(cur)) {
+    if ($('#inNum')) $('#inNum').value = r.num || '';
+    if ($('#inName')) $('#inName').value = r.name || '';
+    toast('지난번 학생 정보를 번호·이름에 채웠어요. 학급을 확인하고 입장해 주세요.', 2400);
     return;
   }
-  if (err) err.textContent = '';
-  startGrade = r.grade;
-  var st = touchStudent(r.name, r.num, r.grade, r.classCode);
+  var err = $('#startErr'); if (err) err.textContent = '';
+  var st = touchStudent(r.name, r.num, r.grade, r.school, r.classNum);
   enterApp(st, 'status');
 }
 function ensureStartStudent(needGrade) {
+  var v = getStartClassValues();
   var nm = norm($('#inName').value);
-  var num = norm($('#inNum').value).replace(/[^0-9]/g, '');
-  var cc = normClassCode($('#inClassCode') ? $('#inClassCode').value : '') || clsCode();
+  var num = normNum($('#inNum').value);
   var err = $('#startErr');
-  if (!nm) { err.textContent = '이름을 먼저 적어 주세요.'; $('#inName').focus(); return null; }
-  if (cc !== clsCode()) {
-    err.textContent = cc ? '반 코드가 맞지 않아요. 선생님께 확인해 보세요!' : '반 코드를 넣어 주세요. 선생님께 확인해 보세요!';
-    if ($('#startMore')) $('#startMore').open = true;
-    if ($('#inClassCode')) $('#inClassCode').focus();
-    return null;
-  }
-  var g = effectiveStartGrade();
-  if (!(g >= 1 && g <= 6)) g = 2;
-  /* v10.2: 이름만 넣었을 때 명단에 같은 이름이 딱 한 명이면 그 학생 번호까지 이어 줘요 (전에 하던 기록 이어서) */
-  if (!num) {
-    var sameName = students.filter(function (s) { return s && s.name === nm; });
-    if (sameName.length === 1) num = normNum(sameName[0].num || '');
-  }
+  function fail(msg, sel) { err.textContent = msg; var f = $(sel); if (f) f.focus(); return null; }
+  if (!v.school) return fail('학교 이름을 적어 주세요.', '#inSchool');
+  if (!v.grade) return fail('학년을 골라 주세요.', '#inGradeStart');
+  if (!v.classNum) return fail('반을 적어 주세요.', '#inClassNum');
+  if (!num) return fail('번호를 적어 주세요.', '#inNum');
+  if (!nm) return fail('이름을 적어 주세요.', '#inName');
   err.textContent = '';
-  return touchStudent(nm, num, g, cc);
+  settings.school = v.school; settings.classGrade = v.grade; settings.classNum = v.classNum;
+  save(LS.settings, settings);
+  return touchStudent(nm, num, v.grade, v.school, v.classNum);
 }
 /* 학생이 로그인하면 단어장 학년 필터를 그 학생의 학년으로 자동 선택해요 */
 function applyStudentGradeFilter(st) {
@@ -3832,20 +4172,7 @@ function enterApp(st, tab) {
   goTab(tab || 'status', true);
   /* v7: 아직 실력 테스트 기록이 없는 학생의 첫 로그인 → 24문항 실력 테스트 팝업 */
   maybeShowFirstLoginPrompt(st);
-  /* v8.1: 로그인 시 교사가 구성한 실력 테스트 세트(c_leveltest/{반})를 받아와 반영 */
-  syncLevelTestFromCloud({ force: true });
-  /* v9: 교사가 고친 문항(c_items/{반})도 로그인할 때 받아와요 — 규칙이 아직 없으면 조용히 기기 저장분만 사용 */
-  syncItemsFromCloud({ force: true });
-  /* P6: 로그인 직후 1~2초 안에 친구 명단이 다 모이도록 짧게 재시도 */
-  [600, 1600].forEach(function (ms) {
-    setTimeout(function () {
-      if (curTab === 'status' && current && !document.hidden) {
-        syncClassStudentsFromCloud(true).then(function () {
-          if (curTab === 'status') { renderPodium(); renderRankCard(); }
-        });
-      }
-    }, ms);
-  });
+  /* v10.4-off: 서버 없음 — 이 기기에 저장된 기록만으로 동작해요. */
 }
 function showShell(tab) {
   syncTeacherTabVisibility();
@@ -4363,7 +4690,7 @@ async function syncMyRecordsFromCloud(force) {
   if (!force && now - myRecordsAt < 5000) return false;
   myRecordsSyncing = true; myRecordsAt = now;
   try {
-    var r = await fbReq('c_records/' + clsCode(), 'GET');
+    var r = await fbReq('c_records/' + '', 'GET');
     if (!r || !r.ok || !r.data || typeof r.data !== 'object') return false;
     var mine = {};
     Object.keys(r.data).forEach(function (id) { var rec = r.data[id]; if (rec && rec.studentKey === current.key) mine[id] = rec; });
@@ -4772,8 +5099,8 @@ function finishSession(timedOut) {
   }
   var rec = {
     id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 99999),
-    studentKey: S.student.key, name: S.student.name, num: S.student.num || '', grade: Number(S.student.grade),
-    classCode: classOf(S.student),
+    studentKey: S.student.key, name: S.student.name, num: S.student.num || '', number: S.student.num || '', grade: Number(S.student.grade),
+    school: normSchool(S.student.school), classNum: normClassNum(S.student.classNum),
     correct: correct, total: total, score: pct, hints: S.hints || 0,
     hintCorrect: hintCorrectN, choiceCorrect: choiceCorrectN, writeCorrect: writeCorrectN,
     wrongWords: wrongList.slice(),
@@ -4838,8 +5165,8 @@ function finishSession(timedOut) {
       prevAttempts.push({ attempt: lastPrev.attempt || 1, score: lastPrev.score, correct: lastPrev.correct, total: lastPrev.total, submittedAt: lastPrev.submittedAt });
     }
     var res = {
-      studentKey: S.student.key, name: S.student.name, num: S.student.num || '', grade: Number(S.student.grade),
-      classCode: classOf(S.student),
+      studentKey: S.student.key, name: S.student.name, num: S.student.num || '', number: S.student.num || '', grade: Number(S.student.grade),
+      school: normSchool(S.student.school), classNum: normClassNum(S.student.classNum),
       correct: correct, total: total, score: pct, hints: S.hints || 0, wrongWords: wrongList.slice(),
       submittedAt: now, timeUsedSec: Math.round((Date.now() - S.startedAt) / 1000), attempt: attempts + 1,
       prevAttempts: prevAttempts, timedOut: !!timedOut, examCode: code, examTitle: S.exam.title
@@ -4872,12 +5199,8 @@ function finishSession(timedOut) {
 /* P8: 결과 화면에 저장 상태(저장 중 / 저장됨 / 저장 대기)를 보여줘요 */
 function savedLineText() {
   if (!S) return '';
-  var base = S.kind === 'class' ? '선생님 대시보드와 우리말 과거시험 결과에 자동으로 저장됐어요.'
-    : (S.kind === 'leveltest' ? '교사용 대시보드에 ‘실력 테스트’ 기록으로 자동 저장됐어요.' : '교사용 대시보드에 자동으로 기록됐어요.');
-  if (!fbBase()) return base;
-  if (S.uploadState && S.uploadState.pending) return '☁ 저장 중이에요…';
-  if (S.uploadState && S.uploadState.saved) return '☁ 저장됐어요 — ' + base;
-  return '☁ 저장 대기 중이에요 — 인터넷이 연결되면 자동으로 다시 보내요.';
+  if (S.kind === 'class') return '💾 이 기기에 저장됐어요 — 교사 화면 🏫 우리말 과거시험 결과에 남았어요. (서버 없음)';
+  return (S.kind === 'leveltest' ? '💾 이 기기에 ‘실력 테스트’ 기록으로 저장됐어요.' : '💾 이 기기에 저장됐어요 — 교사용 대시보드 📊 기록에서 볼 수 있어요.') + ' (서버 없음)';
 }
 function updateResultSavedText() {
   var el = $('#resultSavedLine');
@@ -4998,8 +5321,8 @@ function startLevelTest(seed) {
   openSession({ kind: 'leveltest', mode: 'choice', items: items, title: title, student: current, seed: seed });
 }
 
-/* ═══════════════ Firebase (선택) ═══════════════ */
-function fbBase() { return String(settings.firebaseUrl || DEFAULT_FB_URL).trim().replace(/\/+$/, ''); }
+/* ═══════════════ v10.4-off: 서버 없음(오프라인) — 외부 DB 동기화는 완전히 꺼져 있어요 ═══════════════ */
+function fbBase() { return ''; }
 async function fbReq(path, method, body, opts) {
   var base = fbBase();
   if (!base) return { ok: false, skipped: true };
@@ -5088,57 +5411,10 @@ let settingsSyncAt = 0;
 function normPin(v) { return String(v == null ? '' : v).replace(/\D/g, '').slice(0, 4); }
 function markSettingPending(field) { settingsPending[field] = true; save(LS_PENDING, settingsPending); }
 function clearSettingPending(field) { if (settingsPending[field]) { delete settingsPending[field]; save(LS_PENDING, settingsPending); } }
-/* P2: PIN 은 해시(pinHash)로만 저장하고 평문 c_settings/pin 은 지워요 */
-async function putSettingToDb(field) {
-  if (!fbBase()) return { ok: false, skipped: true };
-  var val;
-  if (field === 'pinHash') val = String(settings.pinHash || '');
-  else if (field === 'teacherIdHash') val = String(settings.teacherIdHash || '');
-  else if (field === 'allowRetake') val = !!settings.allowRetake;
-  else val = normClassCode(settings.classCode);
-  var r = await fbWrite('c_settings/' + field, 'PUT', val, { kind: 'settings' });
-  if (r && r.ok) {
-    clearSettingPending(field);
-    if (field === 'pinHash') fbReq('c_settings/pin', 'DELETE');
-  }
-  return r || { ok: false };
-}
-/* P2: 학생 기기는 PIN·pinHash 를 전혀 받아오지 않아요. 공개 설정(반 코드·재응시 허용)만 동기화 */
-async function syncSettingsFromDb(opts) {
-  if (!fbBase()) return false;
-  var force = !!(opts && opts.force);
-  var now = Date.now();
-  if (settingsSyncBusy) return false;
-  if (!force && now - settingsSyncAt < 4000) return false;
-  settingsSyncBusy = true; settingsSyncAt = now;
-  try {
-    var rs = await Promise.all([
-      fbReq('c_settings/classCode', 'GET'),
-      fbReq('c_settings/allowRetake', 'GET')
-    ]);
-    var r0 = rs[0] || {}, r1 = rs[1] || {}, changed = false;
-    if (settingsPending.classCode) await putSettingToDb('classCode');
-    else if (r0.ok) {
-      var dbCode = normClassCode(r0.data);
-      if (dbCode.length === 4 && dbCode !== String(settings.classCode || '')) {
-        settings.classCode = dbCode; changed = true;
-        metaSeen = { students: '', teacher: '' };
-        cloudStudentsAt = 0; cloudSyncAt = 0; statusLoaded = false;
-        levelTestSyncAt = 0;
-        syncLevelTestFromCloud({ force: true });
-      }
-    }
-    if (settingsPending.allowRetake) await putSettingToDb('allowRetake');
-    else if (r1.ok && typeof r1.data === 'boolean' && r1.data !== !!settings.allowRetake) { settings.allowRetake = r1.data; changed = true; }
-    if (changed) {
-      save(LS.settings, settings);
-      if (teacherUnlocked && curTab === 'teacher' && teacherSub === 'settings') renderSettings();
-    }
-    return changed;
-  } catch (e) { return false; }
-  finally { settingsSyncBusy = false; }
-}
-/* P2: 교사 PIN 확인 — 교사가 PIN을 입력한 그 순간에만 DB 확인. 평문 pin 은 해시로 자동 마이그레이션 */
+/* v10.4-off: 서버 없음 — 교사 설정은 이 기기에만 저장해요(DB 동기화 없음). */
+async function putSettingToDb(field) { clearSettingPending(field); return { ok: false, skipped: true }; }
+async function syncSettingsFromDb(opts) { return false; }
+/* P2: 교사 PIN 확인 — 이 기기에 해시로 저장된 PIN과 기본값(1234)으로 확인해요. */
 async function verifyTeacherPin(pin) {
   var h = hashPin(pin);
   var localHash = (typeof settings.pinHash === 'string' && /^[0-9a-f]{64}$/.test(settings.pinHash)) ? settings.pinHash : '';
@@ -5310,7 +5586,7 @@ function bindMCodeChips() {
 }
 function openClassExamEntryModal() {
   openModal(modalHead('🏫 우리말 과거시험 코드로 입장') +
-    '<div class="modal-body"><p class="muted">선생님이 칠판이나 TV에 띄워 준 4자리 시험 코드를 넣어 주세요. 우리 반 모두 같은 문제로 함께 응시해요.</p>' +
+    '<div class="modal-body"><p class="muted">선생님이 이 기기에서 만든 시험의 4자리 코드를 넣어 주세요. (이 기기 저장 · 서버 없음 — 여러 기기와 실시간으로 공유되지는 않아요)</p>' +
     '<input id="mCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="시험 코드" autocomplete="off" style="text-align:center;font-size:28px;letter-spacing:.25em;font-family:var(--ff-title);font-weight:900;min-height:56px">' +
     '<div class="err-msg" id="mCodeErr"></div>' + mCodeActiveHtml() +
     '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
@@ -5348,38 +5624,39 @@ function openClassConfirmModal(exam) {
         '<div class="exam-who-meta">' + gradeLabel(st.grade) + ' · 로그인한 내 정보로 응시해요</div></div></div>' +
       '<p class="muted">다른 친구 이름으로 바꿔 응시할 수 없어요. 다른 학생으로 응시하려면 먼저 학생을 바꿔 주세요.</p>';
   } else {
-    whoBlock = '<div style="display:grid;grid-template-columns:0.8fr 1.4fr;gap:9px">' +
-        '<label class="field"><span>번호 (선택)</span><input id="mNum" type="text" inputmode="numeric" maxlength="3" value="" autocomplete="off"></label>' +
-        '<label class="field"><span>이름</span><input id="mName" type="text" maxlength="12" value="" autocomplete="off"></label>' +
-      '</div>' + gradeField +
+    whoBlock = '<div style="display:grid;grid-template-columns:1.3fr .6fr .6fr;gap:8px">' +
+        '<label class="field"><span>학교 이름</span><input id="mSchool" type="text" maxlength="30" value="' + esc(settings.school || '') + '" autocomplete="off"></label>' +
+        '<label class="field"><span>반</span><input id="mClassNum" type="text" maxlength="4" value="' + esc(settings.classNum || '') + '" autocomplete="off"></label>' +
+        '<label class="field"><span>번호</span><input id="mNum" type="text" inputmode="numeric" maxlength="3" value="" autocomplete="off"></label>' +
+      '</div>' +
+      '<label class="field"><span>이름</span><input id="mName" type="text" maxlength="12" value="" autocomplete="off"></label>' + gradeField +
       '<p class="muted">로그인하면 내 이름으로 자동 고정돼요.</p>';
   }
   openModal(modalHead('🏫 ' + exam.title) +
     '<div class="modal-body">' +
       '<div class="exam-created-meta"><b>시험 코드 ' + esc(exam.code) + ' · ' + gradeLabel(exam.grade) + ' · ' + examModeLabel(exam.mode) + ' · ' + exam.items.length + '문제' + (exam.timeLimit ? ' · 제한 시간 ' + exam.timeLimit + '분' : '') + '</b></div>' +
-      '<p class="muted">우리 반 모두 같은 문제·순서로 함께 응시해요.' + (exam.mode === 'mixed' ? ' 혼합 시험은 문항마다 빈칸 고르기와 직접 쓰기가 번갈아 나와요.' : '') + ' 시작하면 선생님 화면에 제출 현황이 바로 보여요!' + (exam.timeLimit ? ' ⏱ 시간이 다 되면 자동으로 제출돼요.' : '') + '</p>' +
+      '<p class="muted">같은 문제·순서로 응시해요.' + (exam.mode === 'mixed' ? ' 혼합 시험은 문항마다 빈칸 고르기와 직접 쓰기가 번갈아 나와요.' : '') + ' 시작하면 제출 결과가 이 기기의 교사 화면(기록)에 저장돼요. (서버 없음)' + (exam.timeLimit ? ' ⏱ 시간이 다 되면 자동으로 제출돼요.' : '') + '</p>' +
       whoBlock +
       '<div class="err-msg" id="mNameErr"></div>' +
       '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
       '<button class="btn primary" type="button" id="mClassGo">시험 시작 →</button></div>' +
     '</div>');
   $('#mClassGo').onclick = async function () {
-    var nm, num, gr;
+    var nm, num, gr, sc, cn;
     if (hasLogin) {
       nm = st.name; num = st.num || ''; gr = Number(st.grade) || (isAll ? 2 : Number(exam.grade)) || 1;
+      sc = normSchool(st.school || settings.school); cn = normClassNum(st.classNum || settings.classNum);
     } else {
-      nm = norm($('#mName').value);
+      sc = normSchool($('#mSchool').value); cn = normClassNum($('#mClassNum').value);
+      nm = norm($('#mName').value); num = normNum($('#mNum').value);
+      if (!sc) { $('#mNameErr').textContent = '학교 이름을 적어 주세요.'; $('#mSchool').focus(); return; }
+      if (!cn) { $('#mNameErr').textContent = '반을 적어 주세요.'; $('#mClassNum').focus(); return; }
+      if (!num) { $('#mNameErr').textContent = '번호를 적어 주세요.'; $('#mNum').focus(); return; }
       if (!nm) { $('#mNameErr').textContent = '이름을 적어 주세요.'; $('#mName').focus(); return; }
-      num = normNum($('#mNum').value);
       gr = isAll ? Number($('#mGrade').value) : Number(exam.grade);
     }
-    var student = hasLogin ? (students.find(function (s) { return s.key === st.key; }) || Object.assign({}, st)) : touchStudent(nm, num, gr, clsCode());
+    var student = hasLogin ? (students.find(function (s) { return s.key === st.key; }) || Object.assign({}, st)) : touchStudent(nm, num, gr, sc, cn);
     var prev = (examResults[exam.code] || []).filter(function (x) { return x.studentKey === student.key; });
-    if (!prev.length && fbBase()) {
-      /* 이미 다른 기기에서 제출했는지 확인 (P9) */
-      var rr = await fbReq('c_results/' + exam.code + '/' + encodeURIComponent(student.key), 'GET');
-      if (rr && rr.ok && rr.data && rr.data.studentKey) prev = [rr.data];
-    }
     var go = function () {
       /* v9: 확인 모달을 먼저 닫아요. (예전에는 모달이 시험 화면 위를 그대로 덮어 ✕ 를 눌러야 시험이 보였어요) */
       closeModal();
@@ -5463,17 +5740,8 @@ function renderTeacherSub() {
 function padClock(ts) { var d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
 function updateTeacherSyncBar() {
   var el = $('#recSyncStatus'); if (!el) return;
-  if (!fbBase()) { el.textContent = '이 기기(localStorage) 모드 — 인터넷 연결 없이도 기록이 저장돼요.'; el.className = 'sync-status local'; return; }
-  if (cloudSyncState.ok === true) {
-    el.innerHTML = '☁ 실시간 동기화 중 · 마지막 ' + esc(padClock(cloudSyncState.at)) + ' · 다른 기기에서 로그인한 학생도 자동으로 모여요';
-    el.className = 'sync-status ok';
-  } else if (cloudSyncState.ok === false) {
-    el.innerHTML = '⚠ 실시간 동기화 대기 — Firebase 규칙에 <b>c_students</b>·<b>c_records</b> 읽기/쓰기를 추가해 주세요. 지금은 이 기기 기록만 보여요.';
-    el.className = 'sync-status warn';
-  } else {
-    el.textContent = '☁ 실시간 동기화 확인 중…';
-    el.className = 'sync-status';
-  }
+  el.innerHTML = '<span class="server-badge local">💾 이 기기 저장 · 서버 없음</span> <span class="server-badge sheet">📗 구글 시트 연결 가능</span>';
+  el.className = 'sync-status local';
 }
 function refreshTeacherView() {
   if (!teacherUnlocked) return;
@@ -5486,18 +5754,12 @@ function refreshTeacherView() {
   updateTeacherSyncBar();
 }
 function manualCloudRefresh() {
-  /* P13: 자동 동기화와 겹쳐도 반드시 한 번 더 강제로 읽고, 끝난 뒤에 그려요 */
   var btn = $('#btnRecRefresh');
   if (btn) { btn.disabled = true; btn.textContent = '🔄 새로고침 중…'; }
-  toast('☁ 최신 기록을 불러오는 중이에요…', 1200);
-  syncClassCloud({ force: true }).then(function () {
-    if (btn) { btn.disabled = false; btn.textContent = '🔄 새로고침'; }
-    updateTeacherSyncBar();
-    refreshTeacherView();
-    syncLevelTestFromCloud({ force: true }).then(function (lr) { if (lr && lr.applied && teacherSub === 'leveltest') renderLevelTestTeacher(); });
-    if (cloudSyncState.ok === true) toast('☁ 새로고침 완료 — 학생 ' + rankEntries().length + '명 · 기록 ' + records.length + '건', 1900);
-    else toast('동기화가 아직 준비되지 않았어요. Firebase 규칙(c_meta · c_students · c_records)을 확인해 주세요.', 3000);
-  });
+  refreshTeacherView();
+  if (btn) { btn.disabled = false; btn.textContent = '🔄 새로고침'; }
+  updateTeacherSyncBar();
+  toast('💾 이 기기 저장 기록을 새로고침했어요 — 학생 ' + rankEntries().length + '명 · 기록 ' + records.length + '건', 1900);
 }
 
 /* ═══════════════ 교사: 기록 대시보드 ═══════════════ */
@@ -5505,15 +5767,15 @@ function classCodesPresent() {
   var set = {};
   students.forEach(function (s) { set[classOf(s)] = true; });
   records.forEach(function (r) { set[classOf(r)] = true; });
-  set[clsCode()] = true;
+  set[currentClassTag() || '학급 미지정'] = true;
   return Object.keys(set).sort();
 }
 function renderRecords() {
   var cf = $('#recClassFilter');
   var codes = classCodesPresent();
   if (recClass !== 'all' && codes.indexOf(recClass) === -1) recClass = 'all';
-  cf.innerHTML = '<option value="all">전체 반 (' + codes.length + ')</option>' + codes.map(function (c) {
-    return '<option value="' + esc(c) + '">반 ' + esc(c) + (c === clsCode() ? ' · 우리 반' : '') + '</option>';
+  cf.innerHTML = '<option value="all">전체 학급 (' + codes.length + ')</option>' + codes.map(function (c) {
+    return '<option value="' + esc(c) + '">' + esc(c) + (c === currentClassTag() ? ' · 우리 학급' : '') + '</option>';
   }).join('');
   cf.value = recClass;
   var sf = $('#recStudentFilter');
@@ -5525,7 +5787,7 @@ function renderRecords() {
   });
   if (recStudent !== 'all' && !map[recStudent]) recStudent = 'all';
   sf.innerHTML = '<option value="all">전체 학생 (' + listS.length + '명)</option>' +
-    listS.map(function (s) { return '<option value="' + esc(s.key) + '">' + esc(s.name) + ' · ' + gradeLabel(s.grade) + (s.num ? ' ' + esc(s.num) + '번' : '') + ' · 반 ' + esc(classOf(s)) + '</option>'; }).join('');
+    listS.map(function (s) { return '<option value="' + esc(s.key) + '">' + esc(s.name) + ' · ' + gradeLabel(s.grade) + (s.num ? ' ' + esc(s.num) + '번' : '') + ' · ' + esc(classOf(s)) + '</option>'; }).join('');
   sf.value = recStudent;
   $('#recGradeFilter').value = recGrade;
   $('#recModeFilter').value = recMode;
@@ -5601,7 +5863,7 @@ function renderKpis() {
   var avg = scored.length ? Math.round(scored.reduce(function (sum, r) { return sum + (r.correct / r.total) * 100; }, 0) / scored.length) : null;
   var parts = {};
   records.forEach(function (r) { if (r.studentKey) parts[r.studentKey] = true; });
-  students.forEach(function (s) { if (classCodeOfStudent(s) === clsCode()) parts[s.key] = true; });
+  students.forEach(function (s) { if (inCurrentClass(s)) parts[s.key] = true; });
   var top = topStats()[0];
   var topWord = top ? top.word : '—';
   var topSub = top ? top.wrong + '회' : '';
@@ -5653,7 +5915,7 @@ function renderRecList() {
     var pct = r.total > 0 ? Math.round((r.correct / r.total) * 100) : null;
     var ww = r.wrongWords || [];
     var meta = '<span class="pill grade-pill">' + gradeLabel(r.grade) + '</span>' +
-      '<span class="pill class-pill">반 ' + esc(classOf(r)) + '</span>' +
+      '<span class="pill class-pill">🏫 ' + esc(classOf(r)) + '</span>' +
       '<span class="pill ' + modePillClass(r.mode) + '">' + esc(r.modeLabel || r.mode) + '</span>' +
       '<span>' + esc(fmtDateTime(r.date)) + '</span>' +
       (r.examTitle ? '<span>· ' + esc(r.examTitle) + '</span>' : '') +
@@ -5733,7 +5995,7 @@ function openManualAddModal() {
       '<p class="muted">구두·종이 받아쓰기 점수나 관찰 메모를 선생님이 직접 기록할 수 있어요.</p>' +
       '<div style="display:grid;grid-template-columns:1fr 0.6fr;gap:9px">' +
         '<label class="field"><span>학생 이름</span><input id="mName2" type="text" maxlength="12" placeholder="예: 김민수" autocomplete="off"></label>' +
-        '<label class="field"><span>번호 (선택)</span><input id="mNum2" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label>' +
+        '<label class="field"><span>번호</span><input id="mNum2" type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label>' +
       '</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">' +
         '<label class="field"><span>학년</span><select id="mGrade2"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option><option value="4">4학년</option><option value="5">5학년</option><option value="6">6학년</option></select></label>' +
@@ -5764,18 +6026,17 @@ function openManualAddModal() {
     var wrongWords = norm($('#mWrong2').value).split(/[,\n\/·]/).map(function (w) { return norm(w); }).filter(function (w) { return !!w; }).map(function (w) { return { itemId: (byWord.get(w) || {}).id || null, word: w, given: '' }; });
     var memo = norm($('#mMemo2').value);
     if (!total && !wrongWords.length && !memo) { $('#mManErr').textContent = '점수·틀린 낱말·메모 중 하나는 적어 주세요.'; return; }
-    var student = touchStudent(nm, num, gr, recClass !== 'all' ? recClass : clsCode());
+    var student = touchStudent(nm, num, gr, settings.school, settings.classNum);
     var now = nowIso();
     var rec = {
       id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 99999),
-      studentKey: student.key, name: student.name, num: student.num || '', grade: gr,
-      classCode: classOf(student),
+      studentKey: student.key, name: student.name, num: student.num || '', number: student.num || '', grade: gr,
+      school: normSchool(student.school), classNum: normClassNum(student.classNum),
       mode: 'manual', modeLabel: '직접 기록 · ' + kind, source: 'manual',
       correct: correct, total: total, score: total > 0 ? Math.round(correct / total * 100) : null,
       hints: 0, wrongWords: wrongWords, memo: memo, examCode: null, examTitle: null, date: now
     };
     records.unshift(rec); save(LS.records, records);
-    putCloudRecord(rec);
     // 통계 반영(틀린 낱말은 ‘자주 틀리는 단어’ 분석에 누적)
     wrongWords.forEach(function (w) {
       var s = stats[w.word];
@@ -5888,9 +6149,11 @@ function splitRosterCells(line) {
   cells.push(norm(cur));
   return cells.filter(function (c) { return c !== ''; });
 }
-function parseRosterText(text, defaultGrade) {
+function parseRosterText(text, defaultGrade, school, classNum) {
   var out = [], seen = {};
   var defG = Number(defaultGrade) || 2;
+  var defS = normSchool(school != null ? school : settings.school);
+  var defC = normClassNum(classNum != null ? classNum : settings.classNum);
   String(text == null ? '' : text).replace(/^\uFEFF/, '').split(/\r?\n/).forEach(function (raw) {
     var cells = splitRosterCells(raw);
     if (!cells.length) return;
@@ -5921,10 +6184,10 @@ function parseRosterText(text, defaultGrade) {
     name = norm(name).replace(/^[\*\-·•]\s*/, '').replace(/\s+/g, ' ');
     if (!name) return;
     if (name.length > 20) name = name.slice(0, 20);
-    var key = studentKey(name, num, grade);
+    var key = studentKey(name, num, grade, defS, defC);
     if (seen[key]) return;
     seen[key] = true;
-    out.push({ key: key, name: name, num: num, grade: grade });
+    out.push({ key: key, school: defS, name: name, num: num, grade: grade, classNum: defC });
   });
   return out;
 }
@@ -5963,7 +6226,7 @@ function openBulkRosterModal() {
   var gopts = [1, 2, 3, 4, 5, 6].map(function (g) { return '<option value="' + g + '">' + GRADE_NAMES[g] + '</option>'; }).join('');
   openModal(modalHead('📋 학생 명단 일괄 등록') +
     '<div class="modal-body">' +
-      '<p class="muted">엑셀·구글시트에서 복사한 명단을 붙여넣거나 CSV/TSV 파일을 올려 주세요. <b>번호 + 이름</b>(탭·쉼표·공백 구분) 또는 <b>이름만</b> 한 줄씩도 인식해요. 줄에 <b>2학년</b>처럼 학년이 있으면 그 학년으로 들어가요.</p>' +
+      '<p class="muted">엑셀·구글시트에서 복사한 명단을 붙여넣거나 CSV/TSV 파일을 올려 주세요. <b>번호 + 이름</b>(탭·쉼표·공백 구분) 또는 <b>이름만</b> 한 줄씩도 인식해요. 줄에 <b>2학년</b>처럼 학년이 있으면 그 학년으로 들어가요.<br>현재 학급: <b>' + esc(classInfoLabel()) + '</b> (⚙️ 설정의 학급 정보로 등록돼요)</p>' +
       '<label class="field"><span>기본 학년 (줄에 학년이 없을 때)</span><select id="bulkGrade">' + gopts + '</select></label>' +
       '<label class="field"><span>명단 붙여넣기</span>' +
         '<textarea id="bulkText" rows="6" placeholder="예)\n1\t김민수\n2\t이서연\n3,박지호\n4 최하은\n또는 이름만 한 줄씩"></textarea></label>' +
@@ -5979,7 +6242,7 @@ function openBulkRosterModal() {
   if (current) $('#bulkGrade').value = String(Number(current.grade) || 2);
   else if (recGrade !== 'all') $('#bulkGrade').value = String(recGrade);
   var refresh = function () {
-    var rows = parseRosterText($('#bulkText').value, Number($('#bulkGrade').value) || 2);
+    var rows = parseRosterText($('#bulkText').value, Number($('#bulkGrade').value) || 2, settings.school, settings.classNum);
     $('#bulkErr').textContent = '';
     renderBulkPreview(rows);
     $('#bulkSave').disabled = !rows.length;
@@ -6000,43 +6263,32 @@ function openBulkRosterModal() {
     });
   });
   $('#bulkSave').onclick = function () {
-    var rows = parseRosterText($('#bulkText').value, Number($('#bulkGrade').value) || 2);
+    var rows = parseRosterText($('#bulkText').value, Number($('#bulkGrade').value) || 2, settings.school, settings.classNum);
     if (!rows.length) { $('#bulkErr').textContent = '등록할 학생이 없어요.'; return; }
-    var cc = clsCode();
     var added = 0, updated = 0;
-    var jobs = rows.map(function (r) {
+    rows.forEach(function (r) {
       var st = students.find(function (s) { return s.key === r.key; });
-      if (!st) { st = { key: r.key, name: r.name, num: r.num, grade: r.grade, classCode: cc, lastSeen: nowIso() }; students.push(st); added++; }
-      else { st.name = r.name; st.num = r.num; st.grade = r.grade; st.classCode = cc; updated++; }
+      if (!st) { st = { key: r.key, school: r.school, name: r.name, num: r.num, grade: r.grade, classNum: r.classNum, lastSeen: nowIso() }; students.push(st); added++; }
+      else { st.school = r.school; st.name = r.name; st.num = r.num; st.grade = r.grade; st.classNum = r.classNum; updated++; }
       var p = studentPointsFields(st);
       st.points = p.points; st.learnedCount = p.learnedCount; st.quizCorrect = p.quizCorrect;
       st.writeCorrect = p.writeCorrect; st.graduatedCount = p.graduatedCount; st.examCount = p.examCount; st.levelScore = p.levelScore;
-      return putCloudStudent(st, { identityOnly: true }); // P4: 신원 필드만 PATCH — 기존 점수·기록 보존
     });
     save(LS.students, students);
     closeModal();
     renderRoster(); renderRecords();
     toast('학생 명단 ' + rows.length + '명을 등록했어요. (' + added + '명 새로, ' + updated + '명 업데이트)', 2200);
-    if (!fbBase()) return;
-    Promise.all(jobs).then(function (res) {
-      if (res.every(function (r) { return r && r.skipped; })) return;
-      var ok = res.filter(function (r) { return r && r.ok; }).length;
-      if (ok === res.length) toast('☁ 학생 명단 ' + ok + '명을 DB에도 저장했어요. 다른 패드에도 바로 보여요.', 2600);
-      else toast('이 기기에는 ' + rows.length + '명 저장됐어요. DB에는 ' + ok + '명만 저장 — c_students 규칙을 확인해 주세요.', 3400);
-    });
   };
 }
 function renderRoster() {
   var box = $('#rosterList'); if (!box) return;
-  var cc = clsCode();
-  var list = students.filter(function (s) { return classCodeOfStudent(s) === cc; })
+  var list = students.filter(function (s) { return inCurrentClass(s); })
     .sort(function (a, b) {
       return (Number(a.grade) - Number(b.grade)) || ((Number(a.num) || 999) - (Number(b.num) || 999)) || String(a.name).localeCompare(String(b.name));
     });
   var sum = $('#rosterSummary');
   if (sum) {
-    sum.innerHTML = '반 <b>' + esc(cc) + '</b> · 학생 <b>' + list.length + '</b>명' +
-      (cloudSyncState.ok === false ? ' · <span class="warn-inline">⚠ c_students 규칙을 추가하면 다른 기기에서 로그인한 학생도 자동으로 모여요</span>' : '');
+    sum.innerHTML = '학급 <b>' + esc(classInfoLabel()) + '</b> · 학생 <b>' + list.length + '</b>명 · 💾 이 기기 저장 · 서버 없음';
   }
   if (!list.length) {
     box.innerHTML = '<div class="wc-empty">아직 등록된 학생이 없어요.<br>‘📋 학생 명단 일괄 등록’으로 엑셀에서 복사한 명단을 한 번에 넣어 보세요.</div>';
@@ -6055,19 +6307,19 @@ function renderRoster() {
       '</span></div>';
   }).join('');
 }
-function rekeyStudent(oldKey, newKey, nm, nu, gr, cc) {
-  students.forEach(function (s) { if (s.key === oldKey) { s.key = newKey; s.name = nm; s.num = nu; s.grade = gr; if (cc) s.classCode = cc; } });
+function rekeyStudent(oldKey, newKey, nm, nu, gr, sc, cn) {
+  students.forEach(function (s) { if (s.key === oldKey) { s.key = newKey; s.name = nm; s.num = nu; s.grade = gr; s.school = sc; s.classNum = cn; } });
   var touched = [];
   records.forEach(function (r) {
-    if (r && r.studentKey === oldKey) { r.studentKey = newKey; r.name = nm; r.num = nu; r.grade = gr; touched.push(r); }
+    if (r && r.studentKey === oldKey) { r.studentKey = newKey; r.name = nm; r.num = nu; r.number = nu; r.grade = gr; r.school = sc; r.classNum = cn; touched.push(r); }
   });
-  if (touched.length) { save(LS.records, records); touched.forEach(function (r) { putCloudRecord(r); }); }
+  if (touched.length) { save(LS.records, records); }
   if (doneMap[oldKey]) { doneMap[newKey] = doneMap[oldKey]; delete doneMap[oldKey]; save(LS.done, doneMap); }
   if (wrongbook[oldKey]) { wrongbook[newKey] = wrongbook[oldKey]; delete wrongbook[oldKey]; save(LS.wrongbook, wrongbook); }
   if (levelTests[oldKey]) { levelTests[newKey] = levelTests[oldKey]; delete levelTests[oldKey]; save(LS.leveltests, levelTests); }
   Object.keys(examResults).forEach(function (code) {
     (examResults[code] || []).forEach(function (x) {
-      if (x && x.studentKey === oldKey) { x.studentKey = newKey; x.name = nm; x.num = nu; x.grade = gr; }
+      if (x && x.studentKey === oldKey) { x.studentKey = newKey; x.name = nm; x.num = nu; x.number = nu; x.grade = gr; x.school = sc; x.classNum = cn; }
     });
   });
   save(LS.examresults, examResults);
@@ -6084,9 +6336,15 @@ function openRosterEditModal(key) {
   var gopts = [1, 2, 3, 4, 5, 6].map(function (g) { return '<option value="' + g + '"' + (Number(st.grade) === g ? ' selected' : '') + '>' + GRADE_NAMES[g] + '</option>'; }).join('');
   openModal(modalHead('✏️ 학생 정보 수정') +
     '<div class="modal-body">' +
-      '<label class="field"><span>번호 (선택)</span><input id="mEditNum" type="text" inputmode="numeric" maxlength="3" value="' + esc(st.num || '') + '" autocomplete="off"></label>' +
-      '<label class="field"><span>이름</span><input id="mEditName" type="text" maxlength="12" value="' + esc(st.name) + '" autocomplete="off"></label>' +
-      '<label class="field"><span>학년</span><select id="mEditGrade">' + gopts + '</select></label>' +
+      '<div class="classinfo-grid">' +
+        '<label class="field"><span>학교 이름</span><input id="mEditSchool" type="text" maxlength="30" value="' + esc(st.school || settings.school || '') + '" autocomplete="off"></label>' +
+        '<label class="field"><span>학년</span><select id="mEditGrade">' + gopts + '</select></label>' +
+        '<label class="field"><span>반</span><input id="mEditClassNum" type="text" maxlength="4" value="' + esc(st.classNum || settings.classNum || '') + '" autocomplete="off"></label>' +
+      '</div>' +
+      '<div class="field-row" style="display:grid;grid-template-columns:0.7fr 1.3fr;gap:8px">' +
+        '<label class="field"><span>번호</span><input id="mEditNum" type="text" inputmode="numeric" maxlength="3" value="' + esc(st.num || '') + '" autocomplete="off"></label>' +
+        '<label class="field"><span>이름</span><input id="mEditName" type="text" maxlength="12" value="' + esc(st.name) + '" autocomplete="off"></label>' +
+      '</div>' +
       '<div class="err-msg" id="mEditErr"></div>' +
       '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
       '<button class="btn primary" type="button" id="mEditSave">저장</button></div>' +
@@ -6096,13 +6354,13 @@ function openRosterEditModal(key) {
     if (!nm) { $('#mEditErr').textContent = '이름을 적어 주세요.'; return; }
     var nu = normNum($('#mEditNum').value);
     var gr = Number($('#mEditGrade').value) || st.grade;
+    var sc = normSchool($('#mEditSchool').value) || normSchool(st.school) || normSchool(settings.school);
+    var cn = normClassNum($('#mEditClassNum').value) || normClassNum(st.classNum) || normClassNum(settings.classNum);
     var oldKey = st.key;
-    var newKey = studentKey(nm, nu, gr);
-    var cc = classCodeOfStudent(st);
-    if (newKey !== oldKey) rekeyStudent(oldKey, newKey, nm, nu, gr, cc);
-    st.name = nm; st.num = nu; st.grade = gr; st.classCode = cc;
+    var newKey = studentKey(nm, nu, gr, sc, cn);
+    if (newKey !== oldKey) rekeyStudent(oldKey, newKey, nm, nu, gr, sc, cn);
+    st.name = nm; st.num = nu; st.grade = gr; st.school = sc; st.classNum = cn;
     save(LS.students, students);
-    if (newKey !== oldKey) deleteCloudStudent(cc, oldKey);
     syncStudentDoc(st);
     if (current && (current.key === newKey || current.key === oldKey)) setCurrent(st);
     closeModal(); renderRoster(); renderRecords();
@@ -6112,10 +6370,8 @@ function openRosterEditModal(key) {
 function confirmDeleteRoster(key) {
   var st = students.find(function (s) { return s.key === key; }); if (!st) return;
   uiConfirm('학생을 명단에서 삭제할까요?', (st.num ? st.num + '번 ' : '') + st.name + ' 님을 학생 명단에서 지워요. 남아 있는 학습 기록은 삭제하지 않아요.', '삭제하기', function () {
-    var cc = classCodeOfStudent(st);
     students = students.filter(function (s) { return s.key !== key; });
     save(LS.students, students);
-    deleteCloudStudent(cc, key);
     renderRoster(); renderRecords();
     toast('학생을 명단에서 삭제했어요.', 1600);
   });
@@ -6359,7 +6615,7 @@ function showExamCreatedModal(exam, isRetest) {
       '<p class="muted" style="text-align:center">이 4자리 코드를 학생들에게 알려 주세요. 칠판에 크게 쓰거나 TV 화면으로 띄워도 좋아요!</p>' +
       '<div class="big-code">' + esc(exam.code) + '</div>' + meta +
       (exam.mode === 'mixed' ? '<p class="muted" style="text-align:center">🔀 혼합 방식은 문항 절반이 빈칸 고르기, 절반이 직접 쓰기로 나와요. 쓰기 문항에는 🔊 문장 듣기가 있어요.</p>' : '') +
-      '<p class="muted" style="text-align:center">학생은 왼쪽 주 메뉴(휴대폰은 아래 메뉴)의 <b>🏫 우리말 과거 시험</b>에서 코드를 넣으면 우리 반 모두 같은 문제로 함께 응시해요.</p>' +
+      '<p class="muted" style="text-align:center">학생은 왼쪽 주 메뉴(휴대폰은 아래 메뉴)의 <b>🏫 우리말 과거 시험</b>에서 코드를 넣으면 같은 문제로 응시해요. (이 기기 저장 · 서버 없음)</p>' +
       '<div class="modal-actions">' +
         '<button class="btn gold" type="button" id="mExamTv">📺 TV·전자칠판 화면 열기</button>' +
         '<button class="btn ghost" type="button" id="mExamModeToggle">' + examModeLabel(nextMode) + '(으)로 바꾸기</button>' +
@@ -6504,7 +6760,7 @@ function renderExamResultsBody() {
   var exam = exams.find(function (e) { return e.code === resultsCode; }); if (!exam) return;
   var results = uniqueResults(examResults[exam.code] || []).slice().sort(function (a, b) { return String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')); });
   if (!results.length) {
-    body.innerHTML = '<div class="wc-empty">아직 제출한 학생이 없어요. 학생들이 시험 코드 ‘' + esc(exam.code) + '’를 입력하고 응시하면 여기에 바로 모여요.</div>';
+    body.innerHTML = '<div class="wc-empty">아직 제출한 학생이 없어요. 이 기기에서 학생들이 시험 코드 ‘' + esc(exam.code) + '’를 입력하고 응시하면 여기에 바로 모여요.</div>';
     return;
   }
   var avg = Math.round(results.reduce(function (s, r) { return s + r.score; }, 0) / results.length);
@@ -6512,7 +6768,7 @@ function renderExamResultsBody() {
     '<div class="result-table">' + results.map(function (r) {
       var ww = r.wrongWords || [];
       return '<div class="er-row"><div class="er-main">' +
-        '<div class="er-name">' + esc(r.name) + (r.num ? ' <span class="pill">' + esc(r.num) + '번</span>' : '') + ' <span class="pill grade-pill">' + gradeLabel(r.grade) + '</span>' + (r.attempt > 1 ? ' <span class="pill">' + r.attempt + '번째 응시</span>' : '') + ((r.prevAttempts && r.prevAttempts.length) ? ' <span class="muted" style="font-size:11.5px">이전 응시: ' + r.prevAttempts.map(function (a) { return (Number(a.score) || 0) + '점'; }).join(' / ') + '</span>' : '') + '</div>' +
+        '<div class="er-name">' + (r.school ? '<span class="pill">' + esc(r.school) + '</span> ' : '') + (r.classNum ? '<span class="pill">' + esc(r.classNum) + '반</span> ' : '') + esc(r.name) + (r.num ? ' <span class="pill">' + esc(r.num) + '번</span>' : '') + ' <span class="pill grade-pill">' + gradeLabel(r.grade) + '</span>' + (r.attempt > 1 ? ' <span class="pill">' + r.attempt + '번째 응시</span>' : '') + ((r.prevAttempts && r.prevAttempts.length) ? ' <span class="muted" style="font-size:11.5px">이전 응시: ' + r.prevAttempts.map(function (a) { return (Number(a.score) || 0) + '점'; }).join(' / ') + '</span>' : '') + '</div>' +
         '<div class="er-meta">' + esc(fmtDateTime(r.submittedAt)) + (r.hints ? ' · 힌트 ' + r.hints + '회' : '') + ' · ' + fmtClock(r.timeUsedSec || 0) + ' 소요' + (r.timedOut ? ' · ⏰ 시간 초과 자동 제출' : '') + '</div>' +
         (ww.length ? '<div class="rec-wrong" style="margin-top:4px">' + ww.map(function (w) { return '<span class="wchip"><b>' + esc(w.word) + '</b>' + (w.given ? ' ← ' + esc(w.given) : '') + '</span>'; }).join('') + '</div>' : '') +
       '</div><div class="er-score">' + r.correct + '/' + r.total + '<span style="font-size:12px;color:var(--quiet)"> · ' + r.score + '점</span></div></div>';
@@ -6521,9 +6777,9 @@ function renderExamResultsBody() {
 function exportExamCsv(code) {
   var exam = exams.find(function (e) { return e.code === code; }); if (!exam) return;
   var results = uniqueResults(examResults[code] || []);
-  var rows = [['일시', '이름', '번호', '학년', '맞힌 수', '전체 문항', '점수(%)', '힌트 사용', '소요(초)', '틀린 낱말']];
+  var rows = [['일시', '학교', '학년', '반', '번호', '이름', '맞힌 수', '전체 문항', '점수(%)', '힌트 사용', '소요(초)', '틀린 낱말']];
   results.forEach(function (r) {
-    rows.push([fmtDateTimeFull(r.submittedAt), r.name, r.num || '', r.grade, r.correct, r.total, r.score, r.hints || 0, r.timeUsedSec || 0,
+    rows.push([fmtDateTimeFull(r.submittedAt), r.school || '', r.grade, r.classNum || '', r.num || r.number || '', r.name, r.correct, r.total, r.score, r.hints || 0, r.timeUsedSec || 0,
       (r.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(' / ')]);
   });
   downloadFile('sejong-gwageo-exam-' + code + '.csv', '\uFEFF' + rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n'), 'text/csv;charset=utf-8');
@@ -6532,23 +6788,6 @@ function exportExamCsv(code) {
 
 /* ═══════════════ 교사: 설정 · 백업 ═══════════════ */
 function renderSettings() {
-  var u = $('#fbUrl');
-  if (document.activeElement !== u) u.value = settings.firebaseUrl || '';
-  var cc = $('#classCodeInput');
-  if (cc && document.activeElement !== cc) cc.value = clsCode();
-  var cs = $('#classCodeStatus');
-  if (cs) cs.textContent = '지금 반 코드는 ' + clsCode() + '예요. 학생은 로그인 화면에서 이 반 코드를 넣어요.';
-  $('#fbStatus').textContent = fbBase()
-    ? '☁ 연동 주소: ' + fbBase() + (fbBase() === DEFAULT_FB_URL ? ' — 기본 자동 연동 주소가 내장되어 있어요(아이들 패드는 주소 입력 없이 자동 연동).' : ' — 교사가 지정한 주소를 사용해요.') + ' 시험 코드와 제출 결과가 이 주소로도 오가요. (인터넷이 막히면 자동으로 이 기기 모드)'
-    : '이 기기(localStorage) 모드로 동작해요. 주소를 비워 두어도 시험·제출·집계가 모두 이 기기 안에서 완벽하게 동작해요.';
-  var rh = $('#fbRulesHint');
-  if (rh) {
-    rh.innerHTML = '<b>실시간 현황(학생 로그인·기록·순위)에 필요한 RTDB 규칙:</b> ' +
-      (cloudSyncState.ok === true ? '✅ 지금 작동 중이에요.' :
-       cloudSyncState.ok === false ? '⚠ 아직 규칙이 없어요. Firebase 콘솔 → Realtime Database → 규칙에 v5 규칙 파일(firebase-rules-koreamunbub-v5.json)을 붙여넣어 주세요.' : '확인 중…') +
-      '<pre class="rules-pre">v5 규칙 파일: firebase-rules-koreamunbub-v5.json\n경로: c_students · c_records · c_exams · c_results · c_settings · c_meta\n· 점수 0~20000 범위 · 문자열 길이 검증 · 항목 삭제 방지(newData.exists)\n· c_meta/{반} 버전 마커로 폴링 트래픽 절감</pre>' +
-      (cloudSyncState.ok === false && cloudSyncState.err ? '<span class="muted"> (지금 응답: ' + esc(cloudSyncState.err) + ')</span>' : '');
-  }
   var ar = $('#setAllowRetake');
   if (ar && document.activeElement !== ar) ar.checked = settings.allowRetake !== false;
   var ars = $('#allowRetakeStatus');
@@ -6561,7 +6800,106 @@ function renderSettings() {
   if (hs) hs.textContent = settings.hideTeacherBtn === true
     ? '지금은 첫 화면에서 교사 버튼이 숨겨져 있어요. 위 교사 전용 주소를 북마크해 두거나, 첫 화면 제목을 5번 연속 탭하세요.'
     : '지금은 첫 화면에 ‘교사용 대시보드 입장’ 버튼이 보여요.';
+  renderClassInfoSettings();
   renderGsheetSettings();
+}
+
+/* ═══════════════ v10.4-off: 학급 정보 & 학생용 QR (서버 없음 · 외부 CDN 없이 QR 생성) ═══════════════ */
+function normQrInputs() {
+  return {
+    school: normSchool($('#ciSchool') ? $('#ciSchool').value : ''),
+    grade: normGrade($('#ciGrade') ? $('#ciGrade').value : '') || 0,
+    classNum: normClassNum($('#ciClassNum') ? $('#ciClassNum').value : '')
+  };
+}
+function studentAppUrl(v) {
+  var base = '';
+  try { base = (location.origin && location.origin !== 'null') ? (location.origin + location.pathname) : 'index.html'; }
+  catch (e) { base = 'index.html'; }
+  base = base.replace(/[?#].*$/, '');
+  var q = [];
+  if (v.school) q.push('school=' + encodeURIComponent(v.school));
+  if (v.grade) q.push('grade=' + encodeURIComponent(String(v.grade)));
+  if (v.classNum) q.push('class=' + encodeURIComponent(v.classNum));
+  return base + (q.length ? ('?' + q.join('&')) : '');
+}
+function qrSvgFor(text) {
+  if (typeof QR === 'undefined' || !QR.svg) return '';
+  /* 외부 CDN 없이 앱 안에 들어 있는 순수 JS QR 생성기로 SVG를 만들어요 */
+  return QR.svg(text, { ecl: 'M', quiet: 4, dark: '#1f1a17', light: '#ffffff' });
+}
+function renderClassInfoQr() {
+  var v = normQrInputs();
+  var panel = $('#qrPanel'), box = $('#qrBox'), urlEl = $('#qrUrlText'), cap = $('#qrCaption');
+  var ready = !!(v.school && v.grade && v.classNum);
+  if (panel) panel.hidden = !ready;
+  if (!ready) return;
+  var url = studentAppUrl(v);
+  if (urlEl) urlEl.textContent = url;
+  if (cap) cap.innerHTML = '<b>🏫 ' + esc(classTagOf(v)) + '</b> 학생용 주소 — QR을 찍으면 학교·학년·반이 자동으로 채워지고 <b>번호·이름</b>만 넣으면 입장해요. (구글 시트 주소·토큰은 QR에 넣지 않아요)';
+  if (box) box.innerHTML = qrSvgFor(url) + '<small class="muted">' + esc(classTagOf(v)) + ' · 스캔용 QR</small>';
+}
+function renderClassInfoSettings() {
+  var si = $('#ciSchool'), sg = $('#ciGrade'), sc = $('#ciClassNum');
+  if (si && document.activeElement !== si) si.value = settings.school || '';
+  if (sg && document.activeElement !== sg) sg.value = String(settings.classGrade || 2);
+  if (sc && document.activeElement !== sc) sc.value = settings.classNum || '';
+  var st = $('#classInfoStatus');
+  if (st) st.innerHTML = (settings.school && settings.classNum)
+    ? '지금 학급: <b>' + esc(classInfoLabel()) + '</b> · 이 학급 정보는 이 기기에 저장돼요.'
+    : '학교 이름·학년·반을 넣고 [🏫 학급 정보 저장]을 누르면 학생용 QR이 만들어져요.';
+  renderClassInfoQr();
+}
+function saveClassInfoFromSettings() {
+  var v = normQrInputs();
+  if (!v.school) { toast('학교 이름을 적어 주세요. (예: 전주부설초)', 2200); var e1 = $('#ciSchool'); if (e1) e1.focus(); return; }
+  if (!v.grade) { toast('학년을 골라 주세요.', 1800); return; }
+  if (!v.classNum) { toast('반을 적어 주세요. (예: 1)', 2200); var e2 = $('#ciClassNum'); if (e2) e2.focus(); return; }
+  settings.school = v.school; settings.classGrade = v.grade; settings.classNum = v.classNum;
+  save(LS.settings, settings);
+  renderClassInfoSettings();
+  toast('🏫 학급 정보를 저장했어요: ' + classTagOf(v) + ' — 학생용 QR이 만들어졌어요.', 2400);
+}
+function copyStudentUrlFromSettings() {
+  var v = normQrInputs();
+  if (!(v.school && v.grade && v.classNum)) { toast('먼저 학교 이름·학년·반을 넣고 [🏫 학급 정보 저장]을 눌러 주세요.', 2400); return; }
+  copyTextClipboard(studentAppUrl(v), '📋 학생용 주소를 복사했어요. QR과 같은 주소예요. (구글 시트 주소·토큰 없음)', '📋 학생용 주소', '아래 주소를 길게 눌러 전체 선택한 뒤 복사하세요.');
+}
+function qrPrintSheetHTML(v) {
+  var url = studentAppUrl(v);
+  return '<section class="qr-print-sheet" style="padding:24px;text-align:center;font-family:Pretendard,sans-serif">' +
+    '<div style="font-size:26px;font-weight:900;margin-bottom:6px">🏫 ' + esc(classTagOf(v)) + '</div>' +
+    '<div style="font-size:15px;color:#555;margin-bottom:14px">세종대왕의 우리말 맞춤법 · QR을 찍고 번호·이름만 넣으면 바로 입장!</div>' +
+    '<div style="display:inline-block;padding:14px;border:2px solid #222;border-radius:18px;background:#fff">' + qrSvgFor(url) + '</div>' +
+    '<div style="font-size:26px;font-weight:900;margin-top:14px">① QR 찍기 → ② 번호·이름 쓰기 → ③ 입장하기</div>' +
+    '<div style="font-size:12px;color:#777;margin-top:10px;word-break:break-all">' + esc(url) + '</div>' +
+    '</section>';
+}
+function printQrSheet(v) {
+  updatePrintRoot(qrPrintSheetHTML(v));
+  toast('🖨️ 인쇄 대화상자에서 A4 · 대상을 골라 주세요.', 2600);
+  setTimeout(function () { try { if (window.print) window.print(); } catch (e) {} }, 80);
+}
+function openQrBigModal() {
+  var v = normQrInputs();
+  if (!(v.school && v.grade && v.classNum)) { toast('먼저 학교 이름·학년·반을 넣고 [🏫 학급 정보 저장]을 눌러 주세요.', 2400); return; }
+  var url = studentAppUrl(v);
+  var svg = qrSvgFor(url).replace('<svg ', '<svg style="width:100%;height:100%;display:block" ');
+  openModal(modalHead('🏫 ' + esc(classTagOf(v)) + ' · 학생용 QR 크게 보기') +
+    '<div class="modal-body" style="text-align:center">' +
+      '<div id="qrBigHolder" style="display:inline-block;padding:12px;border:2px solid var(--line);border-radius:18px;background:#fff;max-width:100%">' +
+        '<div style="width:min(72vw,420px);height:min(72vw,420px)">' + svg + '</div>' +
+      '</div>' +
+      '<div style="font-size:18px;font-weight:900;margin-top:10px">QR을 찍고 번호·이름만 넣으면 입장!</div>' +
+      '<div class="qr-url">' + esc(url) + '</div>' +
+      '<div class="modal-actions" style="justify-content:center;margin-top:10px">' +
+        '<button class="btn primary" type="button" id="qrBigPrint">🖨️ QR 인쇄 / TV에 띄우기</button>' +
+        '<button class="btn ghost" type="button" id="qrBigCopy">📋 주소 복사</button>' +
+        '<button class="btn ghost" type="button" data-act="close">닫기</button>' +
+      '</div>' +
+    '</div>', 'qr-big-layer');
+  var pb = $('#qrBigPrint'); if (pb) pb.onclick = function () { printQrSheet(v); };
+  var cb = $('#qrBigCopy'); if (cb) cb.onclick = function () { copyStudentUrlFromSettings(); };
 }
 function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
 function downloadFile(filename, text, mime) {
@@ -6575,10 +6913,10 @@ function downloadFile(filename, text, mime) {
   } catch (e) { toast('파일을 만들지 못했어요.'); }
 }
 function exportRecordsCsv(rows) {
-  var head = ['일시', '학생', '번호', '학년', '방식', '시험/제목', '맞힌 수', '전체 문항', '점수(%)', '힌트 사용', '틀린 낱말', '교사 메모'];
+  var head = ['일시', '학교', '학년', '반', '번호', '이름', '방식', '시험/제목', '맞힌 수', '전체 문항', '점수(%)', '힌트 사용', '틀린 낱말', '교사 메모'];
   var out = [head].concat(rows.map(function (r) {
     var pct = r.total > 0 ? Math.round(r.correct / r.total * 100) : '';
-    return [fmtDateTimeFull(r.date), r.name, r.num || '', r.grade, r.modeLabel || r.mode, r.examTitle || '', r.total > 0 ? r.correct : '', r.total > 0 ? r.total : '', pct, r.hints || 0,
+    return [fmtDateTimeFull(r.date), r.school || '', r.grade || '', r.classNum || '', r.num || r.number || '', r.name, r.modeLabel || r.mode, r.examTitle || '', r.total > 0 ? r.correct : '', r.total > 0 ? r.total : '', pct, r.hints || 0,
       (r.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(' / '), r.memo || ''];
   }));
   var csv = '\uFEFF' + out.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
@@ -6588,7 +6926,8 @@ function exportRecordsCsv(rows) {
 function ymdCompact(d) { return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
 function backupData() {
   return {
-    app: 'sejong-spelling', version: 1, exportedAt: nowIso(),
+    app: 'sejong-spelling', appVersion: 'v10.4-off', version: 1, exportedAt: nowIso(),
+    classInfo: { school: settings.school || '', grade: settings.classGrade || '', classNum: settings.classNum || '' },
     settings: settings, students: students, records: records, stats: stats, done: doneMap,
     wrongbook: wrongbook, exams: exams, examresults: examResults, leveltests: levelTests,
     leveltestcustom: levelTestCustom
@@ -6601,10 +6940,11 @@ function exportJsonBackup() {
 function applyBackup(obj) {
   if (!obj || typeof obj !== 'object') { toast('백업 파일을 읽을 수 없어요.'); return; }
   if (obj.settings) {
-    var bs = Object.assign({ sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS, allowRetake: true, hideTeacherBtn: false }, obj.settings);
+    var bs = Object.assign({ sound: true, allowRetake: true, hideTeacherBtn: false, school: '', classGrade: '', classNum: '' }, obj.settings);
     if (bs.pin && !bs.pinHash) bs.pinHash = hashPin(normPin(bs.pin));
     delete bs.pin;
     if (typeof bs.pinHash !== 'string' || !/^[0-9a-f]{64}$/.test(bs.pinHash)) bs.pinHash = '';
+    if (typeof bs.teacherIdHash !== 'string' || !/^[0-9a-f]{64}$/.test(bs.teacherIdHash)) bs.teacherIdHash = '';
     bs.allowRetake = bs.allowRetake !== false;
     bs.hideTeacherBtn = bs.hideTeacherBtn === true;
     /* v10.3: 이 기기에만 있는 구글 시트 연동 설정은 백업에 없으면 지금 값을 그대로 지켜요 */
@@ -6614,10 +6954,10 @@ function applyBackup(obj) {
     bs.gsheetUrl = String(bs.gsheetUrl || '').trim();
     bs.gsheetToken = String(bs.gsheetToken || '').trim();
     bs.gsheetAuto = bs.gsheetAuto === true;
+    bs.school = normSchool(bs.school); bs.classGrade = normGrade(bs.classGrade) || ''; bs.classNum = normClassNum(bs.classNum);
+    delete bs.classCode;
     settings = bs;
   }
-  if (!String(settings.firebaseUrl || '').trim()) settings.firebaseUrl = DEFAULT_FB_URL;
-  if (normClassCode(settings.classCode).length !== 4) settings.classCode = DEFAULT_CLASS; else settings.classCode = normClassCode(settings.classCode);
   if (Array.isArray(obj.students)) students = obj.students;
   if (Array.isArray(obj.records)) records = obj.records;
   if (obj.stats && typeof obj.stats === 'object') stats = obj.stats;
@@ -6654,8 +6994,8 @@ function roundShortLabel(iso) {
 function roundEntryFromRecord(r) {
   var total = Number(r.total) || 0, correct = Number(r.correct) || 0;
   return {
-    studentKey: r.studentKey || '', name: r.name || '', num: r.num || '', grade: Number(r.grade) || 0,
-    classCode: classOf(r), correct: correct, total: total,
+    studentKey: r.studentKey || '', school: normSchool(r.school || settings.school), name: r.name || '', num: r.num || '', number: r.num || '', grade: Number(r.grade) || 0,
+    classNum: normClassNum(r.classNum || settings.classNum), correct: correct, total: total,
     score: total > 0 ? Math.round(correct / total * 100) : (Number(r.score) || 0),
     hints: Number(r.hints) || 0,
     wrongWords: (Array.isArray(r.wrongWords) ? r.wrongWords : []).map(function (w) { return { word: (w && w.word) || '', given: (w && w.given) || '', itemId: (w && w.itemId) || '' }; }),
@@ -6666,8 +7006,8 @@ function roundEntryFromRecord(r) {
 }
 function roundEntryFromExamResult(r, ex) {
   return {
-    studentKey: r.studentKey || '', name: r.name || '', num: r.num || '', grade: Number(r.grade) || 0,
-    classCode: r.classCode || clsCode(), correct: Number(r.correct) || 0, total: Number(r.total) || 0,
+    studentKey: r.studentKey || '', school: normSchool(r.school || settings.school), name: r.name || '', num: r.num || '', number: r.num || '', grade: Number(r.grade) || 0,
+    classNum: normClassNum(r.classNum || settings.classNum), correct: Number(r.correct) || 0, total: Number(r.total) || 0,
     score: Number(r.score) || 0, hints: Number(r.hints) || 0,
     wrongWords: (Array.isArray(r.wrongWords) ? r.wrongWords : []).map(function (w) { return { word: (w && w.word) || '', given: (w && w.given) || '', itemId: (w && w.itemId) || '' }; }),
     date: r.submittedAt || '', mode: 'class', modeLabel: '우리말 과거시험',
@@ -6730,9 +7070,11 @@ function buildExamRound(code) {
   });
   var summary = summarizeRoundEntries(entries);
   var title = (ex && ex.title) || (entries[0] && entries[0].examTitle) || ('우리말 과거시험 ' + code);
+  var first = entries[0] || {};
   return {
     id: 'exam:' + code, kind: 'exam', examCode: code, title: title,
-    at: latest || nowIso(), startedAt: earliest || latest || nowIso(), classCode: clsCode(),
+    at: latest || nowIso(), startedAt: earliest || latest || nowIso(),
+    school: normSchool(first.school || settings.school), grade: Number(first.grade) || Number(settings.classGrade) || 0, classNum: normClassNum(first.classNum || settings.classNum),
     entries: entries.slice(0, ROUND_MAX_ENTRIES), summary: summary
   };
 }
@@ -6754,9 +7096,11 @@ function buildSessionRounds() {
     var start = arr[0].date || nowIso(), end = arr[arr.length - 1].date || start;
     var d = new Date(start);
     var when = isNaN(d.getTime()) ? '' : ((d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()));
+    var firstS = arr[0] || {};
     return {
       id: 'session:' + start, kind: 'session', examCode: null,
-      title: '퀴즈·실력 테스트 (' + when + ' 시작)', at: end, startedAt: start, classCode: clsCode(),
+      title: '퀴즈·실력 테스트 (' + when + ' 시작)', at: end, startedAt: start,
+      school: normSchool(firstS.school || settings.school), grade: Number(firstS.grade) || Number(settings.classGrade) || 0, classNum: normClassNum(firstS.classNum || settings.classNum),
       entries: entries.slice(0, ROUND_MAX_ENTRIES), summary: summary
     };
   });
@@ -6827,9 +7171,10 @@ function selectedRound() {
 }
 function roundEntryToRecord(e) {
   var id = e.recordId || ('r_imp_' + hashStr((e.studentKey || e.name) + '|' + (e.date || '') + '|' + (e.examCode || '') + '|' + (e.score || 0)).toString(36));
+  var sc = normSchool(e.school || settings.school), cn = normClassNum(e.classNum || settings.classNum);
   return {
-    id: id.slice(0, 46), studentKey: e.studentKey || studentKey(e.name, e.num, e.grade || 1), name: e.name || '', num: e.num || '',
-    grade: Number(e.grade) || 1, classCode: e.classCode || clsCode(), correct: Number(e.correct) || 0, total: Number(e.total) || 0,
+    id: id.slice(0, 46), studentKey: e.studentKey || studentKey(e.name, e.num, e.grade || 1, sc, cn), school: sc, name: e.name || '', num: e.num || '', number: e.num || '',
+    grade: Number(e.grade) || 1, classNum: cn, correct: Number(e.correct) || 0, total: Number(e.total) || 0,
     score: Number(e.score) || 0, hints: Number(e.hints) || 0, hintCorrect: 0, choiceCorrect: 0, writeCorrect: 0,
     wrongWords: (e.wrongWords || []).slice(), itemIds: [], memo: '',
     examCode: e.examCode || null, examTitle: e.examTitle || null, date: e.date || nowIso(),
@@ -6838,9 +7183,10 @@ function roundEntryToRecord(e) {
   };
 }
 function roundEntryToExamResult(e) {
+  var sc2 = normSchool(e.school || settings.school), cn2 = normClassNum(e.classNum || settings.classNum);
   return {
-    studentKey: e.studentKey || studentKey(e.name, e.num, e.grade || 1), name: e.name || '', num: e.num || '', grade: Number(e.grade) || 1,
-    classCode: e.classCode || clsCode(), correct: Number(e.correct) || 0, total: Number(e.total) || 0, score: Number(e.score) || 0,
+    studentKey: e.studentKey || studentKey(e.name, e.num, e.grade || 1, sc2, cn2), school: sc2, name: e.name || '', num: e.num || '', number: e.num || '', grade: Number(e.grade) || 1,
+    classNum: cn2, correct: Number(e.correct) || 0, total: Number(e.total) || 0, score: Number(e.score) || 0,
     hints: Number(e.hints) || 0, wrongWords: (e.wrongWords || []).slice(), submittedAt: e.date || nowIso(),
     timeUsedSec: Number(e.timeUsedSec) || 0, attempt: Number(e.attempt) || 1, prevAttempts: [], timedOut: !!e.timedOut,
     examCode: e.examCode || null, examTitle: e.examTitle || ''
@@ -6852,11 +7198,12 @@ function roundToJsonBackup(round) {
   var examRes = round.kind === 'exam' ? round.entries.map(roundEntryToExamResult) : [];
   var s = round.summary || summarizeRoundEntries(round.entries);
   return {
-    app: 'sejong-spelling', kind: 'round-backup', version: 2, appVersion: 'v10.3',
+    app: 'sejong-spelling', kind: 'round-backup', version: 2, appVersion: 'v10.4-off',
     exportedAt: nowIso(),
     meta: {
       roundId: round.id, title: round.title, kind: round.kind, examCode: round.examCode || null,
-      examTitle: round.kind === 'exam' ? round.title : null, classCode: round.classCode || clsCode(),
+      examTitle: round.kind === 'exam' ? round.title : null,
+      school: normSchool(round.school || settings.school), grade: Number(round.grade) || Number(settings.classGrade) || 0, classNum: normClassNum(round.classNum || settings.classNum),
       startedAt: round.startedAt || round.at, at: round.at, endedAt: round.at,
       count: s.count, avg: s.avg, best: s.best || null, topWrong: (s.topWrong || []).slice(0, 10)
     },
@@ -6870,16 +7217,17 @@ function roundToMarkdown(round) {
   lines.push('# 👑 세종대왕의 우리말 맞춤법 — 이번 판 기록');
   lines.push('');
   lines.push('- **판**: ' + mdCell(round.title) + (round.examCode ? ' (시험 코드 ' + round.examCode + ')' : ''));
-  lines.push('- **일시**: ' + fmtDateTimeFull(round.at) + ' · **반 코드**: ' + mdCell(round.classCode || clsCode()));
+  lines.push('- **일시**: ' + fmtDateTimeFull(round.at) + ' · **학급**: ' + mdCell(classTagOf(round) || classInfoLabel()));
+  lines.push('- **학교**: ' + mdCell(round.school || settings.school || '') + ' · **학년**: ' + (round.grade ? round.grade + '학년' : '') + ' · **반**: ' + mdCell(round.classNum || settings.classNum || ''));
   lines.push('- **참여**: ' + s.count + '명 · **평균** ' + s.avg + '점' + (s.best ? ' · **최고** ' + mdCell(s.best.name) + ' ' + s.best.score + '점' : ''));
   lines.push('');
   lines.push('## 📊 학생별 결과');
   lines.push('');
-  lines.push('| 순위 | 이름 | 번호 | 학년 | 맞힌 문항 | 정답률 | 힌트 | 틀린 낱말 |');
-  lines.push('|---:|---|---:|---:|---:|---:|---:|---|');
+  lines.push('| 순위 | 학교 | 학년 | 반 | 번호 | 이름 | 맞힌 문항 | 정답률 | 힌트 | 틀린 낱말 |');
+  lines.push('|---:|---|---:|---:|---:|---|---:|---:|---:|---|');
   round.entries.forEach(function (e, i) {
     var ww = (e.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(', ');
-    lines.push('| ' + (i + 1) + ' | ' + mdCell(e.name) + ' | ' + mdCell(e.num || '') + ' | ' + (e.grade ? e.grade + '학년' : '') + ' | ' + e.correct + '/' + e.total + ' | ' + e.score + '% | ' + (e.hints || 0) + ' | ' + mdCell(ww) + ' |');
+    lines.push('| ' + (i + 1) + ' | ' + mdCell(e.school || round.school || '') + ' | ' + (e.grade ? e.grade + '학년' : '') + ' | ' + mdCell(e.classNum || round.classNum || '') + ' | ' + mdCell(e.num || e.number || '') + ' | ' + mdCell(e.name) + ' | ' + e.correct + '/' + e.total + ' | ' + e.score + '% | ' + (e.hints || 0) + ' | ' + mdCell(ww) + ' |');
   });
   lines.push('');
   lines.push('## ❌ 자주 틀린 단어 TOP ' + Math.min(10, s.topWrong.length));
@@ -6903,8 +7251,10 @@ function roundToXlsxBytes(round) {
     [],
     ['판 이름', round.title],
     ['종류', round.kind === 'exam' ? ('우리말 과거시험' + (round.examCode ? ' (코드 ' + round.examCode + ')' : '')) : '퀴즈 · 실력 테스트'],
+    ['학교', round.school || settings.school || ''],
+    ['학년', round.grade ? round.grade + '학년' : (settings.classGrade ? settings.classGrade + '학년' : '')],
+    ['반', round.classNum || settings.classNum || ''],
     ['일시', fmtDateTimeFull(round.at)],
-    ['반 코드', round.classCode || clsCode()],
     ['참여 학생', s.count + '명'],
     ['평균 점수', s.avg + '점'],
     ['최고 점수', s.best ? (s.best.name + ' ' + s.best.score + '점') : '—'],
@@ -6915,7 +7265,7 @@ function roundToXlsxBytes(round) {
   s.topWrong.slice(0, 10).forEach(function (w, i) {
     sumRows.push([n(i + 1), w.word, w.topForm || w.wrong || '', n(w.count), n(w.students)]);
   });
-  var head = ['순위', '이름', '번호', '학년', '맞힌 문항', '전체 문항', '정답률(%)', '힌트', '틀린 낱말', '시각', '비고'];
+  var head = ['순위', '학교', '학년', '반', '번호', '이름', '맞힌 문항', '전체 문항', '정답률(%)', '힌트', '틀린 낱말', '시각', '비고'];
   var rows = [head];
   round.entries.forEach(function (e, i) {
     var note = [];
@@ -6925,7 +7275,8 @@ function roundToXlsxBytes(round) {
       if (e.timedOut) note.push('시간 초과');
     } else if (e.modeLabel) note.push(e.modeLabel);
     rows.push([
-      n(i + 1), e.name || '', e.num || '', e.grade ? n(e.grade) : '', n(Number(e.correct) || 0), n(Number(e.total) || 0),
+      n(i + 1), e.school || round.school || settings.school || '', e.grade ? n(e.grade) : '', e.classNum || round.classNum || settings.classNum || '',
+      e.num || e.number || '', e.name || '', n(Number(e.correct) || 0), n(Number(e.total) || 0),
       n(Number(e.score) || 0), n(Number(e.hints) || 0),
       (e.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(' / '),
       fmtDateTimeFull(e.date), note.join(' · ')
@@ -6940,8 +7291,8 @@ function roundToXlsxBytes(round) {
     ]);
   });
   return buildXlsxBytes([
-    { name: '이번 판 요약', rows: sumRows, widths: [14, 30, 24, 14, 14], wrapText: true },
-    { name: '학생별 기록', rows: rows, widths: [6, 12, 6, 6, 10, 10, 10, 6, 44, 18, 24], freezeHeader: true, boldHeader: true, wrapText: true },
+    { name: '이번 판 요약', rows: sumRows, widths: [14, 30, 24, 18, 14], wrapText: true },
+    { name: '학생별 기록', rows: rows, widths: [6, 14, 6, 6, 6, 12, 10, 10, 10, 6, 44, 18, 24], freezeHeader: true, boldHeader: true, wrapText: true },
     { name: '자주 틀린 단어', rows: wrows, widths: [6, 14, 14, 30, 10, 12, 36], freezeHeader: true, boldHeader: true, wrapText: true }
   ]);
 }
@@ -7219,8 +7570,8 @@ function gsheetSeedSentBaseline() {
 
 /* 시트 3개에 들어가는 머리글과 줄 — 구글시트_연동_안내.md 의 표와 같은 순서예요 */
 var GSHEET_HEADERS = {
-  summary: ['판 ID', '판 이름', '종류', '시험 코드', '반 코드', '판 일시', '참여 학생', '평균 점수', '최고 점수', '최고 학생', '가장 많이 틀린 낱말', '저장 시각'],
-  students: ['판 ID', '판 이름', '순위', '이름', '번호', '학년', '맞힌 문항', '전체 문항', '정답률(%)', '힌트', '틀린 낱말', '시각', '비고', '저장 시각'],
+  summary: ['판 ID', '판 이름', '종류', '시험 코드', '학교', '학년', '반', '판 일시', '참여 학생', '평균 점수', '최고 점수', '최고 학생', '가장 많이 틀린 낱말', '저장 시각'],
+  students: ['판 ID', '판 이름', '순위', '학교', '학년', '반', '번호', '이름', '맞힌 문항', '전체 문항', '정답률(%)', '힌트', '틀린 낱말', '시각', '비고', '저장 시각'],
   wrong: ['판 ID', '판 이름', '순위', '바른 낱말', '자주 쓴 오답', '틀린 형태들', '틀린 횟수', '틀린 학생 수', '틀린 학생', '저장 시각']
 };
 function gsheetRoundPayload(round) {
@@ -7231,8 +7582,9 @@ function gsheetRoundPayload(round) {
   var kindLabel = round.kind === 'exam' ? '우리말 과거시험' : '퀴즈 · 실력 테스트';
   var top = s.topWrong || [];
   var topLabel = top.length ? (top[0].word + ' (' + top[0].count + '회)') : '';
+  var rSchool = normSchool(round.school || settings.school), rGrade = Number(round.grade) || Number(settings.classGrade) || 0, rClassNum = normClassNum(round.classNum || settings.classNum);
   var summaryRows = [[
-    round.id, title, kindLabel, round.examCode || '', round.classCode || clsCode(), fmtDateTimeFull(round.at),
+    round.id, title, kindLabel, round.examCode || '', rSchool, rGrade || '', rClassNum, fmtDateTimeFull(round.at),
     s.count, s.avg, s.best ? s.best.score : '', s.best ? s.best.name : '', topLabel, savedAt
   ]];
   var studentRows = (round.entries || []).map(function (e, i) {
@@ -7243,7 +7595,8 @@ function gsheetRoundPayload(round) {
       if (e.timedOut) note.push('시간 초과');
     } else if (e.modeLabel) note.push(e.modeLabel);
     return [
-      round.id, title, i + 1, e.name || '', e.num || '', e.grade || '', Number(e.correct) || 0, Number(e.total) || 0,
+      round.id, title, i + 1, e.school || rSchool || '', e.grade || '', e.classNum || rClassNum || '', e.num || e.number || '', e.name || '',
+      Number(e.correct) || 0, Number(e.total) || 0,
       Number(e.score) || 0, Number(e.hints) || 0,
       (e.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(' / '),
       fmtDateTimeFull(e.date), note.join(' · '), savedAt
@@ -7257,12 +7610,13 @@ function gsheetRoundPayload(round) {
     ];
   });
   return {
-    action: 'saveRound', app: 'sejong-spelling', appVersion: 'v10.3',
+    action: 'saveRound', app: 'sejong-spelling', appVersion: 'v10.4-off',
     roundId: round.id, savedAt: savedAt, overwrite: false,
     token: cfg.token || '',
     round: {
       id: round.id, title: title, kind: round.kind || 'session', examCode: round.examCode || '',
-      examTitle: round.kind === 'exam' ? title : '', classCode: round.classCode || clsCode(),
+      examTitle: round.kind === 'exam' ? title : '',
+      school: rSchool, grade: rGrade, classNum: rClassNum,
       at: round.at || '', startedAt: round.startedAt || round.at || '',
       count: s.count, avg: s.avg, best: s.best || null
     },
@@ -7377,7 +7731,7 @@ function gsheetTestConnection() {
   settings.gsheetUrl = url; settings.gsheetToken = token; save(LS.settings, settings);
   gsheetSetStatus('', '⏳ 연결 확인 중…');
   var btn = $('#btnGsheetTest'); if (btn) btn.disabled = true;
-  return gsheetPost({ action: 'ping', app: 'sejong-spelling', appVersion: 'v10.3', token: token, sentAt: nowIso() }, 15000).then(function (res) {
+  return gsheetPost({ action: 'ping', app: 'sejong-spelling', appVersion: 'v10.4-off', token: token, sentAt: nowIso() }, 15000).then(function (res) {
     if (btn) btn.disabled = false;
     if (res && res.ok) {
       var sh = Array.isArray(res.sheets) ? res.sheets : [];
@@ -7516,16 +7870,16 @@ function printStudentOf(key) {
   if (st) return st;
   var r = null;
   (records || []).forEach(function (x) { if (!r && x && x.studentKey === key) r = x; });
-  if (r) return { key: key, name: r.name || '학생', num: r.num || '', grade: Number(r.grade) || 1, classCode: classOf(r), points: 0, lastSeen: r.date || '' };
+  if (r) return { key: key, school: normSchool(r.school || settings.school), name: r.name || '학생', num: r.num || '', grade: Number(r.grade) || 1, classNum: normClassNum(r.classNum || settings.classNum), points: 0, lastSeen: r.date || '' };
   if (current && current.key === key) return current;
   return null;
 }
 function printClassStudents() {
-  var cc = clsCode(), map = {};
-  students.forEach(function (s) { if (s && classCodeOfStudent(s) === cc) map[s.key] = s; });
+  var map = {};
+  students.forEach(function (s) { if (s && inCurrentClass(s)) map[s.key] = s; });
   records.forEach(function (r) {
     if (!r || !r.studentKey) return;
-    if (classOf(r) === cc && !map[r.studentKey]) map[r.studentKey] = { key: r.studentKey, name: r.name || '학생', num: r.num || '', grade: Number(r.grade) || 1, classCode: cc, points: 0 };
+    if (inCurrentClass(r) && !map[r.studentKey]) map[r.studentKey] = { key: r.studentKey, school: normSchool(r.school || settings.school), name: r.name || '학생', num: r.num || '', grade: Number(r.grade) || 1, classNum: normClassNum(r.classNum || settings.classNum), points: 0 };
   });
   return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
     return (Number(a.grade) - Number(b.grade)) || ((Number(a.num) || 999) - (Number(b.num) || 999)) || String(a.name).localeCompare(String(b.name));
@@ -7702,7 +8056,7 @@ function buildGrowthReport(st) {
   var title = rankGradeTitle(points);
 
   var data = {
-    student: st, key: sk, name: st.name, grade: g, num: st.num || '', classCode: classCodeOfStudent(st),
+    student: st, key: sk, name: st.name, school: normSchool(st.school || settings.school), grade: g, classNum: normClassNum(st.classNum || settings.classNum), num: st.num || '', number: st.num || '',
     points: points, title: title,
     rank: rank.rank, rankTotal: rank.total, rankTie: rank.tie,
     issuedAt: fmtDateDot(new Date()),
@@ -7777,7 +8131,7 @@ function growthReportHTML(st, opts) {
     '<header class="pr-head">' +
       '<div class="pr-brand"><span class="pr-crown" aria-hidden="true">👑</span>' +
         '<div><h1>세종대왕 우리말 맞춤법 <em>성장 리포트</em></h1>' +
-        '<p class="pr-sub">반 코드 ' + esc(d.classCode) + ' · ' + gradeLabel(d.grade) + (d.num ? ' ' + esc(d.num) + '번' : '') + ' · <b>' + esc(d.name) + '</b> · 발급일 ' + esc(d.issuedAt) + '</p></div>' +
+        '<p class="pr-sub">' + esc(classTagOf(d) || classInfoLabel()) + (d.num ? ' ' + esc(d.num) + '번' : '') + ' · <b>' + esc(d.name) + '</b> · 발급일 ' + esc(d.issuedAt) + '</p></div>' +
       '</div>' +
       '<div class="pr-score-box">' +
         '<span class="pr-title-badge">' + gt.icon + ' ' + esc(gt.title) + '</span>' +
@@ -7951,7 +8305,7 @@ function buildClassCommonTestItems(opts) {
   });
   /* 2순위 — 선택한 난이도(학년대) 랜덤 (반 공통 시드로 모두 같은 문제지) */
   var grades = DIFFICULTY_GRADES[diff] || DIFFICULTY_GRADES.all;
-  var seed = (opts.seed != null) ? String(opts.seed) : ('class-common|' + clsCode() + '|' + ymdCompact(new Date()));
+  var seed = (opts.seed != null) ? String(opts.seed) : ('class-common|' + (settings.school || '') + '|' + (settings.classGrade || '') + '|' + (settings.classNum || '') + '|' + ymdCompact(new Date()));
   var pool = ITEMS.filter(function (it) { return grades.indexOf(Number(it.grade)) !== -1 && !used[it.id]; });
   shuffled(pool, seed + '|' + diff).forEach(function (it) { if (picked.length < count) add(it, '난이도 맞춤'); });
   if (picked.length < count) {
@@ -7992,7 +8346,7 @@ function testSheetHTML(st, items, opts) {
     '<header class="pr-test-head">' +
       '<div class="pr-test-title"><span class="pr-brand-ico" aria-hidden="true">👑</span><h1>우리말 맞춤법 맞춤 테스트지</h1></div>' +
       '<div class="pr-test-meta">' +
-        '<span class="pr-tm-name">' + gradeLabel(st.grade) + ' ' + (st.num ? esc(st.num) + '번 ' : '') + '<b>' + esc(st.name) + '</b></span>' +
+        '<span class="pr-tm-name">' + esc(classTagOf(st)) + ' ' + (st.num ? esc(st.num) + '번 ' : '') + '<b>' + esc(st.name) + '</b></span>' +
         '<span>날짜: ' + esc(fmtDateDot(new Date())) + '</span>' +
         '<span class="pr-tm-score">점수: ________ / ' + n + '</span>' +
       '</div>' +
@@ -8013,7 +8367,7 @@ function commonTestSheetHTML(items, opts) {
     '<header class="pr-test-head">' +
       '<div class="pr-test-title"><span class="pr-brand-ico" aria-hidden="true">🏫</span><h1>우리말 맞춤법 우리반 공통 테스트지</h1></div>' +
       '<div class="pr-test-meta">' +
-        '<span class="pr-tm-name">반 ' + esc(clsCode()) + ' · 번호: _____ · 이름: <b>____________</b></span>' +
+        '<span class="pr-tm-name">' + esc(classInfoLabel()) + ' · 번호: _____ · 이름: <b>____________</b></span>' +
         '<span>날짜: ' + esc(fmtDateDot(new Date())) + '</span>' +
         '<span class="pr-tm-score">점수: ________ / ' + n + '</span>' +
       '</div>' +
@@ -8028,7 +8382,7 @@ function answerSheetHTML(st, items, opts) {
   var modeTxt = opts.mode === 'choice' ? '빈칸 고르기' : (opts.mode === 'write' ? '직접 쓰기' : '혼합(빈칸 + 쓰기)');
   var isCommon = !st || st.key === '__class__';
   var whoHTML = isCommon
-    ? '<span class="pr-tm-name"><b>우리반 공통 테스트지</b> (반 ' + esc(clsCode()) + ')</span>'
+    ? '<span class="pr-tm-name"><b>우리반 공통 테스트지</b> (' + esc(classInfoLabel()) + ')</span>'
     : '<span class="pr-tm-name">' + gradeLabel(st.grade) + ' ' + (st.num ? esc(st.num) + '번 ' : '') + '<b>' + esc(st.name) + '</b></span>';
   var rows = items.map(function (q) {
     return '<tr><td class="pr-ans-no">' + q.no + '</td>' +
@@ -8134,7 +8488,7 @@ function renderPrintStudentList() {
   var box = $('#printStudentList'); if (!box) return;
   var list = printClassStudents();
   var cnt = $('#printRosterCount');
-  if (cnt) cnt.textContent = '반 ' + clsCode() + ' · ' + list.length + '명';
+  if (cnt) cnt.textContent = classInfoLabel() + ' · ' + list.length + '명';
   if (!list.length) {
     box.innerHTML = '<div class="wc-empty">아직 이 반 학생이 없어요.<br>‘👥 학생 관리’에서 명단을 등록하면 여기에 나타나요.</div>';
     return;
@@ -8248,12 +8602,17 @@ function bindEvents() {
     enterApp(st, 'status');
   };
   $('#btnStart').addEventListener('click', doStartLogin);
-  $('#inName').addEventListener('input', function () { $('#startErr').textContent = ''; if (!startGradePicked) renderStartGradeChips(); });
-  $('#inName').addEventListener('keydown', function (e) { if (e.key === 'Enter') doStartLogin(); });
-  if ($('#inClassCode')) {
-    $('#inClassCode').addEventListener('input', function () { var i = $('#inClassCode'); i.value = i.value.replace(/\D/g, '').slice(0, 4); $('#startErr').textContent = ''; });
-    $('#inClassCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') doStartLogin(); });
-  }
+  ['inName', 'inNum', 'inSchool', 'inClassNum'].forEach(function (id) {
+    var el = $('#' + id); if (!el) return;
+    el.addEventListener('input', function () { $('#startErr').textContent = ''; });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') doStartLogin(); });
+  });
+  if ($('#inGradeStart')) $('#inGradeStart').addEventListener('change', function () { $('#startErr').textContent = ''; });
+  if ($('#btnEditClassInfo')) $('#btnEditClassInfo').addEventListener('click', function () {
+    qrClassLocked = false;
+    applyStartClassLayout();
+    var si = $('#inSchool'); if (si) si.focus();
+  });
   if ($('#btnQuickLogin')) $('#btnQuickLogin').addEventListener('click', quickLoginFromRemembered);
   if ($('#btnForgetLogin')) $('#btnForgetLogin').addEventListener('click', function () {
     clearRememberedLogin({ resetForm: true });
@@ -8585,18 +8944,14 @@ function bindEvents() {
   });
 
   /* 교사 설정 */
-  $('#btnSaveClassCode').addEventListener('click', function () {
-    var v = normClassCode($('#classCodeInput').value);
-    if (v.length !== 4) { toast('반 코드는 숫자 4자리로 정해 주세요.'); return; }
-    settings.classCode = v; save(LS.settings, settings);
-    renderSettings();
-    toast('반 코드를 ' + v + '(으)로 저장했어요.', 1600);
-    markSettingPending('classCode');
-    putSettingToDb('classCode').then(function (r) {
-      if (r && r.ok) toast('☁ 반 코드 ' + v + '을(를) DB에도 저장했어요. 다른 패드에도 적용돼요.', 2400);
-      else if (!(r && r.skipped)) toast('이 기기엔 저장됐지만 DB 규칙(c_settings) 확인이 필요해요', 3200);
-    });
+  if ($('#btnSaveClassInfo')) $('#btnSaveClassInfo').addEventListener('click', saveClassInfoFromSettings);
+  ['ciSchool', 'ciGrade', 'ciClassNum'].forEach(function (id) {
+    var el = $('#' + id); if (!el) return;
+    el.addEventListener('input', renderClassInfoQr);
+    el.addEventListener('change', renderClassInfoQr);
   });
+  if ($('#btnCopyStudentUrl')) $('#btnCopyStudentUrl').addEventListener('click', copyStudentUrlFromSettings);
+  if ($('#btnQrBig')) $('#btnQrBig').addEventListener('click', openQrBigModal);
   if ($('#btnChangeTeacherId')) $('#btnChangeTeacherId').addEventListener('click', function () {
     var raw = String($('#teacherIdNew').value || '').trim();
     var v = normTeacherId(raw);
@@ -8652,21 +9007,6 @@ function bindEvents() {
     var uEl = $('#teacherBookmarkUrl');
     copyTextClipboard(uEl ? uEl.value : teacherUrlForBookmark(), '📋 교사 전용 주소를 복사했어요. 브라우저 북마크에 저장해 두세요.', '📋 교사 전용 주소', '아래 주소를 길게 눌러 전체 선택한 뒤 복사해 브라우저 북마크에 저장하세요.');
   });
-  $('#btnSaveFb').addEventListener('click', function () {
-    var v = norm($('#fbUrl').value);
-    if (v && !/^https?:\/\//i.test(v)) { toast('https://로 시작하는 Firebase RTDB 주소를 넣어 주세요.'); return; }
-    settings.firebaseUrl = v ? v.replace(/\/+$/, '') : DEFAULT_FB_URL; save(LS.settings, settings);
-    renderSettings();
-    if (fbBase()) {
-      toast('주소를 저장했어요. 연결을 확인할게요…', 1600);
-      fbReq('c_exams', 'GET').then(function (r) {
-        if (r.ok) toast('☁ Firebase에 연결됐어요! 이제 교실 패드 여러 대가 함께 볼 수 있어요.', 2600);
-        else toast('주소를 저장했어요. 지금은 응답이 없어 이 기기 모드로 동작해요(인터넷이 되는 곳에서 자동으로 연동돼요).', 3000);
-      });
-    } else {
-      toast('이 기기(localStorage) 모드로 저장했어요.');
-    }
-  });
   $('#btnSettingsCsv').addEventListener('click', function () { exportRecordsCsv(records.slice()); });
   $('#btnSettingsJson').addEventListener('click', exportJsonBackup);
   $('#fileRestore').addEventListener('change', function () {
@@ -8691,22 +9031,13 @@ function bindEvents() {
       save(LS.students, students);
       save(LS.records, records); save(LS.stats, stats); save(LS.wrongbook, wrongbook);
       save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap);
-      if (fbBase()) {
-        var ccR = clsCode();
-        students.forEach(function (s) { patchCloudStudent(s, { learnedIds: '', wrongbook: '[]' }); putCloudStudent(s); });
-        fbReq('c_records/' + ccR, 'GET').then(function (rr) {
-          if (rr && rr.ok && rr.data && typeof rr.data === 'object') {
-            Object.keys(rr.data).forEach(function (id) { fbReq('c_records/' + ccR + '/' + encodeURIComponent(id), 'PATCH', { deleted: true, deletedAt: nowIso() }); });
-          }
-        });
-      }
       renderTeacherGate();
       toast('학습 기록을 모두 지웠어요.');
     });
   });
   $('#btnResetAll').addEventListener('click', function () {
     uiConfirm('전체 데이터를 처음 상태로 되돌릴까요?', '학생 명단·기록·오답·시험지·설정(PIN 초기화)까지 모두 지워지고, 처음 화면으로 돌아가요.', '전부 지우기', function () {
-      settings = { pinHash: '', sound: true, firebaseUrl: DEFAULT_FB_URL, classCode: DEFAULT_CLASS, allowRetake: true };
+      settings = { pinHash: '', sound: true, allowRetake: true, hideTeacherBtn: false, school: '', classGrade: '', classNum: '' };
       students = []; records = []; stats = {}; wrongbook = {}; exams = []; examResults = {}; levelTests = {}; doneMap = {};
       clearLevelTestCustom(); ltRecSelected = {}; bankSelected = {}; ltRecOpen = false;
       roundSelId = null; try { localStorage.removeItem(ROUND_LS); } catch (eR2) {}
@@ -8717,7 +9048,7 @@ function bindEvents() {
       teacherUnlocked = false;
       try { sessionStorage.removeItem(SESSION_TEACHER); } catch (e) {}
       setCurrent(null);
-      $('#inNum').value = ''; $('#inName').value = ''; startGrade = null;
+      $('#inNum').value = ''; $('#inName').value = ''; $('#inSchool').value = ''; $('#inClassNum').value = ''; startGrade = null;
       showStart();
       toast('모든 데이터를 처음 상태로 되돌렸어요.');
     });
@@ -9188,7 +9519,7 @@ function restoreItemOverride(id) {
   pushItemsToDb();
   return true;
 }
-/* ── 교사가 고친 문항 Firebase 동기화(c_items/{반}, v9 규칙) — 규칙이 아직 게시되지 않았으면 조용히 이 기기에만 저장 ── */
+/* ── 교사가 고친 문항 저장(서버 없음 · 이 기기에만 저장) ── */
 /* v10: c_items 한 문서에 '기본 문항 수정(오버라이드)'과 '교사가 추가한 문항(custom:true)'을 함께 담아요.
    v9 데이터(오버라이드만 있는 map)도 그대로 읽혀요. */
 function itemCloudMap() {
@@ -9230,9 +9561,9 @@ function itemCloudStateText() {
   var cn = (typeof customItemCount === 'function') ? customItemCount() : 0;
   var label = (cn ? '✏️ 수정 ' + n + '개 · ➕ 추가 ' + cn + '개' : '✏️ 수정한 문항 ' + n + '개');
   if (!n && !cn) return '';
-  if (!fbBase()) return label + ' · 이 기기에만 저장됩니다.';
+  if (!fbBase()) return label + ' · 💾 이 기기 저장 · 서버 없음';
   if (itemCloudState.ok === true) return label + ' · ☁ DB 동기화됨 — 같은 반 다른 기기에도 함께 반영돼요.';
-  if (itemCloudState.ok === false) return label + ' · 이 기기에만 저장됨 (여러 기기 공유는 Firebase 규칙 firebase-rules-koreamunbub-v10.json 게시 후 켜져요).';
+  if (itemCloudState.ok === false) return label + ' · 이 기기에만 저장됩니다. (서버 없음)';
   return label + ' 저장됨';
 }
 function updateItemCloudState() {
@@ -9248,7 +9579,7 @@ function pushItemsToDb() {
   /* 방금 확인해 보니 규칙이 없던 경우(401) 30초 동안은 조용히 기기 저장만 (재시도 폭주 방지) */
   if (itemCloudState.ok === false && itemCloudState.at && Date.now() - itemCloudState.at < 30000) return Promise.resolve({ ok: false, localOnly: true });
   var payload = itemOverridesPayload();
-  return fbReq('c_items/' + clsCode(), 'PUT', payload).then(function (r) {
+  return fbReq('c_items/' + '', 'PUT', payload).then(function (r) {
     if (r && r.ok) { itemCloudState.ok = true; itemCloudState.err = ''; itemCloudState.at = Date.now(); }
     else { itemCloudState.ok = false; itemCloudState.err = String((r && (r.status || r.error)) || 'error'); itemCloudState.at = Date.now(); }
     updateItemCloudState();
@@ -9264,7 +9595,7 @@ function syncItemsFromCloud(opts) {
   itemCloudState.syncing = true;
   return (async function () {
     try {
-      var r = await fbReq('c_items/' + clsCode(), 'GET');
+      var r = await fbReq('c_items/' + '', 'GET');
       if (!r || !r.ok) {
         itemCloudState.ok = false; itemCloudState.err = String((r && (r.status || r.error)) || 'error'); itemCloudState.at = Date.now();
         updateItemCloudState();
@@ -10484,7 +10815,7 @@ function pushLevelTestToDb() {
   levelTestPushAt = Date.now();
   var seq = levelTestChangeSeq;
   var del = !isCustomLevelTest();
-  var cc = clsCode();
+  var cc = '';
   var payload = del ? undefined : levelTestPayload();
   var p = del
     ? fbWrite('c_leveltest/' + cc, 'DELETE', undefined, { kind: 'leveltest', noQueue: true })
@@ -10545,7 +10876,7 @@ function syncLevelTestFromCloud(opts) {
   var now = Date.now();
   if (!force && levelTestSyncAt && (now - levelTestSyncAt) < LT_SYNC_THROTTLE_MS) return Promise.resolve({ ok: true, skipped: true, applied: false, throttled: true });
   levelTestSyncAt = now;
-  var cc = clsCode();
+  var cc = '';
   return (async function () {
     var r = await fbReq('c_leveltest/' + cc, 'GET');
     if (!r || !r.ok) {
@@ -10567,7 +10898,7 @@ function syncLevelTestFromCloud(opts) {
   });
 }
 function levelTestCloudText() {
-  if (!fbBase()) return '이 기기(localStorage)에만 저장돼요.';
+  if (!fbBase()) return '💾 이 기기 저장 · 서버 없음 — 이 기기에만 저장돼요.';
   if (levelTestCloudState.ok === false) return '⚠ DB 동기화 대기 — ' + (levelTestCloudState.err || '오류') + ' · 이 기기에는 저장됐어요';
   if (levelTestDirty) return '☁ DB에 보내는 중…';
   if (levelTestCloudState.ok === true) return '☁ DB 동기화됨 — 같은 반 아이들 패드에도 이 세트가 떠요';
@@ -11040,44 +11371,13 @@ function init() {
   try { if (sessionStorage.getItem(SESSION_TEACHER) === '1') teacherUnlocked = true; } catch (e) {}
   syncTeacherTabVisibility();
   syncTeacherEntryVisibility();
-  prefillStartClassCode();
+  applyClassInfoToStartForm(true);
   try { if (ttsSupported()) window.speechSynthesis.getVoices(); } catch (e) {}
 
-  /* 순위 실시간 갱신(P7): 8초마다 c_meta 버전만 확인 → 바뀈을 때만 c_students 읽기. 화면이 숨겨지면(document.hidden) 폴링을 쉬어요 */
-  setInterval(function () {
-    if (curTab === 'status' && current && !document.hidden && $('#shell') && !$('#shell').hidden) {
-      syncClassStudentsFromCloud().then(function (changed) {
-        if (changed && curTab === 'status') { renderPodium(); renderRankCard(); }
-      });
-    }
-  }, 8000);
-  /* 교사 대시보드 실시간 갱신(P7): 5초마다 c_meta만 확인 → 변경 시에만 c_students · c_records 병합 */
-  setInterval(function () {
-    if (teacherUnlocked && curTab === 'teacher' && !document.hidden) {
-      syncClassCloud().then(function (changed) {
-        updateTeacherSyncBar();
-        if (changed && teacherUnlocked && curTab === 'teacher') refreshTeacherView();
-      });
-    }
-  }, 5000);
-  /* P8: 오프라인 재시도 큐 — 인터넷이 돌아오면 바로 다시 보내고, 15초마다 대기분을 재시도 */
-  window.addEventListener('online', function () { flushOutbox(true); syncSettingsFromDb({ force: true }); syncLevelTestFromCloud({ force: true }); });
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) return;
-    if (curTab === 'status' && current && $('#shell') && !$('#shell').hidden) {
-      syncClassStudentsFromCloud(true).then(function () { if (curTab === 'status') { renderPodium(); renderRankCard(); } });
-    } else if (teacherUnlocked && curTab === 'teacher') {
-      syncClassCloud({ force: true }).then(function (ch) { updateTeacherSyncBar(); if (ch) refreshTeacherView(); });
-    }
-  });
-  setInterval(function () { if (!document.hidden && outbox.length) flushOutbox(); }, 15000);
-
+  /* v10.4-off: 서버 없음 — 주기적인 서버 확인(폴링) 없이 이 기기에 저장된 기록만 사용해요. */
   if (teacherUrlParamWanted()) { showShell('teacher'); }
   else if (current) { seedPointsBaseline(current.key); applyStudentGradeFilter(current); showShell('status'); }
   else showStart();
-  syncSettingsFromDb();
-  syncLevelTestFromCloud({ force: true });   /* v8.1: 초기 부팅 시 교사 세트 불러오기 */
-  syncItemsFromCloud({ force: true });       /* v9: 초기 부팅 시 교사가 고친 문항 불러오기 */
   updateOutboxBadge();
 }
 init();
