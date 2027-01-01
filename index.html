@@ -8807,34 +8807,171 @@ function backupData() {
     classInfo: { school: settings.school || '', grade: settings.classGrade || '', classNum: settings.classNum || '' },
     settings: settings, students: students, records: records, stats: stats, done: doneMap,
     wrongbook: wrongbook, exams: exams, examresults: examResults, leveltests: levelTests,
-    leveltestcustom: levelTestCustom
+    leveltestcustom: levelTestCustom,
+    /* v10.9-off: 연습하기 기록 · 도장(배지)도 백업에 함께 담아요 */ practiceLog: practiceLog, badges: badges
   };
 }
 function exportJsonBackup() {
   downloadFile('sejong-spelling-backup-' + ymdCompact(new Date()) + '.json', JSON.stringify(backupData(), null, 2), 'application/json;charset=utf-8');
   toast('JSON 백업을 만들었어요.');
 }
+/* ═══════════════ v10.9-off: koreamunbub(공유용) 백업 ↔ koreamunbuboff(배포용) 상호 호환 ═══════════════
+   배포용 학생 키 = g{학년}|{번호}|{이름}|{학교}|{반} (5칸) · 공유용 = g{학년}|{번호}|{이름} (3칸).
+   공유용 백업(koreamunbub)을 불러오면 3칸 키를 5칸 키로 다시 이어 주고,
+   학교·반은 (학생 정보 → 백업 classInfo → 백업 settings → 이 기기 설정) 순서로 채워요.
+   배포용 백업(이미 5칸 키)은 그대로 통과해요. */
+function compatIsSharedKey(k) { return typeof k === 'string' && /^g[1-6]\|\d{0,4}\|[^|]{1,20}$/.test(k); }
+function compatParseSharedKey(k) {
+  var m = /^g([1-6])\|(\d{0,4})\|([^|]{1,20})$/.exec(String(k || ''));
+  if (!m) return null;
+  return { grade: Number(m[1]) || 1, num: m[2] || '', name: m[3] || '' };
+}
+function compatBackupClass_(obj, o) {
+  var ci = (obj && obj.classInfo && typeof obj.classInfo === 'object') ? obj.classInfo : {};
+  var bs = (obj && obj.settings && typeof obj.settings === 'object') ? obj.settings : {};
+  var school = normSchool((o && o.school) || ci.school || bs.school || settings.school);
+  var classNum = normClassNum((o && o.classNum) || ci.classNum || bs.classNum || settings.classNum);
+  return { school: school, classNum: classNum };
+}
+function compatUpgradeKey_(obj, oldKey, fallback, rekey) {
+  var key = String(oldKey || '');
+  if (!key) return key;
+  if (validStudentKey(key)) return key;       /* 이미 배포용 5칸 키면 그대로 */
+  var p = compatParseSharedKey(key);
+  if (!p) return key;
+  var fb = fallback || {};
+  var rc = compatBackupClass_(obj, fb);
+  var num = (p.num !== '') ? p.num : (fb.num != null && fb.num !== '' ? fb.num : (fb.number != null ? fb.number : ''));
+  var name = p.name || fb.name || '';
+  var nk = studentKey(name, num, p.grade || fb.grade || 1, rc.school, rc.classNum);
+  if (rekey) rekey[key] = nk;
+  return nk;
+}
+function compatFillClass_(obj, o) {
+  if (!o || typeof o !== 'object') return o;
+  var rc = compatBackupClass_(obj, o);
+  if (!o.school) o.school = rc.school;
+  if (!o.classNum) o.classNum = rc.classNum;
+  if (o.num == null && o.number != null) o.num = o.number;
+  delete o.classCode;
+  return o;
+}
+function compatRekeyMap_(map, rekey) {
+  if (!map || typeof map !== 'object' || Array.isArray(map)) return map;
+  var out = {};
+  Object.keys(map).forEach(function (k) { out[(rekey && rekey[k]) ? rekey[k] : k] = map[k]; });
+  return out;
+}
+function compatUpgradeBackup(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  var rekey = {};
+  (Array.isArray(obj.students) ? obj.students : []).forEach(function (st) {
+    if (!st || typeof st !== 'object') return;
+    compatFillClass_(obj, st);
+    var old = String(st.key || st.studentKey || '');
+    if (!old && st.name) { st.key = studentKey(st.name, st.num || '', st.grade || 1, st.school, st.classNum); return; }
+    st.key = compatUpgradeKey_(obj, old, st, rekey);
+  });
+  (Array.isArray(obj.records) ? obj.records : []).forEach(function (r) {
+    if (!r || typeof r !== 'object') return;
+    compatFillClass_(obj, r);
+    var old = String(r.studentKey || '');
+    if (old) r.studentKey = compatUpgradeKey_(obj, old, r, rekey);
+  });
+  if (obj.examresults && typeof obj.examresults === 'object') {
+    Object.keys(obj.examresults).forEach(function (code) {
+      var arr = obj.examresults[code]; if (!Array.isArray(arr)) return;
+      arr.forEach(function (x) {
+        if (!x || typeof x !== 'object') return;
+        compatFillClass_(obj, x);
+        var o2 = String(x.studentKey || '');
+        if (o2) x.studentKey = compatUpgradeKey_(obj, o2, x, rekey);
+      });
+    });
+  }
+  if (Array.isArray(obj.practiceLog)) {
+    obj.practiceLog.forEach(function (e) {
+      if (!e || typeof e !== 'object') return;
+      compatFillClass_(obj, e);
+      var o2 = String(e.studentKey || '');
+      if (o2) e.studentKey = compatUpgradeKey_(obj, o2, e, rekey);
+    });
+  }
+  ['done', 'wrongbook', 'leveltests', 'badges'].forEach(function (f) {
+    if (obj[f] && typeof obj[f] === 'object') obj[f] = compatRekeyMap_(obj[f], rekey);
+  });
+  if (obj.stats && typeof obj.stats === 'object') {
+    Object.keys(obj.stats).forEach(function (w) {
+      var sv = obj.stats[w]; if (!sv || typeof sv !== 'object' || !sv.students) return;
+      sv.students = compatRekeyMap_(sv.students, rekey);
+    });
+  }
+  return obj;
+}
+function compatNormalizeRoundBackup(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  var rekey = {};
+  if (obj.round && Array.isArray(obj.round.entries)) {
+    obj.round.entries.forEach(function (e) {
+      if (!e || typeof e !== 'object') return;
+      compatFillClass_(obj, e);
+      var old = String(e.studentKey || '');
+      if (old) e.studentKey = compatUpgradeKey_(obj, old, e, rekey);
+    });
+  }
+  (Array.isArray(obj.records) ? obj.records : []).forEach(function (r) {
+    if (!r || typeof r !== 'object') return;
+    compatFillClass_(obj, r);
+    var old = String(r.studentKey || '');
+    if (old) r.studentKey = compatUpgradeKey_(obj, old, r, rekey);
+  });
+  (Array.isArray(obj.examResults) ? obj.examResults : []).forEach(function (x) {
+    if (!x || typeof x !== 'object') return;
+    compatFillClass_(obj, x);
+    var old = String(x.studentKey || '');
+    if (old) x.studentKey = compatUpgradeKey_(obj, old, x, rekey);
+  });
+  if (obj.exam && typeof obj.exam === 'object') { /* 시험지 내용은 키와 무관 — 그대로 */ }
+  return obj;
+}
 function applyBackup(obj) {
   if (!obj || typeof obj !== 'object') { toast('백업 파일을 읽을 수 없어요.'); return; }
-  if (obj.settings) {
-    var bs = Object.assign({ sound: true, allowRetake: true, hideTeacherBtn: false, school: '', classGrade: '', classNum: '' }, obj.settings);
-    if (bs.pin && !bs.pinHash) bs.pinHash = hashPin(normPin(bs.pin));
-    delete bs.pin;
-    if (typeof bs.pinHash !== 'string' || !/^[0-9a-f]{64}$/.test(bs.pinHash)) bs.pinHash = '';
-    if (typeof bs.teacherIdHash !== 'string' || !/^[0-9a-f]{64}$/.test(bs.teacherIdHash)) bs.teacherIdHash = '';
+  /* v10.9-off: 공유용(koreamunbub) 백업의 3칸 학생 키 → 배포용 5칸 키로 먼저 이어 줘요 */
+  obj = compatUpgradeBackup(obj);
+  if (obj.settings || obj.classInfo) {
+    var src = (obj.settings && typeof obj.settings === 'object') ? obj.settings : {};
+    var ci = (obj.classInfo && typeof obj.classInfo === 'object') ? obj.classInfo : {};
+    var cur = settings || {};
+    /* 이 기기의 현재 설정을 바탕으로, 백업에 실제로 들어 있는 값만 덮어써요.
+       (백업에 school·classGrade·classNum·gsheetUrl·gsheetToken·pinHash·teacherIdHash 가 없거나 비어 있으면 지금 값을 그대로 지켜요) */
+    var bs = Object.assign({ sound: true, allowRetake: true, hideTeacherBtn: false, school: '', classGrade: '', classNum: '' }, cur);
+    if (src.sound != null) bs.sound = src.sound;
+    if (src.allowRetake != null) bs.allowRetake = src.allowRetake;
+    if (src.hideTeacherBtn != null) bs.hideTeacherBtn = src.hideTeacherBtn;
+    if (src.pinHash && /^[0-9a-f]{64}$/.test(src.pinHash)) bs.pinHash = src.pinHash;
+    else if (src.pin) { var ph = hashPin(normPin(src.pin)); if (ph) bs.pinHash = ph; }
+    if (src.teacherIdHash && /^[0-9a-f]{64}$/.test(src.teacherIdHash)) bs.teacherIdHash = src.teacherIdHash;
+    if (src.gsheetUrl != null) bs.gsheetUrl = src.gsheetUrl;
+    if (src.gsheetToken != null) bs.gsheetToken = src.gsheetToken;
+    if (src.gsheetAuto != null) bs.gsheetAuto = src.gsheetAuto;
+    if (src.gsheetActivityAuto != null) bs.gsheetActivityAuto = src.gsheetActivityAuto;
+    /* 학교·학년·반: 백업 settings → 백업 classInfo → 지금 값 (빈 값이면 덮어쓰지 않음) */
+    var bSchool = normSchool(src.school) || normSchool(ci.school);
+    var bGrade = normGrade(src.classGrade) || normGrade(ci.grade);
+    var bNum = normClassNum(src.classNum) || normClassNum(ci.classNum);
+    if (bSchool) bs.school = bSchool;
+    if (bGrade) bs.classGrade = bGrade;
+    if (bNum) bs.classNum = bNum;
+    bs.school = normSchool(bs.school); bs.classGrade = normGrade(bs.classGrade) || ''; bs.classNum = normClassNum(bs.classNum);
+    if (typeof bs.pinHash !== 'string' || !/^[0-9a-f]{64}$/.test(bs.pinHash)) bs.pinHash = (cur.pinHash && /^[0-9a-f]{64}$/.test(cur.pinHash)) ? cur.pinHash : '';
+    if (typeof bs.teacherIdHash !== 'string' || !/^[0-9a-f]{64}$/.test(bs.teacherIdHash)) bs.teacherIdHash = (cur.teacherIdHash && /^[0-9a-f]{64}$/.test(cur.teacherIdHash)) ? cur.teacherIdHash : '';
     bs.allowRetake = bs.allowRetake !== false;
     bs.hideTeacherBtn = bs.hideTeacherBtn === true;
-    /* v10.3: 이 기기에만 있는 구글 시트 연동 설정은 백업에 없으면 지금 값을 그대로 지켜요 */
-    if (bs.gsheetUrl == null) bs.gsheetUrl = settings.gsheetUrl || '';
-    if (bs.gsheetToken == null) bs.gsheetToken = settings.gsheetToken || '';
-    if (bs.gsheetAuto == null) bs.gsheetAuto = settings.gsheetAuto === true;
-    if (bs.gsheetActivityAuto == null) bs.gsheetActivityAuto = settings.gsheetActivityAuto !== false;
     bs.gsheetUrl = String(bs.gsheetUrl || '').trim();
     bs.gsheetToken = String(bs.gsheetToken || '').trim();
     bs.gsheetAuto = bs.gsheetAuto === true;
     bs.gsheetActivityAuto = bs.gsheetActivityAuto !== false;
-    bs.school = normSchool(bs.school); bs.classGrade = normGrade(bs.classGrade) || ''; bs.classNum = normClassNum(bs.classNum);
-    delete bs.classCode;
+    delete bs.pin; delete bs.classCode;
     settings = bs;
   }
   if (Array.isArray(obj.students)) students = obj.students;
@@ -8847,10 +8984,16 @@ function applyBackup(obj) {
   if (obj.leveltests && typeof obj.leveltests === 'object') levelTests = obj.leveltests;
   if (obj.leveltestcustom && Array.isArray(obj.leveltestcustom.ids)) saveLevelTestCustom(obj.leveltestcustom.ids, obj.leveltestcustom.source || 'restore');
   else if (obj.leveltestcustom === null) clearLevelTestCustom();
+  /* v10.9-off: 연습하기 기록·도장은 백업에 있으면 함께 복원, 없으면 지금 것을 그대로 보존해요 */
+  if (Array.isArray(obj.practiceLog)) practiceLog = obj.practiceLog.filter(function (e) { return e && typeof e === 'object'; });
+  if (obj.badges && typeof obj.badges === 'object' && !Array.isArray(obj.badges)) badges = obj.badges;
   save(LS.settings, settings); save(LS.students, students); save(LS.records, records); save(LS.stats, stats);
   save(LS.done, doneMap); save(LS.wrongbook, wrongbook); save(LS.exams, exams); save(LS.examresults, examResults); save(LS.leveltests, levelTests);
+  save(LS.practice, practiceLog); save(LS.badges, badges);
   renderHeader();
   renderTeacherGate();
+  try { if (typeof renderSettings === 'function') renderSettings(); } catch (eRS) {}
+  try { if (typeof renderStartQrCard === 'function') renderStartQrCard(); } catch (eRQ) {}
   toast('백업을 복원했어요.');
 }
 
@@ -9288,6 +9431,7 @@ function renderRoundSaveCard() {
   renderRoundSavedList(loadRoundSnapshots().rounds || [], cur.id);
 }
 function openRoundImportModal(obj) {
+  obj = compatNormalizeRoundBackup(obj);
   roundImportPending = obj;
   var round = obj.round;
   var s = round.summary || summarizeRoundEntries(round.entries || []);
@@ -9319,9 +9463,9 @@ function handleRoundJsonFile(file) {
     var obj = null;
     try { obj = JSON.parse(String(reader.result)); } catch (e) {}
     if (!obj || typeof obj !== 'object') { toast('JSON 파일을 읽을 수 없어요.'); return; }
-    if (obj.kind === 'round-backup' && obj.round && Array.isArray(obj.round.entries)) {
+    if (isRoundBackupObj(obj)) {
       openRoundImportModal(obj);
-    } else if (obj.app === 'sejong-spelling' && (obj.records || obj.students || obj.settings)) {
+    } else if (isFullBackupObj(obj)) {
       uiConfirm('전체 백업을 복원할까요?', '지금 기기에 있는 기록·학생 명단·시험지가 백업 파일의 내용으로 바뀌어요.', '복원하기', function () { applyBackup(obj); });
     } else {
       toast('이 앱에서 저장한 JSON 백업이 아니에요.', 2200);
@@ -9329,7 +9473,16 @@ function handleRoundJsonFile(file) {
   };
   reader.readAsText(file);
 }
+/* v10.9-off: 어떤 JSON이 왔는지 구분 — 판 기록(round-backup) / 전체 백업 / 그 밖 */
+function isRoundBackupObj(obj) { return !!(obj && typeof obj === 'object' && obj.kind === 'round-backup' && obj.round && Array.isArray(obj.round.entries)); }
+function isFullBackupObj(obj) {
+  if (!obj || typeof obj !== 'object' || isRoundBackupObj(obj)) return false;
+  if (obj.app === 'sejong-spelling' && (obj.records || obj.students || obj.settings || obj.classInfo || obj.done || obj.wrongbook)) return true;
+  /* app 표시가 없어도 학생·기록 배열이 있으면 전체 백업으로 받아 줘요 */
+  return Array.isArray(obj.students) && (Array.isArray(obj.records) || obj.settings || obj.classInfo);
+}
 function applyRoundBackup(obj, mode) {
+  obj = compatNormalizeRoundBackup(obj);
   var round = (obj && obj.round && Array.isArray(obj.round.entries)) ? obj.round : null;
   if (!round) { toast('불러올 판 기록이 없어요.'); return; }
   if (!round.summary) round.summary = summarizeRoundEntries(round.entries);
@@ -11188,7 +11341,14 @@ function bindEvents() {
       try { obj = JSON.parse(String(reader.result)); } catch (e) {}
       input.value = '';
       if (!obj || typeof obj !== 'object') { toast('JSON 백업 파일을 읽을 수 없어요.'); return; }
-      uiConfirm('백업을 복원할까요?', '지금 기기에 있는 기록·학생 명단·시험지가 백업 파일의 내용으로 바뀌어요.', '복원하기', function () { applyBackup(obj); });
+      /* v10.9-off: 판 기록(round-backup) JSON 이면 판 불러오기 모달로, 전체 백업이면 복원 확인으로 */
+      if (isRoundBackupObj(obj)) { openRoundImportModal(obj); return; }
+      if (!isFullBackupObj(obj)) { toast('이 앱에서 저장한 JSON 백업(전체 백업 · 판 기록)이 아니에요.', 2400); return; }
+      var isSharedBackup = Array.isArray(obj.students) && obj.students.some(function (x) { return x && compatIsSharedKey(String(x.key || '')); });
+      var confirmMsg = isSharedBackup
+        ? '지금 기기에 있는 기록·학생 명단·시험지가 백업 파일의 내용으로 바뀌어요. (공유용 koreamunbub 백업의 학생 키는 이 배포용 학급 형식으로 자동으로 이어 드려요 — 학교·반·구글 시트·PIN 설정은 비어 있으면 지금 값을 그대로 지켜요)'
+        : '지금 기기에 있는 기록·학생 명단·시험지가 백업 파일의 내용으로 바뀌어요.';
+      uiConfirm('백업을 복원할까요?', confirmMsg, '복원하기', function () { applyBackup(obj); });
     };
     reader.readAsText(f);
   });
