@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.0 · v10.9-off)
+ *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.1 · v10.9-off)
  * ═══════════════════════════════════════════════════════════════════════════
  *  준비 (처음 한 번만, 3단계)
  *   1) 구글 스프레드시트를 하나 만들고 → 상단 [확장 프로그램] → [Apps Script]
@@ -35,6 +35,20 @@
  *              2×2 차트 4종(콤보·도넛·세로 막대·가로 막대) 자동 생성
  *        · 🗂️ 기본 시트 준비  → setup()
  *
+ *   [신규 4 · v2.1] 학생별 NEIS 평가표 · 학생별 진단 리포트 (나이스 평가 붙여넣기용)
+ *        · 메뉴 [👑 우리말 맞춤법] → [📝 학생별 NEIS 평가표 / 진단 리포트 만들기]  (setupNeis)
+ *          또는 [📊 우리반 대시보드 만들기 / 갱신] 을 누르면 함께 만들어져요.
+ *        · '학생별 NEIS 평가표' 탭 — 학생 1명당 1행
+ *            번호 | 이름 | 학년 | 반 | 총점 | 배우기 | 빈칸 | 쓰기 | 연습건수 | 오답 | 졸업 | 도장 |
+ *            잘하는 영역 | 부족한 영역 | NEIS 평가 초안(복붙용)
+ *            · 부족한 영역 자동 판정 : ① 오답 미졸업(오답>0 && 졸업<오답) ② 쓰기 연습 부족(쓰기 0 또는 빈칸 대비 크게 낮음)
+ *              ③ 문장 연습 부족(연습건수 0) ④ 배우기 부족(배우기<3)
+ *            · NEIS 평가 초안 : 실제 수치·획득 도장·부족한 영역을 담은 평어체 2문장 (~함. / ~보임. / ~기대됨.)
+ *        · '학생별 진단 리포트' 탭 — 상단 B2 학생 선택 드롭다운(데이터 확인)
+ *            고르면 수식으로 자동 전환 : KPI 4장(총점·오답 졸업률·연습 문장 수·도장 수)
+ *            + 영역별 활동 막대 차트 + 부족한 영역 진단 박스 + 맞춤 처방
+ *            + 최근 작성 문장(연습기록 필터, 최신 5개) + 복붙용 NEIS 평어체 문장 박스
+ *
  *  ── v1.1 그대로 100% 호환 ───────────────────────────────────────────────
  *   · saveRound : '이번 판 요약' · '학생별 기록' · '자주 틀린 단어' 3개 탭 + 같은 roundId 중복 방지 + overwrite
  *   · saveSnapshot : '학생현황'(학교·학년·반·번호·이름 기준 upsert) · '오답TOP10'(지우고 최신 TOP 10 다시 쓰기)
@@ -49,7 +63,7 @@ var SECRET_TOKEN = '';       // 예: 'sjsheet-my-class-secret' — 비워 두면
 var SPREADSHEET_ID = '';     // 비워 두면 이 스크립트가 붙어 있는 구글 시트를 사용해요
 
 var APP_NAME = 'sejong-spelling';
-var APP_VERSION = '2.0';
+var APP_VERSION = '2.1';
 var TZ = 'Asia/Seoul';
 
 /* 기존 시험 판 저장(saveRound)이 쓰는 시트 3개 — 이름과 순서를 바꾸지 마세요. */
@@ -64,6 +78,10 @@ var MONTH_SHEET_PREFIX = '_기록_';
 var AGG_SHEET = '_대쉬보드_집계';
 var DASH_SHEET = '우리반 대시보드';
 var MENU_NAME = '👑 우리말 맞춤법';
+/* v2.1: 학생별 NEIS 평가표 · 학생별 진단 리포트 */
+var NEIS_SHEET = '학생별 NEIS 평가표';
+var REPORT_SHEET = '학생별 진단 리포트';
+var NEIS_HEADERS = ['번호', '이름', '학년', '반', '총점', '배우기', '빈칸', '쓰기', '연습건수', '오답', '졸업', '도장', '잘하는 영역', '부족한 영역', 'NEIS 평가 초안(복붙용)'];
 
 /* v2.0: 월별 누적 탭 머리글 15칸 — 순서를 바꾸지 마세요. */
 var MONTH_HEADERS = ['기록시각', '유형', '학교', '학년', '반', '번호', '이름', '총점', '배우기', '빈칸', '쓰기', '오답', '졸업', '연습건수', '도장수'];
@@ -97,6 +115,7 @@ function onOpen() {
     SpreadsheetApp.getUi()
       .createMenu(MENU_NAME)
       .addItem('📊 우리반 대시보드 만들기 / 갱신', 'setupDashboard')
+      .addItem('📝 학생별 NEIS 평가표 / 진단 리포트 만들기', 'setupNeis')
       .addItem('🗂️ 기본 시트 준비', 'setup')
       .addToUi();
   } catch (err) {
@@ -114,7 +133,7 @@ function doGet(e) {
     tokenRequired: SECRET_TOKEN !== '',
     time: new Date().toISOString(),
     dashboard: true,
-    features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu'],
+    features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard'],
     message: '세종대왕의 우리말 맞춤법 — 구글 시트 연동 서버 v' + APP_VERSION + ' 가 살아 있어요.'
   });
 }
@@ -155,7 +174,7 @@ function doPost(e) {
         tokenRequired: SECRET_TOKEN !== '',
         time: new Date().toISOString(),
         dashboard: true,
-        features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu'],
+        features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard'],
         message: '연결 성공!'
       });
     }
@@ -565,7 +584,14 @@ function setupDashboard() {
   var monthSheets = listMonthSheets_(ss);
   buildAggregateSheet_(ss, nowText, monthSheets);
   var chartCount = buildDashboardSheet_(ss, nowText);
-  return '👑 우리반 대시보드를 만들었어요 — KPI 스코어카드 4장 + 차트 ' + chartCount + '종 (' + DASH_SHEET + ' · ' + AGG_SHEET + ')';
+  /* v2.1: 학생별 NEIS 평가표 · 학생별 진단 리포트도 함께 만들어요 */
+  var neisNote = '';
+  try {
+    var na = setupNeisSheet();
+    var nb = setupStudentDashboard();
+    neisNote = ' · ' + NEIS_SHEET + '(' + na.rows + '명) · ' + REPORT_SHEET;
+  } catch (neisErr) {}
+  return '👑 우리반 대시보드를 만들었어요 — KPI 스코어카드 4장 + 차트 ' + chartCount + '종 (' + DASH_SHEET + ' · ' + AGG_SHEET + ')' + neisNote;
 }
 
 /* '_대쉬보드_집계' — 수식으로만 채워요. */
@@ -955,6 +981,419 @@ function kstFormat_(value, fmt) {
     .replace('mm', p2(k.getUTCMinutes()))
     .replace('ss', p2(k.getUTCSeconds()));
 }
+
+/* ═════════════════════ v2.1: 학생별 NEIS 평가표 · 학생별 진단 리포트 ═════════════════════ */
+/* 나이스(NEIS) 평가(과목별 세부능력 및 특기사항·행동특성 등)에 붙여 넣을 수 있도록
+ * 학생 1명당 1행으로 정리한 '학생별 NEIS 평가표' 탭과,
+ * 학생을 하나 고르면 수식으로 자동 전환되는 '학생별 진단 리포트' 탭을 만들어요.
+ */
+
+/* 학생현황 시트 → [{ num, name, grade, classNum, points, learned, quiz, write, wrong, graduated, stampCount, stamps[], practice }] */
+function readNeisStudents_(ss) {
+  var listSh = ss.getSheetByName('학생현황');
+  if (!listSh) return [];
+  var cols = headerColumns_(listSh, '학생현황');
+  var last = listSh.getLastRow();
+  if (last < 2) return [];
+  var vals = listSh.getRange(2, 1, last - 1, cols.width).getValues();
+  var pracByKey = {}, pracByName = {};
+  try { readPracticeCounts_(ss, pracByKey, pracByName); } catch (e) {}
+  var out = [];
+  vals.forEach(function (row) {
+    var name = String(pieceAt_(row, cols.col, '이름')).trim();
+    var num = String(pieceAt_(row, cols.col, '번호')).trim();
+    if (!name && !num) return;
+    var st = {
+      num: num,
+      name: name,
+      grade: String(pieceAt_(row, cols.col, '학년')).trim(),
+      classNum: String(pieceAt_(row, cols.col, '반')).trim(),
+      points: numOrZero_(pieceAt_(row, cols.col, '총점')),
+      learned: numOrZero_(pieceAt_(row, cols.col, '배우기(쌍)')),
+      quiz: numOrZero_(pieceAt_(row, cols.col, '빈칸 정답')),
+      write: numOrZero_(pieceAt_(row, cols.col, '쓰기 정답')),
+      wrong: numOrZero_(pieceAt_(row, cols.col, '오답 낱말')),
+      graduated: numOrZero_(pieceAt_(row, cols.col, '오답 졸업')),
+      stampCount: numOrZero_(pieceAt_(row, cols.col, '도장 수')),
+      stamps: String(pieceAt_(row, cols.col, '획득 도장')).split(',').map(function (s) { return String(s).trim(); }).filter(function (s) { return s !== ''; }),
+      practice: 0
+    };
+    var key = st.num + '|' + st.name;
+    st.practice = Number(pracByKey[key] || (st.num ? 0 : pracByName[st.name]) || 0);
+    if (!st.practice && st.name) {
+      /* 번호가 비어 있는 연습기록은 이름으로 이어 붙여요 */
+      st.practice = Number(pracByKey['|' + st.name] || 0) + Number(pracByName[st.name] || 0);
+    }
+    out.push(st);
+  });
+  out.sort(function (a, b) {
+    return (Number(a.grade) - Number(b.grade)) || ((Number(a.num) || 999) - (Number(b.num) || 999)) || String(a.name).localeCompare(String(b.name));
+  });
+  return out;
+}
+
+/* 연습기록 시트 → 학생별 연습 건수(번호|이름 기준, 번호가 없으면 이름 기준) */
+function readPracticeCounts_(ss, pracByKey, pracByName) {
+  pracByKey = pracByKey || {};
+  pracByName = pracByName || {};
+  var sh = ss.getSheetByName(PRACTICE_SHEET);
+  if (!sh) return { byKey: pracByKey, byName: pracByName };
+  var cols = headerColumns_(sh, PRACTICE_SHEET);
+  var last = sh.getLastRow();
+  if (last < 2) return { byKey: pracByKey, byName: pracByName };
+  var vals = sh.getRange(2, 1, last - 1, cols.width).getValues();
+  vals.forEach(function (row) {
+    var name = String(pieceAt_(row, cols.col, '이름')).trim();
+    var num = String(pieceAt_(row, cols.col, '번호')).trim();
+    if (!name && !num) return;
+    var key = num + '|' + name;
+    pracByKey[key] = (pracByKey[key] || 0) + 1;
+    if (name) pracByName[name] = (pracByName[name] || 0) + 1;
+  });
+  return { byKey: pracByKey, byName: pracByName };
+}
+
+/* 잘하는 영역 — 실제 수치가 어느 정도인 영역만 강점으로 적어요. */
+function neisStrongAreas_(st) {
+  var out = [];
+  if (st.learned >= 3) out.push('단어장 배우기 ' + st.learned + '쌍');
+  if (st.quiz >= 3) out.push('빈칸 퀴즈 ' + st.quiz + '개');
+  if (st.write >= 2 && (st.quiz === 0 || st.write * 2 >= st.quiz)) out.push('쓰기 문제 ' + st.write + '개');
+  if (st.graduated >= 1) out.push('오답 졸업 ' + st.graduated + '개');
+  if (st.practice >= 3) out.push('연습하기 ' + st.practice + '건');
+  if (st.stampCount >= 3) out.push('도장 ' + st.stampCount + '개');
+  return out;
+}
+
+/* 부족한 영역 자동 판정 — ① 오답 미졸업 ② 쓰기 연습 부족 ③ 문장 연습 부족 ④ 배우기 부족
+ * 각 항목: { short: 초안 문장에 쓸 짧은 이름, detail: 표에 보여 줄 수치 포함 설명 } */
+function neisWeakAreas_(st) {
+  var out = [];
+  /* ① 오답 미졸업이 남아 있음 */
+  if (st.wrong > 0 && st.graduated < st.wrong) {
+    out.push({ short: '오답 낱말 졸업', detail: '오답 낱말 졸업 (' + (st.wrong - st.graduated) + '개 남음 · 졸업 ' + st.graduated + '/' + st.wrong + ')' });
+  }
+  /* ② 쓰기 연습 부족 — 쓰기 0개이거나 빈칸 대비 크게 낮음(빈칸 4개 이상인데 쓰기가 절반 미만) */
+  if (st.write === 0) {
+    out.push({ short: '쓰기 문제 연습', detail: '쓰기 문제 연습 부족 (쓰기 0개 · 빈칸 ' + st.quiz + '개)' });
+  } else if (st.quiz >= 4 && st.write * 2 < st.quiz) {
+    out.push({ short: '쓰기 문제 연습', detail: '쓰기 문제 연습 부족 (쓰기 ' + st.write + '개 · 빈칸 ' + st.quiz + '개)' });
+  }
+  /* ③ 문장 연습 부족 */
+  if (st.practice === 0) {
+    out.push({ short: '연습하기 문장 연습', detail: '연습하기 문장 연습 부족 (연습 0건)' });
+  }
+  /* ④ 배우기 부족 */
+  if (st.learned < 3) {
+    out.push({ short: '단어장 배우기', detail: '단어장 배우기 부족 (' + st.learned + '쌍 / 목표 3쌍)' });
+  }
+  return out;
+}
+
+/* 부족한 영역에 따른 '맞춤 처방 한마디' (진단 리포트 아래에 보여 줘요) */
+function neisPrescription_(weak) {
+  if (!weak.length) return '부족한 영역이 없어요. 배운 낱말을 일상 문장에서 써 보며 꾸준히 다져 가세요.';
+  var tips = [];
+  weak.forEach(function (w) {
+    if (w.short === '오답 낱말 졸업') tips.push('오답 단어장에서 “고르기·쓰기로 다시 풀기”로 연속 2회 맞혀 졸업장을 받게 하세요.');
+    else if (w.short === '쓰기 문제 연습') tips.push('🎯 퀴즈 → ✍️ 쓰기 문제를 5문항씩 풀고, 초성 힌트 대신 직접 써 보게 하세요.');
+    else if (w.short === '연습하기 문장 연습') tips.push('✍️ 연습하기에서 그날 배운 낱말로 “문장 따라 쓰기 → 문장 만들기”를 1개씩 해 보세요.');
+    else if (w.short === '단어장 배우기') tips.push('📚 단어장에서 내 학년 낱말을 매일 3쌍씩 “공부했어요”로 표시하게 하세요.');
+  });
+  return tips.join(' ');
+}
+
+/* 받침 유무에 따라 '이/가' 조사를 골라요. (예: '단어장 배우기'→가, '쓰기 문제 연습'→이) */
+function neisSubjectParticle_(text) {
+  var t = String(text == null ? '' : text);
+  if (!t) return '가';
+  var c = t.charCodeAt(t.length - 1);
+  var batchim = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 !== 0) : false;
+  return batchim ? '이' : '가';
+}
+
+/* NEIS 평가 초안 — 실제 수치·획득 도장·부족한 영역을 반영한 평어체 2문장 (~함. / ~보임. / ~기대됨.) */
+function neisDraft_(st, weak) {
+  var hasAny = (st.points || st.learned || st.quiz || st.write || st.practice || st.stampCount);
+  if (!hasAny) {
+    return '우리말 맞춤법 학습을 시작하는 단계로 아직 학습 기록이 충분하지 않음. 단어장에서 낱말을 익히고 연습하기 문장 연습을 시작하면 바른 맞춤법 실력이 자랄 것으로 기대됨.';
+  }
+  var s1 = '단어장에서 맞춤법 ' + st.learned + '쌍을 배우고 빈칸 퀴즈 ' + st.quiz + '개·쓰기 문제 ' + st.write + '개를 맞혀 총점 ' + st.points + '점을 얻었으며, ';
+  if (st.stamps && st.stamps.length) {
+    var shown = st.stamps.slice(0, 2).map(function (s) { return "'" + s + "'"; }).join(', ');
+    s1 += shown + (st.stamps.length > 2 ? ' 등' : '') + ' 도장 ' + (st.stampCount || st.stamps.length) + '개를 획득함.';
+  } else {
+    s1 += '아직 획득한 도장은 없으나 배운 내용을 차근차근 쌓아 가고 있음.';
+  }
+  var s2;
+  if (weak && weak.length) {
+    var names = weak.slice(0, 2).map(function (w) { return w.short; }).join(', ');
+    var more = weak.length > 2 ? ' 등' : '';
+    s2 = names + more + neisSubjectParticle_(names) + ' 조금 더 필요해 보이며, 꾸준히 이어 가면 맞춤법 실력이 한층 탄탄해질 것으로 기대됨.';
+    if (st.practice > 0) s2 = '연습하기에서 문장 ' + st.practice + '건을 연습했고, ' + s2;
+  } else {
+    s2 = '배운 낱말을 고루 익히고 있어, 바른 우리말을 문장으로 자신 있게 표현할 것으로 기대됨.';
+  }
+  return s1 + ' ' + s2;
+}
+
+/* 학생 1명의 NEIS 평가표 한 줄을 만들어요. */
+function neisProfileOf_(st) {
+  var strong = neisStrongAreas_(st);
+  var weak = neisWeakAreas_(st);
+  return {
+    strong: strong.length ? strong.join(', ') : '아직 기록이 적어요',
+    weak: weak.length ? weak.map(function (w) { return w.detail; }).join(', ') : '부족한 영역 없음 (모든 영역 고루 잘함)',
+    draft: neisDraft_(st, weak),
+    prescribe: neisPrescription_(weak),
+    weakShort: weak.map(function (w) { return w.short; }).join(', ')
+  };
+}
+
+/* ── 📝 학생별 NEIS 평가표 (setupNeisSheet) ── */
+function setupNeisSheet() {
+  var ss = getSpreadsheet_();
+  ensureSheets_(ss);
+  var students = readNeisStudents_(ss);
+  var sh = ss.getSheetByName(NEIS_SHEET);
+  if (!sh) sh = ss.insertSheet(NEIS_SHEET);
+  try { if (typeof sh.clear === 'function') sh.clear(); } catch (e0) {}
+  try { if (typeof sh.setTabColor === 'function') sh.setTabColor(PALETTE.mint); } catch (e1) {}
+
+  var headers = NEIS_HEADERS;
+  var rows = [headers];
+  students.forEach(function (st) {
+    var p = neisProfileOf_(st);
+    rows.push([st.num, st.name, st.grade, st.classNum, st.points, st.learned, st.quiz, st.write, st.practice, st.wrong, st.graduated, st.stampCount, p.strong, p.weak, p.draft]);
+  });
+  sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
+
+  var head = sh.getRange(1, 1, 1, headers.length);
+  head.setBackground(PALETTE.deep).setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(10).setHorizontalAlignment('center').setVerticalAlignment('middle');
+  try { sh.setFrozenRows(1); } catch (e2) {}
+  var widths = [60, 90, 60, 60, 70, 80, 70, 70, 90, 70, 70, 70, 220, 280, 420];
+  widths.forEach(function (w, i) { try { sh.setColumnWidth(i + 1, w); } catch (ew) {} });
+  if (students.length) {
+    sh.getRange(2, 1, students.length, headers.length).setVerticalAlignment('top').setWrap(true);
+    sh.getRange(2, 5, students.length, 8).setNumberFormat('0.#');
+    sh.getRange(2, 14, students.length, 1).setFontColor('#962A1E');
+    sh.getRange(2, 15, students.length, 1).setFontWeight('bold').setFontColor(PALETTE.deep);
+    sh.getRange(2, 13, students.length, 1).setFontColor('#1E7A46');
+  }
+  sh.getRange(1, 15, 1, 1).setNote('나이스(NEIS) 평가 입력란에 그대로 붙여넣을 수 있는 평어체 초안이에요. 학생에게 맞게 다듬어 쓰세요.');
+  return { sheet: NEIS_SHEET, rows: students.length, students: students };
+}
+
+/* ── 📊 학생별 진단 리포트 (setupStudentDashboard) ──
+ * 상단 B2 드롭다운에서 학생을 고르면 KPI 4장·영역별 막대 차트·부족한 영역 진단 박스·
+ * 최근 작성 문장(연습기록)·복붙용 NEIS 평어체 문장이 수식으로 자동 전환돼요.
+ */
+function setupStudentDashboard() {
+  var ss = getSpreadsheet_();
+  ensureSheets_(ss);
+  var students = readNeisStudents_(ss);
+  var sh = ss.getSheetByName(REPORT_SHEET);
+  if (!sh) sh = ss.insertSheet(REPORT_SHEET);
+  var oldCharts = (typeof sh.getCharts === 'function') ? sh.getCharts() : [];
+  for (var c = 0; c < oldCharts.length; c++) { try { sh.removeChart(oldCharts[c]); } catch (ec) {} }
+  try { if (typeof sh.clear === 'function') sh.clear(); } catch (e0) {}
+  if (typeof sh.setHiddenGridlines === 'function') sh.setHiddenGridlines(true);
+  try { if (typeof sh.setTabColor === 'function') sh.setTabColor(PALETTE.navy); } catch (e1) {}
+
+  var COLS = 8;
+  for (var cc = 1; cc <= COLS; cc++) sh.setColumnWidth(cc, 108);
+  var heights = { 1: 46, 2: 30, 3: 8, 4: 26, 5: 28, 6: 28, 7: 20 };
+  Object.keys(heights).forEach(function (k) { try { sh.setRowHeight(Number(k), heights[k]); } catch (eh) {} });
+
+  sh.getRange(1, 1, 46, COLS).setBackground(PALETTE.bg).setFontColor(PALETTE.ink);
+
+  /* 제목 */
+  sh.getRange(1, 1, 1, COLS).merge().setValue('👑 학생별 진단 리포트 — 우리 반 맞춤법 학습 진단')
+    .setFontSize(18).setFontWeight('bold').setFontColor(PALETTE.deep).setHorizontalAlignment('left').setVerticalAlignment('middle');
+
+  /* 학생 선택 드롭다운 (B2) — 데이터 확인(Data validation)으로 도우미 목록을 연결 */
+  sh.getRange(2, 1, 1, 1).setValue('👩‍🎓 학생 선택').setFontWeight('bold').setFontColor(PALETTE.deep).setHorizontalAlignment('left').setVerticalAlignment('middle');
+  var selRange = sh.getRange(2, 2, 1, 2);
+  selRange.merge();
+  var firstKey = students.length ? neisChoiceKey_(students[0]) : '';
+  selRange.setValue(firstKey).setBackground('#FFF8D9').setFontColor(PALETTE.deep).setFontWeight('bold').setFontSize(12)
+    .setHorizontalAlignment('left').setVerticalAlignment('middle');
+  try {
+    sh.getRange(2, 4, 1, 5).merge().setValue('▼ B2 칸을 눌러 학생을 고르세요 — KPI·차트·진단·NEIS 문장이 저절로 바뀝니다.')
+      .setFontColor(PALETTE.sub).setFontSize(9).setHorizontalAlignment('left').setVerticalAlignment('middle');
+  } catch (eNote) {}
+
+  /* 도우미 표 (열 L~Y) — 학생마다 한 줄. 이 표를 고르면 위 B2 드롭다운이 많아도 40명까지 보여 줘요. */
+  var HELP_COL = 12; /* L */
+  var NMAX = Math.max(students.length, 20);
+  var helpStart = 4;
+  sh.getRange(1, HELP_COL, 1, 14).setValue('🧰 도우미 표 (자동 계산 — 지우거나 고치지 마세요)').setFontColor(PALETTE.sub).setFontSize(9).setFontWeight('bold');
+  var helpHead = ['선택키(번호 이름)', '총점', '배우기', '빈칸', '쓰기', '연습건수', '오답', '졸업', '도장', '오답졸업률', '잘하는 영역', '부족한 영역', 'NEIS 초안', '처방 한마디'];
+  sh.getRange(3, HELP_COL, 1, helpHead.length).setValues([helpHead]).setBackground(PALETTE.soft).setFontColor(PALETTE.deep).setFontWeight('bold').setFontSize(9);
+
+  /* 선택 위치(도우미 J2) · 선택한 학생 이름(도우미 J4) */
+  /* I2 라벨, J2 수식 — 열 I(9) 라벨 · J(10) 수식 */
+  sh.getRange(2, 9, 1, 1).setValue('선택 위치 →').setFontColor(PALETTE.sub).setFontSize(9).setHorizontalAlignment('right');
+  sh.getRange(2, 10, 1, 1).setFormula('=IFERROR(MATCH($B$2,$L$' + helpStart + ':$L$' + (helpStart + NMAX - 1) + ',0),0)').setFontSize(9).setFontColor(PALETTE.sub);
+  sh.getRange(3, 9, 1, 1).setValue('선택 학생 →').setFontColor(PALETTE.sub).setFontSize(9).setHorizontalAlignment('right');
+  sh.getRange(3, 10, 1, 1).setFormula('=IFERROR(INDEX($L$' + helpStart + ':$L$' + (helpStart + NMAX - 1) + ',$J$2),"")').setFontSize(9).setFontColor(PALETTE.sub);
+  sh.getRange(4, 9, 1, 1).setValue('선택 이름 →').setFontColor(PALETTE.sub).setFontSize(9).setHorizontalAlignment('right');
+  sh.getRange(4, 10, 1, 1).setFormula('=IFERROR(INDEX(\'' + NEIS_SHEET + '\'!$B$2:$B$' + (NMAX + 1) + ',$J$2),"")').setFontSize(9).setFontColor(PALETTE.sub);
+
+  var helpRows = [];
+  for (var i = 0; i < NMAX; i++) {
+    var hr = helpStart + i;
+    var nr = 2 + i; /* '학생별 NEIS 평가표' 의 행 번호 */
+    var nameCell = '\'' + NEIS_SHEET + '\'!$B$' + nr;
+    var keyF = '=IF(' + nameCell + '="","",\'' + NEIS_SHEET + '\'!$A$' + nr + '&" "&' + nameCell + ')';
+    var p = (i < students.length) ? neisProfileOf_(students[i]) : { prescribe: '' };
+    helpRows.push([
+      keyF,
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$E$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$F$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$G$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$H$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$I$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$J$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$K$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$L$' + nr + ')',
+      '=IF($L' + hr + '="","",IFERROR(IF((' + '\'' + NEIS_SHEET + '\'!$J$' + nr + '+\'' + NEIS_SHEET + '\'!$K$' + nr + ')=0,0,ROUND(\'' + NEIS_SHEET + '\'!$K$' + nr + '/(\'' + NEIS_SHEET + '\'!$J$' + nr + '+\'' + NEIS_SHEET + '\'!$K$' + nr + ')*100,1)),0))',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$M$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$N$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$O$' + nr + ')',
+      p.prescribe || ''
+    ]);
+  }
+  sh.getRange(helpStart, HELP_COL, NMAX, 14).setValues(helpRows).setFontSize(8).setFontColor(PALETTE.sub).setVerticalAlignment('top');
+  sh.getRange(helpStart, HELP_COL + 13, NMAX, 1).setWrap(true);
+
+  /* B2 데이터 확인(드롭다운) — 도우미 L열(선택키) */
+  try {
+    var rule = SpreadsheetApp.newDataValidation()
+      .requireValueInRange(sh.getRange(helpStart, HELP_COL, NMAX, 1), true)
+      .setAllowInvalid(false)
+      .setHelpText('학생을 고르세요')
+      .build();
+    selRange.setDataValidation(rule);
+  } catch (dvErr) {}
+
+  /* KPI 스코어카드 4장 — 라벨 4행 · 값 5~6행(2행 병합) · 안내 7행 */
+  var BS = (SpreadsheetApp.BorderStyle || {});
+  var idx = function (colLetter) { return '=IFERROR(INDEX($' + colLetter + '$' + helpStart + ':$' + colLetter + '$' + (helpStart + NMAX - 1) + ',$J$2),0)'; };
+  var cards = [
+    { col: 1, label: '⭐ 총점', ref: idx('M'), unit: '점', note: '학생현황 · 총점', accent: PALETTE.navy },
+    { col: 3, label: '🎓 오답 졸업률', ref: idx('U'), unit: '%', note: '졸업 ÷ (오답+졸업)', accent: PALETTE.deep },
+    { col: 5, label: '✍️ 연습 문장 수', ref: idx('Q'), unit: '건', note: '연습기록 · 작성 문장', accent: PALETTE.mint },
+    { col: 7, label: '🏅 도장 수', ref: idx('T'), unit: '개', note: '학생현황 · 도장 수', accent: PALETTE.navy }
+  ];
+  cards.forEach(function (card) {
+    var rngLabel = sh.getRange(4, card.col, 1, 2);
+    rngLabel.merge();
+    rngLabel.setValue(card.label).setBackground(card.accent).setFontColor('#FFFFFF')
+      .setFontWeight('bold').setFontSize(10).setHorizontalAlignment('center').setVerticalAlignment('middle');
+    var rngValue = sh.getRange(5, card.col, 2, 2);
+    rngValue.merge();
+    rngValue.setFormula(card.ref).setBackground(PALETTE.card).setFontColor(card.accent).setFontWeight('bold').setFontSize(26)
+      .setHorizontalAlignment('center').setVerticalAlignment('middle').setNumberFormat('0.#');
+    try { rngValue.setBorder(true, true, true, true, false, false, card.accent, BS.SOLID_MEDIUM || BS.SOLID || null); } catch (eb) {}
+    var rngNote = sh.getRange(7, card.col, 1, 2);
+    rngNote.merge();
+    rngNote.setValue(card.unit + ' · ' + card.note).setBackground(PALETTE.soft).setFontColor(PALETTE.sub)
+      .setFontSize(9).setHorizontalAlignment('center').setVerticalAlignment('middle');
+  });
+
+  /* 📊 영역별 활동 표 (A10:B15) + 세로 막대 차트 (D9에 배치) */
+  sh.getRange(9, 1, 1, 3).merge().setValue('📊 영역별 활동 (선택 학생)').setBackground(PALETTE.navy).setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(10);
+  var actHead = ['영역', '횟수'];
+  var actRows = [
+    ['배우기', idx('N')],
+    ['빈칸 정답', idx('O')],
+    ['쓰기 정답', idx('P')],
+    ['오답 졸업', idx('S')],
+    ['연습 문장', idx('Q')]
+  ];
+  sh.getRange(10, 1, 1, 2).setValues([actHead]).setBackground(PALETTE.soft).setFontColor(PALETTE.deep).setFontWeight('bold');
+  sh.getRange(11, 1, 5, 1).setValues(actRows.map(function (r) { return [r[0]]; })).setFontWeight('bold').setFontColor(PALETTE.ink);
+  sh.getRange(11, 2, 5, 1).setFormulas(actRows.map(function (r) { return [r[1]]; }));
+  try { sh.getRange(11, 2, 5, 1).setNumberFormat('0.#').setFontColor(PALETTE.deep).setFontWeight('bold'); } catch (ef) {}
+
+  try {
+    var builder = sh.newChart()
+      .setChartType(Charts.ChartType.COLUMN)
+      .addRange(sh.getRange('A10:B15'))
+      .setOption('title', '영역별 활동 — 선택한 학생')
+      .setOption('width', 500)
+      .setOption('height', 290)
+      .setOption('backgroundColor', PALETTE.card)
+      .setOption('fontName', 'Noto Sans KR')
+      .setOption('titleTextStyle', { color: PALETTE.deep, fontSize: 13, bold: true })
+      .setOption('legend', { position: 'none' })
+      .setOption('colors', [PALETTE.mint])
+      .setOption('vAxis', { title: '횟수', minValue: 0, textStyle: { color: PALETTE.sub } })
+      .setOption('hAxis', { textStyle: { color: PALETTE.sub } });
+    builder.setPosition(9, 4, 8, 0);
+    sh.insertChart(builder.build());
+  } catch (chartErr) {}
+
+  /* 💪 잘하는 영역 · 🩺 부족한 영역 진단 박스 · 처방 한마디 */
+  sh.getRange(23, 1, 1, 2).merge().setValue('💪 잘하는 영역').setFontWeight('bold').setFontColor('#1E7A46').setVerticalAlignment('middle');
+  sh.getRange(23, 3, 1, 6).merge().setFormula(idx('V')).setBackground(PALETTE.card).setFontColor('#1E7A46').setFontWeight('bold')
+    .setVerticalAlignment('middle').setHorizontalAlignment('left').setWrap(true);
+
+  sh.getRange(24, 1, 1, COLS).merge().setValue('🩺 부족한 영역 진단 (자동 판정 — 오답 미졸업 · 쓰기 연습 · 문장 연습 · 배우기)')
+    .setBackground('#962A1E').setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(10).setVerticalAlignment('middle');
+  var weakBox = sh.getRange(25, 1, 2, COLS);
+  weakBox.merge();
+  weakBox.setFormula(idx('W')).setBackground('#FBEAE5').setFontColor('#5A1E12').setFontWeight('bold').setFontSize(11)
+    .setWrap(true).setVerticalAlignment('middle').setHorizontalAlignment('left');
+  try { weakBox.setBorder(true, true, true, true, false, false, '#D9A79E', BS.SOLID || null); } catch (eb2) {}
+  var rxBox = sh.getRange(27, 1, 1, COLS);
+  rxBox.merge();
+  rxBox.setFormula('=IF($J$2=0,"학생을 고르면 맞춤 처방이 여기에 보여요.","👉 "&IFERROR(INDEX($Y$' + helpStart + ':$Y$' + (helpStart + NMAX - 1) + ',$J$2),""))')
+    .setBackground(PALETTE.card).setFontColor(PALETTE.deep).setFontSize(10).setWrap(true).setVerticalAlignment('middle').setHorizontalAlignment('left');
+
+  /* 📝 최근 작성 문장 — 연습기록에서 선택 학생 것만 (최신 5개) */
+  sh.getRange(29, 1, 1, COLS).merge().setValue('📝 최근 작성 문장 (연습기록 · 선택 학생 · 최신 5개)')
+    .setBackground(PALETTE.navy).setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(10).setVerticalAlignment('middle');
+  sh.getRange(30, 1, 1, 4).setValues([['시각', '낱말', '모드', '작성 문장']]).setBackground(PALETTE.soft).setFontColor(PALETTE.deep).setFontWeight('bold').setFontSize(9);
+  sh.getRange(31, 1, 1, 1).setFormula('=IFERROR(QUERY(\'' + PRACTICE_SHEET + '\'!$A$2:$F,"select A, D, E, F where C = \'"&$J$4&"\' order by A desc limit 5",0),"아직 연습기록이 없어요.")')
+    .setFontSize(9).setVerticalAlignment('top').setWrap(true);
+  sh.getRange(31, 4, 5, 1).setWrap(true);
+
+  /* 📋 NEIS 평가 초안 (복붙용) */
+  sh.getRange(37, 1, 1, COLS).merge().setValue('📋 NEIS 평가 초안 (복붙용 — 나이스 입력란에 그대로 붙여넣고 다듬어 쓰세요)')
+    .setBackground('#1E7A46').setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(10).setVerticalAlignment('middle');
+  var neisBox = sh.getRange(38, 1, 3, COLS);
+  neisBox.merge();
+  neisBox.setFormula(idx('X')).setBackground(PALETTE.card).setFontColor(PALETTE.ink).setFontWeight('bold').setFontSize(12)
+    .setWrap(true).setVerticalAlignment('middle').setHorizontalAlignment('left');
+  try { neisBox.setBorder(true, true, true, true, false, false, '#1E7A46', BS.SOLID_MEDIUM || BS.SOLID || null); } catch (eb3) {}
+  sh.getRange(41, 1, 1, COLS).merge()
+    .setValue('※ NEIS(나이스) 과목별 세부능력 및 특기사항·행동특성 입력란에 붙여넣은 뒤, 학생에게 맞게 다듬어 주세요. 수치는 학생현황·연습기록에서 자동으로 계산돼요.')
+    .setFontSize(9).setFontColor(PALETTE.sub).setVerticalAlignment('middle');
+
+  /* 열 너비 (도우미 표는 좁게) */
+  try { sh.setColumnWidth(9, 86); sh.setColumnWidth(10, 96); sh.setColumnWidth(11, 70); } catch (ew2) {}
+  for (var hc = 12; hc <= 25; hc++) { try { sh.setColumnWidth(hc, 86); } catch (ew3) {} }
+  sh.getRange(1, 12, 46, 14).setFontColor(PALETTE.sub).setFontSize(8);
+
+  return { sheet: REPORT_SHEET, students: students.length };
+}
+
+/* 드롭다운에 보이는 학생 키 — '5 김민수' (번호가 없으면 이름만) */
+function neisChoiceKey_(st) {
+  return (st.num ? (st.num + ' ') : '') + (st.name || '');
+}
+
+/* 메뉴: 📝 학생별 NEIS 평가표 / 진단 리포트 만들기 — 두 탭을 함께 만들어요. */
+function setupNeis() {
+  var ss = getSpreadsheet_();
+  ensureSheets_(ss);
+  var a = setupNeisSheet();
+  var b = setupStudentDashboard();
+  return '📝 학생별 NEIS 평가표(' + a.rows + '명) · 학생별 진단 리포트 를 만들었어요 — 시트 메뉴 [👑 우리말 맞춤법]에서 다시 갱신할 수 있어요.';
+}
+
 
 /* ───────────────────────── 편집기에서 직접 실행해 보는 함수 ─────────────────────────
  * Apps Script 편집기에서 setup 을 한 번 실행하면 기본 시트 6개와 머리글이 미리 만들어져요. (선택)
