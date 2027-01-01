@@ -301,12 +301,12 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
 .tab-sub{color:var(--quiet);font-size:13.5px;line-height:1.5}
 
 .tabbar{
-  position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:stretch;
   background:rgba(255,253,248,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
   padding-bottom:var(--safe-b);
 }
 .tabbar button{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-height:var(--tabbar-h);min-width:0;font-size:10.5px;font-weight:800;color:var(--quiet);padding:4px 0;position:relative;
   letter-spacing:-.03em;transition:color .15s ease-out;
 }
@@ -706,7 +706,7 @@ input.err{border-color:var(--lose);box-shadow:0 0 0 3px rgba(178,58,46,.14)}
     height:calc(100vh - 58px);border-top:0;border-right:1px solid var(--line);padding:14px 10px calc(14px + var(--safe-b));
     background:rgba(255,253,248,.7);gap:4px;
   }
-  .tabbar button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:50px;font-size:14.5px;padding:0 14px;border-radius:14px;letter-spacing:0}
+  .tabbar button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:10px;min-height:50px;font-size:14.5px;padding:0 14px;border-radius:14px;letter-spacing:0}
   .tabbar button .tbi{font-size:22px}
   .tabbar button .tbl-short{display:none}
   .tabbar button .tbl-full{display:block}
@@ -1851,6 +1851,61 @@ body{
   .stamp-name{font-size:9.5px}
 }
 
+/* v10.9-off: 선생님 미리보기 모드 배지 · 미리보기 안내 칩 */
+.teacher-preview-badge{position:sticky;top:58px;z-index:35;display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 10px;padding:7px 10px;border-radius:12px;background:#FFF4D6;border:1.5px solid #E6C56A;color:#6B4A00;font-size:12px;font-weight:800;line-height:1.35;text-align:center;box-shadow:0 4px 12px -8px rgba(92,62,24,.45)}
+.teacher-preview-badge[hidden]{display:none}
+.bs-chip.preview{background:#FFF4D6;color:#6B4A00}
+@media (max-width:520px){.teacher-preview-badge{font-size:11px;padding:6px 8px;border-radius:10px}}
+
+/* ═══════════════ v10.9-off: ✍️ 연습하기 (문장 따라 쓰기 · 문장 만들기) ═══════════════ */
+#tab-practice .practice-card{display:flex;flex-direction:column;gap:12px}
+.pt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pt-pair{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pt-word{font-weight:900;font-size:18px}
+.pt-word .ok{color:#145C33}
+.pt-guide-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pt-guide-label{font-size:12.5px;font-weight:800;color:var(--quiet)}
+.pt-guide{font-size:21px;font-weight:800;line-height:1.7;letter-spacing:-.01em;color:#2E2924;background:#FFFCF4;border:1.5px dashed rgba(175,134,64,.45);border-radius:16px;padding:12px 14px;word-break:keep-all;overflow-wrap:anywhere}
+.pt-guide .pt-ch{display:inline-block;border-radius:6px;padding:0 1px;transition:color .1s,background .1s}
+.pt-guide .pt-ch.todo{color:#C9C1B2}
+.pt-guide .pt-ch.ok{color:#145C33;background:rgba(31,138,84,.12)}
+.pt-guide .pt-ch.no{color:#B3261E;background:rgba(190,58,43,.12);text-decoration:underline;text-decoration-color:#BE3A2B;text-decoration-thickness:2px}
+.pt-guide .pt-dot{color:#C9C1B2;font-size:15px;margin-left:2px}
+.pt-guide .pt-sp{display:inline-block;width:.36em}
+.pt-guide .pt-extra{color:#B3261E;font-weight:900;text-decoration:line-through}
+.pt-input-row{display:flex;flex-direction:column;gap:6px}
+.pt-input-row input{font-size:18px;font-weight:700;min-height:52px;text-align:center}
+.pt-status{font-size:12.5px;font-weight:800;color:var(--quiet);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pt-status .pt-ok{color:#145C33}
+.pt-status .pt-no{color:#B3261E}
+.pt-status .pt-done{color:#8A5A00;background:#FFF3CD;border-radius:9px;padding:4px 9px}
+.pt-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pt-actions .btn{flex:1 1 auto}
+.pm-hint{font-size:14px;color:#4A443C;line-height:1.55}
+.pm-caution{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#8E2A20;background:#FDECE9;border:1px solid #F0C4BC;border-radius:12px;padding:8px 11px;line-height:1.4}
+.pm-checks{display:flex;flex-direction:column;gap:6px}
+.pm-check{display:flex;align-items:flex-start;gap:7px;font-size:13px;font-weight:700;color:var(--quiet);line-height:1.45}
+.pm-check .pm-ico{font-size:15px;line-height:1.1}
+.pm-check.on{color:#145C33}
+.pm-check.off{color:#8E2A20}
+.pm-check.neutral{color:var(--quiet)}
+.pt-result{background:#F4FBF8;border:1.5px solid #BFE0D6;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:800;color:#15474D;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.practice-log-card{display:flex;flex-direction:column;gap:8px}
+.pvl-list{display:flex;flex-direction:column;gap:8px}
+.pvl-row{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:var(--fill);font-size:13px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.pvl-row b{font-size:12px;color:var(--burgundy)}
+.pvl-row .pvl-meta{font-size:11px;color:var(--faint);font-weight:700}
+.pvl-empty{font-size:13px;color:var(--quiet);line-height:1.5}
+.prv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.prv-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.prv-row{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:13px;background:var(--fill);border:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.prv-row .prv-meta{font-size:11.5px;color:var(--quiet);font-weight:800;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.prv-row .prv-meta b{color:var(--ink)}
+.prv-row .prv-tag{padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:900;background:#E8F3EE;color:#145C33}
+.prv-row .prv-tag.make{background:#FFF3CD;color:#8A5A00}
+.prv-row .prv-text{font-weight:800;color:#2E2924;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:520px){.pt-guide{font-size:19px;padding:10px 11px}}
+
 </style>
 </head>
 <body>
@@ -1945,7 +2000,7 @@ body{
         <span class="rt"><b>학생 기록하기</b><small>다음에 이 기기에서 바로 로그인할 수 있어요</small></span>
       </label>
 
-      <div class="pa-foot">세종대왕의 우리말 맞춤법 v10.8-off · 배포용 · 서버 없음</div>
+      <div class="pa-foot">세종대왕의 우리말 맞춤법 v10.9-off · 배포용 · 서버 없음</div>
     </div>
   </section>
 
@@ -1962,6 +2017,7 @@ body{
     </header>
 
     <main class="main">
+      <div id="teacherPreviewBadge" class="teacher-preview-badge" role="status" hidden>👩‍🏫 선생님 미리보기 모드 (기록·시트에 저장되지 않음)</div>
       <!-- ① 우리반 현황 (조선시대 과거시험 단상: 장원·방안·탐화 + 우리반 맞춤법 순위) -->
       <section class="tab" id="tab-status" hidden>
         <div class="tab-head">
@@ -2144,6 +2200,27 @@ body{
         </div>
       </section>
 
+      <!-- ⑤ v10.9-off: ✍️ 연습하기 (문장 따라 쓰기 · 문장 만들기) -->
+      <section class="tab" id="tab-practice" hidden>
+        <div class="tab-head">
+          <div class="tab-title-row">
+            <h2>✍️ 연습하기</h2>
+          </div>
+          <p class="tab-sub">배운 맞춤법 낱말이 들어간 <b>문장을 그대로 따라 쓰고</b>, 직접 <b>문장을 만들어</b> 보며 익혀요. 따라 쓰기 완주 <b>+10점</b> · 문장 만들기 통과 <b>+15점</b>!</p>
+        </div>
+        <div class="seg-row" id="practiceModeSeg" role="tablist" aria-label="연습 방식"></div>
+        <div class="filter-box">
+          <div id="practiceGradeChips" class="chip-row"></div>
+        </div>
+        <div id="practiceTracePane" class="practice-pane">
+          <div class="card practice-card" id="practiceTraceCard"></div>
+        </div>
+        <div id="practiceMakePane" class="practice-pane" hidden>
+          <div class="card practice-card" id="practiceMakeCard"></div>
+        </div>
+        <div class="card practice-log-card" id="practiceLogCard"></div>
+      </section>
+
       <!-- ④ 교사용 대시보드 -->
       <section class="tab" id="tab-teacher" hidden>
         <div id="teacherLock" class="pin-gate">
@@ -2239,6 +2316,11 @@ body{
               <button class="btn primary" id="btnAddManual" type="button">＋ 기록 직접 추가 (구두·종이 받아쓰기 / 관찰 메모)</button>
             </div>
             <div id="recList" class="rec-list"></div>
+            <div class="card practice-review-card" id="practiceReviewCard">
+              <div class="prv-head"><h3 class="ts-title">✍️ 연습하기 — 학생이 쓴 문장</h3><span class="muted" id="practiceReviewCount"></span></div>
+              <p class="muted">학생이 <b>연습하기</b>에서 따라 쓰거나 직접 만든 문장이에요. 최근 30개까지 보여 줘요.</p>
+              <div id="practiceReviewList" class="prv-list"></div>
+            </div>
             <div class="card export-row">
               <button class="btn ghost" id="btnExportCsv" type="button">⬇ CSV 내보내기 (엑셀용)</button>
               <button class="btn ghost" id="btnExportJson" type="button">⬇ JSON 전체 백업</button>
@@ -2497,7 +2579,7 @@ body{
                 <label class="btn ghost file-btn">⬆ JSON 백업 복원<input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
               </div>
             </div>
-            <div class="app-version">세종대왕의 우리말 맞춤법 <b>v10.8-off</b> · 배포용 · 서버 없음 · 💾 이 기기 저장 / 📗 구글 시트 연결 가능</div>
+            <div class="app-version">세종대왕의 우리말 맞춤법 <b>v10.9-off</b> · 배포용 · 서버 없음 · 💾 이 기기 저장 / 📗 구글 시트 연결 가능</div>
             <div class="card settings-card danger-zone">
               <h3>🧹 기록 초기화</h3>
               <p class="muted">‘학습 기록 초기화’는 기록·오답·통계·시험 결과만 지워요(학생 명단·설정·시험지는 남아요). ‘전체 데이터 초기화’는 모든 것을 처음 상태로 되돌려요.</p>
@@ -2516,6 +2598,7 @@ body{
       <button type="button" data-tab="learn"><span class="tbi">📚</span><span class="tbl">단어장</span></button>
       <button type="button" data-tab="quiz"><span class="tbi">🎯</span><span class="tbl">퀴즈</span></button>
       <button type="button" data-tab="book"><span class="tbi">📖</span><span class="tbl">오답 단어장</span></button>
+      <button type="button" data-tab="practice"><span class="tbi">✍️</span><span class="tbl">연습하기</span></button>
       <button type="button" data-open-exam="exam"><span class="tbi">🏫</span><span class="tbl tbl-short">과거 시험</span><span class="tbl tbl-full">우리말 과거 시험</span></button>
       <button type="button" data-tab="teacher" id="tabBtnTeacher" hidden><span class="tbi">👩‍🏫</span><span class="tbl">교사</span></button>
     </nav>
@@ -3172,11 +3255,12 @@ const LS = {
   itemover: 'sj_spell_item_overrides_v1',
   customitems: 'sj_spell_custom_items_v1',
   qrCollapsed: 'sj_spell_qr_collapsed_v1',   /* v10.6-off: 첫 화면 QR 카드 접기 상태 */
-  badges: 'sj_spell_badges_v1'   /* v10.7-off: 배지·단계 도장(기기 저장) */
+  badges: 'sj_spell_badges_v1',  /* v10.7-off: 배지·단계 도장(기기 저장) */
+  practice: 'sj_spell_practice_v1'   /* v10.9-off: 연습하기(문장 따라 쓰기·문장 만들기) 기록 */
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
-const APP_VERSION_LABEL = 'v10.8-off';   // 배포용 · 서버 없음
+const APP_VERSION_LABEL = 'v10.9-off';   // 배포용 · 서버 없음
 const APP_EDITION_LABEL = '배포용 · 서버 없음';
 /* ── v5 상수: 점수 상한 · 해시 PIN · 재시도 ── */
 const POINTS_CAP = 20000;          // P1: 비정상 점수(예: 99999) 차단 상한
@@ -3416,6 +3500,13 @@ let bankQuery = '', bankType = 'all', bankGrade = 'all', bankDiff = 'all', bankA
 let bankLimit = 20, bankSelected = {};
 let ltRecOpen = false, ltRecSelected = {}, ltRecLimit = 20, ltListLimit = 20;
 let exSource = 'random', exManualGrade = '1', exManualQuery = '', exManualSelected = [], exAutoPicked = [];
+/* ── v10.9-off: ✍️ 연습하기 상태 ── */
+let practiceLog = load(LS.practice, []); if (!Array.isArray(practiceLog)) practiceLog = [];
+let practiceMode = 'trace';         // 'trace' | 'make'
+let practiceGrade = '';             // '' → 학생의 학년으로 자동 설정
+let practiceTraceIdx = 0, practiceMakeIdx = 0;
+let practiceTraceDoneFor = '';      // 같은 문장 완주 처리 중복 방지
+let practiceMakeDoneFor = '';       // 같은 낱말 제출 중복 방지
 /* ── v5 상태 ── */
 var pointsBaseline = {};            // P5: 로컬 계산 변화량(delta) 기준점
 var doneToggleLock = {};            // P15: '공부했어요' 연타 방지
@@ -3662,9 +3753,12 @@ function levelCheckCardHTML(sk) {
   '</div>';
 }
 function renderLevelPane() {
-  if (!current) return;
+  if (!current && !teacherUnlocked) return;
   var wrap = $('#levelCheckWrap');
-  if (wrap) wrap.innerHTML = levelCheckCardHTML(current.key);
+  if (wrap) {
+    if (current) wrap.innerHTML = levelCheckCardHTML(current.key);
+    else wrap.innerHTML = '<div class="card level-check-card"><p class="muted">👩‍🏫 선생님 미리보기 모드예요. 학생이 입장하면 최근 실력 테스트 결과와 ‘다시 테스트하기’ 버튼이 여기에 보여요.</p></div>';
+  }
   /* v8: 교사가 실력 테스트 세트를 구성했을 때만 퀴즈>실력 테스트 안내 문구를 맞춰요 (기본은 기존 문구 그대로) */
   var pane = $('#quizLevelPane');
   if (pane && pane.querySelector) {
@@ -3725,7 +3819,7 @@ function dismissLevelTestPrompt() {
 }
 function startLevelTestFromPrompt() {
   closeModal();
-  if (!current) { showStart(); return; }
+  if (!current) { if (isTeacherPreview()) { previewBlockedToast(); return; } showStart(); return; }
   quizMode = 'leveltest';
   goTab('quiz');
   startLevelTest();
@@ -3770,13 +3864,17 @@ function computeStudentPoints(sk) {
   var writePts = writeCorrect * 20 - hintCorrect * 8; // 힌트 쓰고 맞힌 문항은 +20 대신 +12
   var gradPts = gradCount * 15;
   var levelPts = levelCount ? 50 : 0;
-  var total = learnedPts + choicePts + writePts + gradPts + examPts + levelPts;
+  /* v10.9-off: 연습하기 점수 — 문장 따라 쓰기 완주 낱말당 +10 · 문장 만들기 통과 낱말당 +15 */
+  var prac = practiceStatsOf(sk);
+  var practicePts = prac.points;
+  var total = learnedPts + choicePts + writePts + gradPts + examPts + levelPts + practicePts;
   if (!isFinite(total) || total < 0) total = 0;
   if (total > POINTS_CAP) total = POINTS_CAP; // P1: 비정상 폭주값 상한
   return {
     points: total, learnedCount: doneCount, quizCorrect: choiceCorrect, writeCorrect: writeCorrect,
     graduatedCount: gradCount, examCount: examCount, levelScore: levelScore,
     learnedPts: learnedPts, choicePts: choicePts, writePts: writePts, gradPts: gradPts, examPts: examPts, levelPts: levelPts,
+    practicePts: practicePts, practiceCount: prac.count, practiceTraceDone: prac.traceDone, practiceMakeDone: prac.makeDone,
     hintCorrect: hintCorrect, levelTaken: levelCount > 0
   };
 }
@@ -4454,7 +4552,7 @@ function podiumColHTML(e, place, rank, tieCount) {
 function renderPodium() {
   var box = $('#podiumCard');
   if (!box) return;
-  if (!current) { box.hidden = true; return; }
+  if (!current && !teacherUnlocked) { box.hidden = true; return; }
   box.hidden = false;
   var list = rankEntries();
   /* P10: 1점 이상 있는 학생만 시상대에 올라요. 0점은 '아직 점수 획득 전'으로 깔끔하게 처리 */
@@ -4484,7 +4582,7 @@ function renderPodium() {
   box.innerHTML = html;
 }
 function renderStatus() {
-  if (!current) return;
+  if (!current && !teacherUnlocked) return;
   renderPodium();
   renderRankCard();
   renderTop10Cards();
@@ -4508,13 +4606,14 @@ function pointsBreakdownOf(st, total) {
   var writePts = Math.max(0, wc * 20 - hintUsed * 8);
   var gradPts = (Number(st.graduatedCount) || 0) * 15;
   var levelPts = (localP && localP.levelTaken) ? 50 : 0;
-  var examPts = Math.max(0, total - (learnedPts + choicePts + writePts + gradPts + levelPts));
-  return { points: total, learnedPts: learnedPts, choicePts: choicePts, writePts: writePts, gradPts: gradPts, levelPts: levelPts, examPts: examPts };
+  var practicePts = (localP && Number(localP.practicePts)) ? Number(localP.practicePts) : 0;
+  var examPts = Math.max(0, total - (learnedPts + choicePts + writePts + gradPts + levelPts + practicePts));
+  return { points: total, learnedPts: learnedPts, choicePts: choicePts, writePts: writePts, gradPts: gradPts, levelPts: levelPts, examPts: examPts, practicePts: practicePts };
 }
 function renderRankCard() {
   var box = $('#rankCard');
   if (!box) return;
-  if (!current) { box.hidden = true; return; }
+  if (!current && !teacherUnlocked) { box.hidden = true; return; }
   box.hidden = false;
   var list = rankEntries();
   var ranks = rankWithTies(list);
@@ -4522,9 +4621,9 @@ function renderRankCard() {
   var myIdx = -1;
   list.forEach(function (e, i) { if (e.isMe) myIdx = i; });
   var me = myIdx >= 0 ? list[myIdx] : null;
-  var stMe = students.find(function (s) { return s.key === current.key; }) || current;
-  var myPts = pointsBreakdownOf(stMe, me ? me.points : 0);
-  var gt = rankGradeTitle(me ? me.points : myPts.points);
+  var stMe = current ? (students.find(function (s) { return s.key === current.key; }) || current) : null;
+  var myPts = stMe ? pointsBreakdownOf(stMe, me ? me.points : 0) : null;
+  var gt = rankGradeTitle(me ? me.points : (myPts ? myPts.points : 0));
   var myRankLabel = me ? jbRankLabel(ranks[myIdx], ranks[myIdx] != null && ties[ranks[myIdx]] > 1) : '';
   var loading = !!(fbBase() && !statusLoaded);
   var html = '<div class="rank-head"><h3>🏆 우리반 맞춤법 순위</h3>' +
@@ -4539,7 +4638,7 @@ function renderRankCard() {
       '<span class="rank-me-name">' + esc(me.name) + ' <small>' + gradeLabel(me.grade) + (me.num ? ' ' + esc(me.num) + '번' : '') + '</small></span></div>' +
       '<div class="rank-me-right"><b>' + me.points + '</b>점 <span class="rank-grade">' + gt.icon + ' ' + gt.title + '</span></div>' +
     '</div>' +
-    '<div class="rank-me-break">내 점수 내역: 📚 단어장 ' + myPts.learnedPts + ' · 📝 빈칸 ' + myPts.choicePts + ' · ✍️ 쓰기 ' + myPts.writePts + ' · 🎓 졸업 ' + myPts.gradPts + ' · 🏫 과거시험 ' + myPts.examPts + ' · 🌟 실력테스트 ' + myPts.levelPts + '점</div>';
+    '<div class="rank-me-break">내 점수 내역: 📚 단어장 ' + myPts.learnedPts + ' · 📝 빈칸 ' + myPts.choicePts + ' · ✍️ 쓰기 ' + myPts.writePts + ' · 🎓 졸업 ' + myPts.gradPts + ' · 🏫 과거시험 ' + myPts.examPts + ' · 🌟 실력테스트 ' + myPts.levelPts + ' · ✏️ 연습 ' + myPts.practicePts + '점</div>';
   }
   if (!list.length) {
     html += '<div class="rank-empty muted">아직 우리 반 순위가 없어요. 첫 번째로 문제를 풀어 순위를 올려 보세요!</div>';
@@ -4563,6 +4662,7 @@ function renderRankCard() {
         '<li>📝 빈칸 퀴즈 정답: 1문항당 <b>+10점</b></li>' +
         '<li>✍️ 쓰기 문제 정답: 1문항당 <b>+20점</b> (초성 힌트 사용 시 <b>+12점</b>)</li>' +
         '<li>🎓 오답 단어장 졸업(연속 2회 맞힘): 1낱말당 <b>+15점</b></li>' +
+        '<li>✍️ 연습하기: 문장 따라 쓰기 완주 1낱말당 <b>+10점</b> · 문장 만들기 통과 1낱말당 <b>+15점</b></li>' +
         '<li>🏫 우리말 과거시험 응시: 참여 <b>+20점</b> + 획득 점수(100점 만점) <b>×1점</b></li>' +
         '<li>🌟 실력 테스트 참여: <b>+50점</b> (처음 참여·최고 기록 기준 한 번)</li>' +
         '<li>🤔 동점이면 같은 등수(<b>공동 장원</b>·<b>공동 방안</b> 등)로 표시돼요. (1위가 둘이면 다음은 3위)</li>' +
@@ -4578,6 +4678,7 @@ function renderRankCard() {
 function renderHeader() {
   var pill = $('#btnStudentPill');
   if (current) pill.textContent = (GRADE_NAMES[current.grade] || '') + ' ' + (current.num ? current.num + '번 ' : '') + current.name;
+  else if (isTeacherPreview()) pill.textContent = '👩‍🏫 선생님';
   else pill.textContent = '학생 시작하기';
   $('#btnSound').textContent = settings.sound ? '🔊' : '🔇';
 }
@@ -4787,9 +4888,21 @@ function applyStudentGradeFilter(st) {
   learnGrade = (g >= 1 && g <= 6) ? String(g) : 'all';
   learnLimit = 20;
 }
+/* ═══════════════ v10.9-off: 선생님 미리보기 — 학생 로그인 없이 교사 모드(teacherUnlocked && !current)로
+   들어왔을 때 전 탭을 둘러볼 수 있되, 학생 기록(students · records · wrongbook · 도장 · 구글 시트 자동 전송)에는
+   아무것도 쌓이지 않아요 ═══════════════ */
+function isTeacherPreview() { return teacherUnlocked === true && !current; }
+function previewBlockedToast() {
+  toast('👩‍🏫 선생님 미리보기 모드라 기록에 저장되지 않아요. 학생이 입장하면 기록·오답·도장이 쌓여요.', 2800);
+}
+function syncTeacherPreviewBadge() {
+  var el = $('#teacherPreviewBadge');
+  if (el) el.hidden = !isTeacherPreview();
+}
 function syncTeacherTabVisibility() {
   var btn = $('#tabBtnTeacher');
   if (btn) btn.hidden = !teacherUnlocked;
+  syncTeacherPreviewBadge();
 }
 /* ═══════════════ v10.2: 교사 모드 보호 — 숨김 진입(?teacher=1 · 제목 5회 탭) · 기본값 경고 ═══════════════ */
 function syncTeacherEntryVisibility() {
@@ -4845,6 +4958,8 @@ function enterApp(st, tab) {
   setCurrent(st);
   quizGrades = null; writeGrades = null;
   applyStudentGradeFilter(st);
+  practiceGrade = String(Number(st && st.grade) || 1);
+  practiceTraceIdx = 0; practiceMakeIdx = 0; practiceTraceDoneFor = ''; practiceMakeDoneFor = '';
   /* P5: 로그인 시점의 로컬 계산값을 기준점으로 잡아 두어야 체크 해제 차감이 정확히 반영돼요 */
   seedPointsBaseline(st.key);
   try { evaluateBadges(st.key); } catch (e) {}
@@ -4872,9 +4987,10 @@ function goTab(tab, force) {
     return;
   }
   syncTeacherTabVisibility();
-  if (!force && !current && tab !== 'teacher') { toast('이름과 학년을 먼저 입력해 주세요'); showStart(); return; }
+  var teacherPreview = isTeacherPreview();
+  if (!force && !current && tab !== 'teacher' && !teacherPreview) { toast('이름과 학년을 먼저 입력해 주세요'); showStart(); return; }
   curTab = tab;
-  if (tab === 'exam' && !force && !current) { toast('이름과 학년을 먼저 입력해 주세요'); showStart(); return; }
+  if (tab === 'exam' && !force && !current && !teacherPreview) { toast('이름과 학년을 먼저 입력해 주세요'); showStart(); return; }
   $$('.tab').forEach(function (t) { t.hidden = (t.id !== 'tab-' + tab); });
   $$('#tabbar button').forEach(function (b) {
     var bt = b.getAttribute('data-tab') || (b.hasAttribute('data-open-exam') ? 'exam' : '');
@@ -4884,6 +5000,7 @@ function goTab(tab, force) {
   else if (tab === 'learn') renderLearn();
   else if (tab === 'quiz') { syncItemsFromCloud(); renderQuizSetup(); syncLevelTestFromCloud(); }   /* v8.1: 실력테스트 탭을 열 때 최신 세트 확인 */
   else if (tab === 'book') { renderBook(); syncItemsFromCloud(); }
+  else if (tab === 'practice') renderPractice();   /* v10.9-off: ✍️ 연습하기 */
   else if (tab === 'exam') { myScoreLimit = 20; renderExamTab(); syncItemsFromCloud(); }   /* v9: 과거 시험 탭 */
   else if (tab === 'teacher') renderTeacherGate();
   window.scrollTo(0, 0);
@@ -4905,7 +5022,7 @@ var SEJONG_TIPS = [
   "소리가 나도 기본형을 떠올려요! 꽃이[꼬치], 같이[가치], 좋아[조아 X]"
 ];
 function renderLearn() {
-  if (!current) return;
+  if (!current && !teacherUnlocked) return;
   var si = $('#learnSearch');
   if (si.value !== learnQuery) si.value = learnQuery;
   $('#learnTip').textContent = SEJONG_TIPS[tipIdx % SEJONG_TIPS.length];
@@ -4940,11 +5057,14 @@ function filteredLearn() {
   });
 }
 function renderLearnList() {
-  if (!current) return;
-  var done = doneMap[current.key] || {};
+  if (!current && !teacherUnlocked) return;
+  var done = current ? (doneMap[current.key] || {}) : {};
   var list = filteredLearn();
   var doneCount = ITEMS.filter(function (it) { return done[it.id]; }).length;
-  $('#learnCount').innerHTML = '<span>조건에 맞는 <b>' + list.length + '</b>쌍 · 전체 ' + ITEMS.length + '쌍</span><span>' + esc(current.name) + ' 님이 공부 완료한 쌍 <b>' + doneCount + '</b>쌍</span>';
+  var learnWho = current
+    ? (esc(current.name) + ' 님이 공부 완료한 쌍 <b>' + doneCount + '</b>쌍')
+    : ('👩‍🏫 선생님 미리보기 · 기록 저장 안 됨');
+  $('#learnCount').innerHTML = '<span>조건에 맞는 <b>' + list.length + '</b>쌍 · 전체 ' + ITEMS.length + '쌍</span><span>' + learnWho + '</span>';
   var shown = list.slice(0, learnLimit);
   var box = $('#learnList');
   if (!list.length) {
@@ -5105,7 +5225,7 @@ function getReviewItems(sk) {
   return out.slice(0, 15);
 }
 function startQuiz() {
-  if (!current) return;
+  if (!current) { if (isTeacherPreview()) previewBlockedToast(); return; }
   initQuizGrades();
   var pool = poolForGrades(quizGrades);
   var n = resolveCount(quizCountSel, quizCustom, pool.length);
@@ -5113,7 +5233,7 @@ function startQuiz() {
   openSession({ kind: 'quiz', mode: 'choice', items: items, title: gradesSummaryLabel(quizGrades) + ' 빈칸 고르기 퀴즈', student: current });
 }
 function startWrite() {
-  if (!current) return;
+  if (!current) { if (isTeacherPreview()) previewBlockedToast(); return; }
   initQuizGrades();
   var pool = poolForGrades(writeGrades);
   var n = resolveCount(writeCountSel, writeCustom, pool.length);
@@ -5121,7 +5241,7 @@ function startWrite() {
   openSession({ kind: 'write', mode: 'write', items: items, title: gradesSummaryLabel(writeGrades) + ' 쓰기 문제', student: current });
 }
 function startReview(mode) {
-  if (!current) return;
+  if (!current) { if (isTeacherPreview()) previewBlockedToast(); return; }
   var items = getReviewItems(current.key);
   if (!items.length) { toast('지금은 다시 풀 오답이 없어요. 퀴즈를 풀다 틀린 낱말이 모이면 여기서 복습할 수 있어요!', 2800); return; }
   openSession({
@@ -5132,9 +5252,9 @@ function startReview(mode) {
 
 /* ═══════════════ ③ 오답 단어장 ═══════════════ */
 function renderBook() {
-  if (!current) return;
+  if (!current && !teacherUnlocked) return;
   renderTop10Cards();
-  var wb = wrongbook[current.key] || {};
+  var wb = current ? (wrongbook[current.key] || {}) : {};
   var all = Object.keys(wb).map(function (k) { return wb[k]; }).filter(Boolean);
   all.forEach(function (e) {
     var it = byId.get(e.itemId);
@@ -5151,6 +5271,7 @@ function renderBook() {
   var grad = all.filter(function (e) { return e.status === 'graduated'; }).length;
   var starN = all.filter(function (e) { return !!e.examStar; }).length;
   $('#bookSummary').innerHTML =
+    (isTeacherPreview() ? '<span class="bs-chip preview">👩‍🏫 선생님 미리보기 · 기록 저장 안 됨</span>' : '') +
     '<span class="bs-chip confused">아직 헷갈려요 <b>' + confused + '</b></span>' +
     '<span class="bs-chip mastered">다시 맞혔어요 <b>' + mastered + '</b></span>' +
     '<span class="bs-chip graduated">🎓 졸업 <b>' + grad + '</b></span>' +
@@ -5191,8 +5312,8 @@ function renderBook() {
   });
   var box = $('#bookList');
   if (!list.length) {
-    var emptyHead = all.length ? '이 조건에 맞는 낱말이 없어요' : '오답 단어장이 아직 비어 있어요!';
-    var emptyMsg = all.length ? '다른 탭이나 학년을 골라 보세요.' : '퀴즈(빈칸 퀴즈·쓰기 문제)에서 틀린 낱말이 자동으로 여기에 쌓여요.';
+    var emptyHead = all.length ? '이 조건에 맞는 낱말이 없어요' : (isTeacherPreview() ? '👩‍🏫 선생님 미리보기 — 오답 단어장이 비어 있어요' : '오답 단어장이 아직 비어 있어요!');
+    var emptyMsg = all.length ? '다른 탭이나 학년을 골라 보세요.' : (isTeacherPreview() ? '학생이 퀴즈에서 틀린 낱말이 여기에 자동으로 쌓여요. 미리보기 중에는 기록이 저장되지 않아요.' : '퀴즈(빈칸 퀴즈·쓰기 문제)에서 틀린 낱말이 자동으로 여기에 쌓여요.');
     box.innerHTML = '<div class="empty-state"><img src="' + IMG.cheer + '" alt="응원하는 세종대왕"><b>' + emptyHead + '</b><p>' + emptyMsg + '</p>' +
       '<button class="btn teal" type="button" data-goto="quiz">퀴즈 풀러 가기 →</button></div>';
     $$('[data-goto]', box).forEach(function (b) { b.addEventListener('click', function () { goTab(b.getAttribute('data-goto')); }); });
@@ -5330,7 +5451,13 @@ function myScoreItem(row) {
   '</div>';
 }
 function renderMyScores() {
-  if (!current) return;
+  if (!current) {
+    if (!teacherUnlocked) return;
+    var pvFilter = $('#myScoreFilter'); if (pvFilter) pvFilter.innerHTML = '';
+    var pvSum = $('#myScoreSummary'); if (pvSum) pvSum.innerHTML = '<span class="ms-chip">👩‍🏫 선생님 미리보기 모드</span><span class="ms-chip">기록은 저장되지 않아요</span>';
+    var pvList = $('#myScoreList'); if (pvList) pvList.innerHTML = '<div class="ms-empty">학생이 입장하면 퀴즈·실력테스트·우리말 과거시험 점수가 여기에 쌓여요.</div>';
+    return;
+  }
   var all = myRecordsSorted();
   var examN = all.filter(function (r) { return r.mode === 'class'; }).length;
   var otherN = all.length - examN;
@@ -5394,7 +5521,7 @@ function submitExamTabCode() {
   return true;
 }
 function renderExamTab() {
-  if (!current) return;
+  if (!current && !teacherUnlocked) return;
   var errEl = $('#examTabErr'); if (errEl) errEl.textContent = '';
   renderMyScores();
   var actEl = $('#examTabActive');
@@ -6002,12 +6129,13 @@ function exitExam() {
   else if (curTab === 'learn') renderLearn();
   else if (curTab === 'book') renderBook();
   else if (curTab === 'quiz') renderQuizSetup();
+  else if (curTab === 'practice') renderPractice();
   else if (curTab === 'exam') renderExamTab();
   else if (curTab === 'teacher') renderTeacherGate();
   window.scrollTo(0, 0);
 }
 function startLevelTest(seed) {
-  if (!current) { showStart(); return; }
+  if (!current) { if (isTeacherPreview()) { previewBlockedToast(); return; } showStart(); return; }
   var items = buildLevelTestItems(seed);
   if (!items.length) { toast('실력 테스트 문제를 준비하지 못했어요.'); return; }
   var custom = isCustomLevelTest();
@@ -6247,6 +6375,7 @@ async function syncClassExams(force) {
   return changed;
 }
 async function enterExamByCode(code) {
+  if (isTeacherPreview()) { previewBlockedToast(); return; }
   code = String(code || '').replace(/[^0-9]/g, '').slice(0, 4);
   if (code.length !== 4) { toast('4자리 숫자 시험 코드를 넣어 주세요.'); return; }
   var exam = exams.find(function (e) { return e.code === code; });
@@ -6391,6 +6520,7 @@ function launchClassExam(exam, student) {
 /* ═══════════════ 교사: 잠금 · 탭 ═══════════════ */
 function renderTeacherGate() {
   syncTeacherTabVisibility();
+  renderHeader();
   $('#teacherLock').hidden = teacherUnlocked;
   $('#teacherPanel').hidden = !teacherUnlocked;
   renderTeacherDefaultWarn();
@@ -6415,6 +6545,7 @@ function renderTeacherGate() {
   ], teacherSub, function (v) { teacherSub = v; if (v === 'leveltest') syncLevelTestFromCloud({ force: true }); renderTeacherGate(); });
   renderTeacherSub();
   updateTeacherSyncBar();
+  try { renderGsheetSettings(); } catch (eGS) {}
   syncClassCloud().then(function (changed) {
     updateTeacherSyncBar();
     if (changed && teacherUnlocked && curTab === 'teacher') refreshTeacherView();
@@ -6489,6 +6620,7 @@ function renderRecords() {
   renderKpis();
   renderTop5();
   renderRecList();
+  renderPracticeReview();
   renderRoundSaveCard();
   updateTeacherSyncBar();
 }
@@ -7664,7 +7796,7 @@ function exportRecordsCsv(rows) {
 function ymdCompact(d) { return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
 function backupData() {
   return {
-    app: 'sejong-spelling', appVersion: 'v10.8-off', version: 1, exportedAt: nowIso(),
+    app: 'sejong-spelling', appVersion: 'v10.9-off', version: 1, exportedAt: nowIso(),
     classInfo: { school: settings.school || '', grade: settings.classGrade || '', classNum: settings.classNum || '' },
     settings: settings, students: students, records: records, stats: stats, done: doneMap,
     wrongbook: wrongbook, exams: exams, examresults: examResults, leveltests: levelTests,
@@ -7938,7 +8070,7 @@ function roundToJsonBackup(round) {
   var examRes = round.kind === 'exam' ? round.entries.map(roundEntryToExamResult) : [];
   var s = round.summary || summarizeRoundEntries(round.entries);
   return {
-    app: 'sejong-spelling', kind: 'round-backup', version: 2, appVersion: 'v10.8-off',
+    app: 'sejong-spelling', kind: 'round-backup', version: 2, appVersion: 'v10.9-off',
     exportedAt: nowIso(),
     meta: {
       roundId: round.id, title: round.title, kind: round.kind, examCode: round.examCode || null,
@@ -8350,7 +8482,7 @@ function gsheetRoundPayload(round) {
     ];
   });
   return {
-    action: 'saveRound', app: 'sejong-spelling', appVersion: 'v10.8-off',
+    action: 'saveRound', app: 'sejong-spelling', appVersion: 'v10.9-off',
     roundId: round.id, savedAt: savedAt, overwrite: false,
     token: cfg.token || '',
     round: {
@@ -8477,7 +8609,7 @@ function gsheetTestConnection() {
   settings.gsheetUrl = url; settings.gsheetToken = token; save(LS.settings, settings);
   gsheetSetStatus('', '⏳ 연결 확인 중…');
   var btn = $('#btnGsheetTest'); if (btn) btn.disabled = true;
-  return gsheetPost({ action: 'ping', app: 'sejong-spelling', appVersion: 'v10.8-off', token: token, sentAt: nowIso() }, 15000).then(function (res) {
+  return gsheetPost({ action: 'ping', app: 'sejong-spelling', appVersion: 'v10.9-off', token: token, sentAt: nowIso() }, 15000).then(function (res) {
     if (btn) btn.disabled = false;
     if (res && res.ok) {
       var sh = Array.isArray(res.sheets) ? res.sheets : [];
@@ -8613,6 +8745,7 @@ function gsheetStudentLastActive(st) {
   var dm = doneMap[sk] || {}; Object.keys(dm).forEach(function (id) { bump(dm[id]); });
   var wb = wrongbook[sk] || {}; Object.keys(wb).forEach(function (id) { var w = wb[id]; if (w) { bump(w.updatedAt); bump(w.lastWrongAt); } });
   (levelTests[sk] || []).forEach(function (lt) { if (lt) bump(lt.date); });
+  practiceEntriesOf(sk).forEach(function (e) { if (e) bump(e.createdAt); });
   var b = badges[sk];
   if (b) {
     Object.keys(b.earned || {}).forEach(function (id) { bump(b.earned[id]); });
@@ -8629,11 +8762,17 @@ function gsheetSnapshotStudent(st) {
   var ctx = badgeContextOf(sk), defs = orderedStampDefs(), stamps = [];
   var store = badges[sk];
   defs.forEach(function (d) { if ((store && store.earned && store.earned[d.id]) || d.ok(ctx)) stamps.push(d.icon + ' ' + d.name); });
+  /* v10.9-off: 연습하기(따라 쓰기·문장 만들기) 현황 */
+  var prEntries = practiceEntriesOf(sk);
+  var recentSentences = prEntries.slice(-5).reverse().map(function (e) {
+    return { mode: e.mode === 'make' ? 'make' : 'trace', itemId: e.itemId || '', word: e.word || '', text: e.text || '', createdAt: e.createdAt || '' };
+  });
   return {
     num: normNum(st.num || ''), name: st.name || '', school: normSchool(st.school || settings.school),
     grade: Number(st.grade) || 0, classNum: normClassNum(st.classNum || settings.classNum),
     points: Number(p.points) || 0, learned: Number(p.learnedCount) || 0, quizCorrect: Number(p.quizCorrect) || 0, writeCorrect: Number(p.writeCorrect) || 0,
     wrong: wrongOpen, graduated: graduated, stampCount: stamps.length, stamps: stamps,
+    practiceCount: prEntries.length, recentSentences: recentSentences,
     lastActiveAt: gsheetStudentLastActive(st)
   };
 }
@@ -8681,14 +8820,24 @@ function gsheetSnapshotPayload() {
   rows.forEach(function (s) { allowed[s.key] = true; });
   var list = rows.map(gsheetSnapshotStudent);
   var top = gsheetSnapshotWrongTop10(currentClassTag() ? allowed : null);
+  /* v10.9-off: 연습하기(따라 쓰기·문장 만들기) 현황도 함께 보내요 */
+  var rowByKey = {}; rows.forEach(function (st) { rowByKey[st.key] = st; });
+  var pracAll = (practiceLog || []).filter(function (e) { return e && allowed[e.studentKey]; })
+    .slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+  var recentSents = pracAll.slice(0, 20).map(function (e) {
+    var rs = rowByKey[e.studentKey] || {};
+    return { studentKey: e.studentKey, name: e.name || rs.name || '', num: e.num || rs.num || '', mode: e.mode === 'make' ? 'make' : 'trace', itemId: e.itemId || '', word: e.word || '', text: e.text || '', createdAt: e.createdAt || '' };
+  });
   return {
-    action: 'saveSnapshot', type: 'snapshot', app: 'sejong-spelling', appVersion: 'v10.8-off',
+    action: 'saveSnapshot', type: 'snapshot', app: 'sejong-spelling', appVersion: 'v10.9-off',
     snapshotId: 'snap:' + sentAt, sentAt: sentAt, token: cfg.token || '',
     school: normSchool(settings.school), grade: Number(settings.classGrade) || 0, classNum: normClassNum(settings.classNum),
     classLabel: classInfoLabel(),
     students: list,
     wrongTop10: top,
-    counts: { students: list.length, wrongTop10: top.length }
+    practiceCount: pracAll.length,
+    recentSentences: recentSents,
+    counts: { students: list.length, wrongTop10: top.length, practice: pracAll.length }
   };
 }
 function gsheetSnapButtonsBusy(busy) {
@@ -9640,7 +9789,8 @@ function bindEvents() {
   $('#btnLearnMore').addEventListener('click', function () { learnLimit += 20; renderLearnList(); });
   $('#learnList').addEventListener('click', function (e) {
     var b = e.target.closest('[data-done]');
-    if (!b || !current) return;
+    if (!b) return;
+    if (!current) { if (isTeacherPreview()) previewBlockedToast(); return; }
     var id = b.getAttribute('data-done');
     /* P15: 연타 방지 — 같은 낱말 버튼은 450ms 안에 다시 누름이 무시돼요 */
     var nowT = Date.now();
@@ -9719,6 +9869,7 @@ function bindEvents() {
   });
   if ($('#btnExamTabModal')) $('#btnExamTabModal').addEventListener('click', openClassExamEntryModal);
   if ($('#btnMyScoresRefresh')) $('#btnMyScoresRefresh').addEventListener('click', function () {
+    if (!current) { if (isTeacherPreview()) previewBlockedToast(); return; }
     syncMyRecordsFromCloud(true).then(function () { renderMyScores(); toast('나의 점수 기록을 새로 불러왔어요.', 1600); });
     syncClassStudentsFromCloud(true).then(function () { if (curTab === 'exam') renderMyScores(); });
   });
@@ -10036,13 +10187,13 @@ function bindEvents() {
   });
   $('#btnResetRecords').addEventListener('click', function () {
     uiConfirm('학습 기록을 모두 지울까요?', '학습 기록·오답 단어장·통계·실력 테스트 기록·우리말 과거시험 결과가 지워져요. 학생 명단, 설정, 만든 시험지는 남아요.', '기록 지우기', function () {
-      records = []; stats = {}; wrongbook = {}; examResults = {}; levelTests = {}; doneMap = {};
+      records = []; stats = {}; wrongbook = {}; examResults = {}; levelTests = {}; doneMap = {}; practiceLog = [];
       students.forEach(function (s) { s.points = 0; s.learnedCount = 0; s.quizCorrect = 0; s.writeCorrect = 0; s.graduatedCount = 0; s.examCount = 0; s.levelScore = 0; });
       pointsBaseline = {};
       roundSelId = null; try { localStorage.removeItem(ROUND_LS); } catch (eR) {}
       save(LS.students, students);
       save(LS.records, records); save(LS.stats, stats); save(LS.wrongbook, wrongbook);
-      save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap);
+      save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap); save(LS.practice, practiceLog);
       renderTeacherGate();
       toast('학습 기록을 모두 지웠어요.');
     });
@@ -10050,7 +10201,7 @@ function bindEvents() {
   $('#btnResetAll').addEventListener('click', function () {
     uiConfirm('전체 데이터를 처음 상태로 되돌릴까요?', '학생 명단·기록·오답·시험지·설정(PIN 초기화)까지 모두 지워지고, 처음 화면으로 돌아가요.', '전부 지우기', function () {
       settings = { pinHash: '', sound: true, allowRetake: true, hideTeacherBtn: false, school: '', classGrade: '', classNum: '' };
-      students = []; records = []; stats = {}; wrongbook = {}; exams = []; examResults = {}; levelTests = {}; doneMap = {};
+      students = []; records = []; stats = {}; wrongbook = {}; exams = []; examResults = {}; levelTests = {}; doneMap = {}; practiceLog = [];
       clearLevelTestCustom(); ltRecSelected = {}; bankSelected = {}; ltRecOpen = false;
       roundSelId = null; try { localStorage.removeItem(ROUND_LS); } catch (eR2) {}
       try { localStorage.removeItem(GSHEET_SENT_LS); } catch (eG) {}
@@ -10060,7 +10211,7 @@ function bindEvents() {
       sheetSnapState = { lastOkAt: '', ok: null, error: '' }; sheetSnapSending = false; sheetSnapQueued = false;
       gsheetAutoTried = {}; gsheetStatusState = { cls: '', text: '' };
       save(LS.settings, settings); save(LS.students, students); save(LS.records, records); save(LS.stats, stats);
-      save(LS.wrongbook, wrongbook); save(LS.exams, exams); save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap);
+      save(LS.wrongbook, wrongbook); save(LS.exams, exams); save(LS.examresults, examResults); save(LS.leveltests, levelTests); save(LS.done, doneMap); save(LS.practice, practiceLog);
       teacherUnlocked = false;
       try { sessionStorage.removeItem(SESSION_TEACHER); } catch (e) {}
       setCurrent(null);
@@ -12557,12 +12708,20 @@ function stampBoardHTML(sk) {
   return html;
 }
 function renderStampBoard() {
-  if (!current) return;
-  var box = $('#stampCard'); if (box) box.innerHTML = stampBoardHTML(current.key);
+  var box = $('#stampCard'); if (!box) return;
+  if (!current) {
+    if (!teacherUnlocked) return;
+    box.innerHTML = '<div class="stamp-head"><h3>🏅 도장판</h3></div><p class="muted">👩‍🏫 선생님 미리보기 모드예요. 학생이 입장하면 그 학생이 모은 도장과 다음 도장이 여기에 보여요.</p>';
+    return;
+  }
+  box.innerHTML = stampBoardHTML(current.key);
 }
 function renderStampStrip() {
-  if (!current) return;
   var box = $('#quizStampStrip'); if (!box) return;
+  if (!current) {
+    if (teacherUnlocked) box.innerHTML = '<div class="stamp-strip"><span class="ss-title">🏅 도장</span><span class="ss-chip">👩‍🏫 선생님 미리보기 모드 — 학생이 입장하면 도장이 여기에 보여요</span></div>';
+    return;
+  }
   var b = badgeStoreFor(current.key), ctx = badgeContextOf(current.key), defs = orderedStampDefs();
   var got = [], next = null;
   defs.forEach(function (d) {
@@ -12700,13 +12859,13 @@ function top10CardHTML(opts) {
   return html;
 }
 function renderTop10Cards() {
-  if (!current) return;
+  if (!current && !teacherUnlocked) return;
   var b1 = $('#bookTop10Card'); if (b1) b1.innerHTML = top10CardHTML({});
   var b2 = $('#quizTop10Card'); if (b2) b2.innerHTML = top10CardHTML({ compact: true });
   var b3 = $('#statusTop10Card'); if (b3) b3.innerHTML = top10CardHTML({ compact: true });
 }
 function startTop10(mode, source, singleItem) {
-  if (!current) { showStart(); return; }
+  if (!current) { if (isTeacherPreview()) { previewBlockedToast(); return; } showStart(); return; }
   var m = (mode === 'write') ? 'write' : 'choice';
   var b = top10Build(source || top10Source);
   var items, full = false, title;
@@ -12733,6 +12892,302 @@ function handleTop10Act(act, el) {
   if (act === 'stamp-rules') { stampRulesOpen = !stampRulesOpen; renderStampBoard(); return; }
   if (act === 'go-book') { goTab('book'); return; }
   if (act === 'go-status') { goTab('status'); return; }
+}
+
+/* ═══════════════ v10.9-off: ✍️ 연습하기 — 문장 따라 쓰기 · 문장 만들기 ═══════════════ */
+function practiceItemPool(grade) {
+  var g = Number(grade) || 1;
+  return ITEMS.filter(function (it) { return it && Number(it.grade) === g && it.sentence && it.sentence.indexOf('____') !== -1; });
+}
+function practiceCompletedSentence(it) {
+  return String((it && it.sentence) || '').replace(/____/g, (it && it.correct) || '');
+}
+function practiceEntriesOf(sk) {
+  if (!sk) return [];
+  return (practiceLog || []).filter(function (e) { return e && e.studentKey === sk; });
+}
+function practiceTrimLog() {
+  if (practiceLog.length > 2000) practiceLog = practiceLog.slice(practiceLog.length - 2000);
+  return practiceLog;
+}
+function practiceStatsOf(sk) {
+  var entries = practiceEntriesOf(sk);
+  var traceSet = {}, makeSet = {};
+  entries.forEach(function (e) {
+    var k = String(e.itemId || ''); if (!k) return;
+    if (e.mode === 'make') makeSet[k] = true; else traceSet[k] = true;
+  });
+  var traceDone = Object.keys(traceSet).length, makeDone = Object.keys(makeSet).length;
+  return { count: entries.length, traceDone: traceDone, makeDone: makeDone, tracePts: traceDone * 10, makePts: makeDone * 15, points: traceDone * 10 + makeDone * 15 };
+}
+function practiceHasDone(sk, mode, itemId) {
+  return (practiceLog || []).some(function (e) { return e && e.studentKey === sk && e.itemId === itemId && (e.mode === 'make' ? 'make' : 'trace') === mode; });
+}
+function practiceStripSpaces(s) { return String(s == null ? '' : s).replace(/\s+/g, ''); }
+function practiceKorParticle(word, withB, withoutB) {
+  var w = String(word || ''); if (!w) return withoutB;
+  var code = w.charCodeAt(w.length - 1);
+  var hasBatchim = (code >= 0xAC00 && code <= 0xD7A3) ? ((code - 0xAC00) % 28 !== 0) : false;
+  return hasBatchim ? withB : withoutB;
+}
+/* 따라 쓰기 비교 — 문장 끝 마침표('.')는 있어도 없어도 인정해요. ('?'·'!'는 꼭 써야 해요) */
+function practiceTraceAnalyze(target, typed) {
+  var t = String(target || '');
+  var endsPeriod = /\.$/.test(t);
+  var tCore = practiceStripSpaces(t);
+  if (endsPeriod) tCore = tCore.slice(0, -1);
+  var uCore = practiceStripSpaces(typed);
+  if (endsPeriod && /\.$/.test(uCore)) uCore = uCore.slice(0, -1);
+  var marks = [], okN = 0, noN = 0, i;
+  for (i = 0; i < tCore.length; i++) {
+    if (i < uCore.length) { var m = uCore.charAt(i) === tCore.charAt(i); marks[i] = m; if (m) okN++; else noN++; }
+    else marks[i] = null;
+  }
+  var extra = uCore.length > tCore.length ? uCore.slice(tCore.length) : '';
+  return { endsPeriod: endsPeriod, tCore: tCore, uCore: uCore, marks: marks, okN: okN, noN: noN, remain: Math.max(0, tCore.length - uCore.length), extra: extra, complete: (tCore.length > 0 && uCore.length === tCore.length && noN === 0) };
+}
+function practiceTraceGuideHTML(target, typed) {
+  var a = practiceTraceAnalyze(target, typed);
+  var t = String(target || '');
+  var endsPeriod = /\.$/.test(t);
+  var body = endsPeriod ? t.slice(0, -1) : t;
+  var out = '', j = 0, i;
+  for (i = 0; i < body.length; i++) {
+    var ch = body.charAt(i);
+    if (/\s/.test(ch)) { out += '<span class="pt-sp"> </span>'; continue; }
+    var mark = a.marks[j];
+    var cls = mark === true ? 'ok' : (mark === false ? 'no' : 'todo');
+    out += '<span class="pt-ch ' + cls + '" data-j="' + j + '">' + esc(ch) + '</span>';
+    j++;
+  }
+  if (endsPeriod) out += '<span class="pt-dot" title="마침표는 있어도 없어도 돼요">.</span>';
+  if (a.extra) out += ' <span class="pt-ch pt-extra">+' + esc(a.extra) + '</span>';
+  return out;
+}
+function renderPractice() {
+  if (!current && !teacherUnlocked) return;
+  if (!practiceGrade) practiceGrade = String(Number(current && current.grade) || 1);
+  if (!(Number(practiceGrade) >= 1 && Number(practiceGrade) <= 6)) practiceGrade = '1';
+  setSeg($('#practiceModeSeg'), [
+    { value: 'trace', label: '✍️ 문장 따라 쓰기' },
+    { value: 'make', label: '✏️ 문장 만들기' }
+  ], practiceMode, function (v) { practiceMode = (v === 'make') ? 'make' : 'trace'; renderPractice(); });
+  $('#practiceTracePane').hidden = (practiceMode !== 'trace');
+  $('#practiceMakePane').hidden = (practiceMode !== 'make');
+  renderPracticeGradeChips();
+  if (practiceMode === 'trace') renderPracticeTrace();
+  else renderPracticeMake();
+  renderPracticeLog();
+}
+function renderPracticeGradeChips() {
+  var list = [1, 2, 3, 4, 5, 6].map(function (g) {
+    return { value: String(g), label: GRADE_NAMES[g] || (g + '학년'), count: ITEMS.filter(function (it) { return Number(it.grade) === g; }).length };
+  });
+  setChips($('#practiceGradeChips'), list, practiceGrade, function (v) {
+    if (String(v) !== String(practiceGrade)) {
+      practiceGrade = String(v); practiceTraceIdx = 0; practiceMakeIdx = 0;
+      practiceTraceDoneFor = ''; practiceMakeDoneFor = '';
+    }
+    renderPractice();
+  });
+}
+function practiceCurrentTraceItem() {
+  var pool = practiceItemPool(practiceGrade);
+  if (!pool.length) return null;
+  practiceTraceIdx = ((practiceTraceIdx % pool.length) + pool.length) % pool.length;
+  return pool[practiceTraceIdx];
+}
+function practiceCurrentMakeItem() {
+  var pool = practiceItemPool(practiceGrade);
+  if (!pool.length) return null;
+  practiceMakeIdx = ((practiceMakeIdx % pool.length) + pool.length) % pool.length;
+  return pool[practiceMakeIdx];
+}
+function renderPracticeTrace() {
+  var box = $('#practiceTraceCard'); if (!box) return;
+  var pool = practiceItemPool(practiceGrade);
+  var it = practiceCurrentTraceItem();
+  if (!it) { box.innerHTML = '<p class="muted">이 학년에 연습할 문장이 없어요.</p>'; return; }
+  var target = practiceCompletedSentence(it);
+  practiceTraceDoneFor = '';
+  box.innerHTML =
+    '<div class="pt-top"><div class="pt-pair"><span class="pill grade-pill">' + esc(GRADE_NAMES[it.grade] || '') + '</span>' +
+      '<span class="lc-num">' + esc(it.id.replace('g', '#')) + '</span>' +
+      '<span class="pt-word"><span class="ok">✓ ' + esc(it.correct) + '</span></span></div>' +
+      '<span class="muted">문장 ' + (practiceTraceIdx + 1) + ' / ' + pool.length + '</span></div>' +
+    '<div class="pt-guide-head"><span class="pt-guide-label">👇 흐린 글자를 그대로 따라 써 보세요</span>' +
+      '<button class="btn small teal" type="button" id="btnPracticeTts">🔊 읽어주기</button></div>' +
+    '<div class="pt-guide" id="practiceGuide" aria-live="polite">' + practiceTraceGuideHTML(target, '') + '</div>' +
+    '<div class="pt-input-row"><input id="practiceInput" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 문장을 따라 써 보세요" aria-label="문장 따라 쓰기 입력">' +
+      '<div class="pt-status" id="practiceTraceStatus"></div></div>' +
+    '<div class="pt-actions"><button class="btn ghost" type="button" id="btnPracticeTraceNext">다음 문장 →</button></div>' +
+    (isTeacherPreview() ? '<div class="pt-result">👩‍🏫 선생님 미리보기 모드예요. 따라 쓰기를 해 볼 수 있지만 완주 점수·기록·시트 전송은 저장되지 않아요.</div>' : '');
+  var inp = $('#practiceInput');
+  if (inp) {
+    inp.addEventListener('input', function () { updatePracticeTrace(); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); updatePracticeTrace(); } });
+  }
+  var bTts = $('#btnPracticeTts'); if (bTts) bTts.addEventListener('click', function () { speakText(target); });
+  var bNext = $('#btnPracticeTraceNext'); if (bNext) bNext.addEventListener('click', function () { practiceTraceIdx++; renderPracticeTrace(); var i2 = $('#practiceInput'); if (i2) i2.focus(); });
+  updatePracticeTrace();
+}
+function updatePracticeTrace() {
+  var it = practiceCurrentTraceItem(); if (!it) return;
+  var target = practiceCompletedSentence(it);
+  var inp = $('#practiceInput'); var typed = inp ? inp.value : '';
+  var a = practiceTraceAnalyze(target, typed);
+  var g = $('#practiceGuide'); if (g) g.innerHTML = practiceTraceGuideHTML(target, typed);
+  var stEl = $('#practiceTraceStatus');
+  if (stEl) {
+    var html = '';
+    if (!typed) html += '<span>아직 입력 전이에요 · ' + a.tCore.length + '글자</span>';
+    else if (a.complete) html += '<span class="pt-done">🎉 완주!</span>';
+    else {
+      html += '<span class="pt-ok">맞은 글자 ' + a.okN + '</span><span class="pt-no">틀린 글자 ' + a.noN + '</span><span>남은 글자 ' + a.remain + '</span>';
+      if (a.extra) html += '<span class="pt-no">글자가 ' + a.extra.length + '개 더 많아요</span>';
+    }
+    if (a.endsPeriod) html += '<span>마침표(.)는 있어도 없어도 돼요</span>';
+    stEl.innerHTML = html;
+  }
+  var key = it.id + '|' + practiceGrade;
+  if (a.complete) {
+    if (practiceTraceDoneFor !== key) { practiceTraceDoneFor = key; completePracticeTrace(it, typed); }
+  } else if (practiceTraceDoneFor === key) {
+    practiceTraceDoneFor = '';
+  }
+}
+function completePracticeTrace(it, typed) {
+  var target = practiceCompletedSentence(it);
+  var text = String(typed || '').trim() || target;
+  if (!current) { if (isTeacherPreview()) previewBlockedToast(); return; }
+  var already = practiceHasDone(current.key, 'trace', it.id);
+  practiceLog.push({ id: 'pr-' + Date.now() + '-' + Math.floor(Math.random() * 1000), studentKey: current.key, num: current.num || '', name: current.name || '', grade: Number(current.grade) || 0, school: current.school || '', classNum: current.classNum || '', itemId: it.id, word: it.correct, mode: 'trace', text: text, createdAt: nowIso() });
+  practiceTrimLog();
+  save(LS.practice, practiceLog);
+  refreshStudentPoints(current.key);
+  if (already) toast('✅ 문장 따라 쓰기 완주! (이 낱말 점수는 이미 받았어요)', 2200);
+  else {
+    recordStudyDay(current.key);
+    var nb = evaluateBadges(current.key);
+    toast('🎉 문장 따라 쓰기 완주! +10점' + (nb.length ? ' · 🏅 새 도장 ' + nb.map(function (d) { return d.icon + ' ' + d.name; }).join(', ') : ''), 2600);
+  }
+  try { scheduleSheetSnapshotSync('practice'); } catch (e) {}
+  renderPracticeLog();
+}
+function practiceMakeCheck(it, text) {
+  var t = String(text || '').trim();
+  var core = practiceStripSpaces(t);
+  var hasCorrect = !!(it.correct && t.indexOf(it.correct) !== -1);
+  var hasWrong = !!(it.wrong && t.indexOf(it.wrong) !== -1);
+  var lenOk = core.length >= 8;
+  var punctOk = /[.?!]$/.test(t);
+  return { hasCorrect: hasCorrect, avoidsWrong: !hasWrong, hasWrong: hasWrong, lenOk: lenOk, punctOk: punctOk, len: core.length, ok: hasCorrect && !hasWrong && lenOk && punctOk };
+}
+function renderPracticeMake() {
+  var box = $('#practiceMakeCard'); if (!box) return;
+  var pool = practiceItemPool(practiceGrade);
+  var it = practiceCurrentMakeItem();
+  if (!it) { box.innerHTML = '<p class="muted">이 학년에 연습할 낱말이 없어요.</p>'; return; }
+  practiceMakeDoneFor = '';
+  var hint = String(it.explanation || it.tip || '').trim();
+  box.innerHTML =
+    '<div class="pt-top"><div class="pt-pair"><span class="pill grade-pill">' + esc(GRADE_NAMES[it.grade] || '') + '</span>' +
+      '<span class="lc-num">' + esc(it.id.replace('g', '#')) + '</span>' +
+      '<span class="pt-word">제시 낱말: <span class="ok">✓ ' + esc(it.correct) + '</span></span></div>' +
+      '<span class="muted">낱말 ' + (practiceMakeIdx + 1) + ' / ' + pool.length + '</span></div>' +
+    '<div class="pm-hint">💡 <b>' + esc(it.correct) + '</b> — ' + esc(hint) + '</div>' +
+    (it.wrong ? '<div class="pm-caution">⚠️ 조심 배지 · ‘' + esc(it.wrong) + '’' + practiceKorParticle(it.wrong, '은', '는') + ' 쓰면 틀려요! 꼭 ‘' + esc(it.correct) + '’' + practiceKorParticle(it.correct, '을', '를') + ' 써요.</div>' : '') +
+    '<div class="pt-input-row"><input id="practiceMakeInput" type="text" maxlength="100" autocomplete="off" spellcheck="false" placeholder="제시 낱말이 들어간 문장을 직접 만들어 보세요" aria-label="문장 만들기 입력"></div>' +
+    '<div class="pm-checks" id="practiceMakeChecks"></div>' +
+    '<div id="practiceMakeResult" class="pt-result" hidden></div>' +
+    '<div class="pt-actions"><button class="btn primary" type="button" id="btnPracticeMakeSubmit" disabled>✅ 문장 제출하고 +15점 받기</button>' +
+      '<button class="btn ghost" type="button" id="btnPracticeMakeNext">다음 낱말 →</button></div>' +
+    (isTeacherPreview() ? '<div class="pt-result">👩‍🏫 선생님 미리보기 모드예요. 문장 만들기를 해 볼 수 있지만 점수·기록·시트 전송은 저장되지 않아요.</div>' : '');
+  var inp = $('#practiceMakeInput');
+  if (inp) inp.addEventListener('input', function () { updatePracticeMake(); });
+  var sub = $('#btnPracticeMakeSubmit'); if (sub) sub.addEventListener('click', submitPracticeMake);
+  var nxt = $('#btnPracticeMakeNext'); if (nxt) nxt.addEventListener('click', function () { practiceMakeIdx++; renderPracticeMake(); var i2 = $('#practiceMakeInput'); if (i2) i2.focus(); });
+  updatePracticeMake();
+}
+function updatePracticeMake() {
+  var it = practiceCurrentMakeItem(); if (!it) return;
+  var inp = $('#practiceMakeInput'); var t = inp ? inp.value : '';
+  var c = practiceMakeCheck(it, t);
+  var box = $('#practiceMakeChecks');
+  if (box) {
+    var row = function (ok, neutral, label) {
+      var cls = neutral ? 'neutral' : (ok ? 'on' : 'off');
+      var ico = neutral ? '•' : (ok ? '✓' : '✗');
+      return '<div class="pm-check ' + cls + '"><span class="pm-ico">' + ico + '</span><span>' + label + '</span></div>';
+    };
+    var touched = t.trim().length > 0;
+    box.innerHTML =
+      row(c.hasCorrect, !touched, '① 제시 낱말 <b>' + esc(it.correct) + '</b>' + practiceKorParticle(it.correct, '이', '가') + ' 들어갔나요?') +
+      row(c.avoidsWrong, !touched || !it.wrong, it.wrong ? ('② 오답 낱말 <b>‘' + esc(it.wrong) + '’</b>' + practiceKorParticle(it.wrong, '은', '는') + ' 쓰지 않았나요?') : '② 오답 낱말 없음') +
+      row(c.lenOk && c.punctOk, !touched, '③ ' + (c.lenOk ? '길이 ' + c.len + '자 ✓' : '8자 이상인가요?') + ' · ' + (c.punctOk ? '끝 문장부호 ✓' : '끝에 . ? ! 중 하나를 붙였나요?'));
+  }
+  var sub = $('#btnPracticeMakeSubmit');
+  if (sub) { sub.disabled = !c.ok; sub.style.opacity = c.ok ? '1' : '.55'; }
+}
+function submitPracticeMake() {
+  var it = practiceCurrentMakeItem(); if (!it) return;
+  var inp = $('#practiceMakeInput'); var text = String((inp && inp.value) || '').trim();
+  var c = practiceMakeCheck(it, text);
+  if (!c.ok) { toast('세 가지 점검을 모두 통과해야 제출할 수 있어요.', 2200); return; }
+  if (!current) { if (isTeacherPreview()) previewBlockedToast(); return; }
+  var key = it.id + '|' + practiceGrade;
+  if (practiceMakeDoneFor === key) { toast('이미 제출한 문장이에요. 다음 낱말로 도전해 보세요!', 2200); return; }
+  practiceMakeDoneFor = key;
+  var already = practiceHasDone(current.key, 'make', it.id);
+  practiceLog.push({ id: 'pr-' + Date.now() + '-' + Math.floor(Math.random() * 1000), studentKey: current.key, num: current.num || '', name: current.name || '', grade: Number(current.grade) || 0, school: current.school || '', classNum: current.classNum || '', itemId: it.id, word: it.correct, mode: 'make', text: text, createdAt: nowIso() });
+  practiceTrimLog();
+  save(LS.practice, practiceLog);
+  refreshStudentPoints(current.key);
+  if (already) toast('✅ 문장 만들기 통과! (이 낱말 점수는 이미 받았어요)', 2400);
+  else {
+    recordStudyDay(current.key);
+    var nb = evaluateBadges(current.key);
+    toast('🎉 문장 만들기 통과! +15점' + (nb.length ? ' · 🏅 새 도장 ' + nb.map(function (d) { return d.icon + ' ' + d.name; }).join(', ') : ''), 2600);
+  }
+  try { scheduleSheetSnapshotSync('practice'); } catch (e) {}
+  renderPracticeLog();
+  var sub = $('#btnPracticeMakeSubmit'); if (sub) { sub.disabled = true; sub.style.opacity = '.55'; sub.textContent = '✅ 제출 완료! 다음 낱말로 →'; }
+  var res = $('#practiceMakeResult');
+  if (res) { res.hidden = false; res.textContent = '내가 만든 문장: ' + text; }
+}
+function renderPracticeLog() {
+  var box = $('#practiceLogCard'); if (!box) return;
+  var entries = current ? practiceEntriesOf(current.key) : [];
+  var recent = entries.slice().reverse().slice(0, 5);
+  var stats = current ? practiceStatsOf(current.key) : null;
+  var head = '<div class="prv-head"><h3 class="ts-title">📝 내 연습 기록</h3><span class="muted">' +
+    (stats ? ('따라 쓰기 ' + stats.traceDone + '문장 · 문장 만들기 ' + stats.makeDone + '개 · +' + stats.points + '점') : '선생님 미리보기 모드') + '</span></div>';
+  var list;
+  if (!current) {
+    list = '<div class="pvl-empty">👩‍🏫 선생님 미리보기 모드에서는 연습 기록이 저장되지 않아요. 학생이 입장하면 따라 쓴 문장과 만든 문장이 여기에 쌓여요.</div>';
+  } else if (!recent.length) {
+    list = '<div class="pvl-empty">아직 연습 기록이 없어요. 문장을 따라 쓰거나 만들어 보세요!</div>';
+  } else {
+    list = recent.map(function (e) {
+      var modeLabel = e.mode === 'make' ? '✏️ 문장 만들기' : '✍️ 따라 쓰기';
+      var when = '';
+      try { var d = new Date(e.createdAt); when = pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); } catch (e1) {}
+      return '<div class="pvl-row"><b>' + modeLabel + ' · ' + esc(e.word || '') + '</b><span>' + esc(e.text || '') + '</span><span class="pvl-meta">' + esc(when) + '</span></div>';
+    }).join('');
+  }
+  box.innerHTML = head + '<div class="pvl-list">' + list + '</div>';
+}
+function renderPracticeReview() {
+  var box = $('#practiceReviewList'); if (!box) return;
+  var all = (practiceLog || []).filter(Boolean).slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+  var cnt = $('#practiceReviewCount'); if (cnt) cnt.textContent = '전체 ' + all.length + '개';
+  if (!all.length) { box.innerHTML = '<div class="pvl-empty">아직 학생들이 연습하기에서 쓴 문장이 없어요. 학생이 따라 쓰기·문장 만들기를 하면 여기에 보여요.</div>'; return; }
+  box.innerHTML = all.slice(0, 30).map(function (e) {
+    var isMake = e.mode === 'make';
+    var modeLabel = isMake ? '✏️ 문장 만들기' : '✍️ 따라 쓰기';
+    var when = ''; try { when = fmtDateTime(e.createdAt) || ''; } catch (e1) {}
+    return '<div class="prv-row"><div class="prv-meta"><span class="prv-tag' + (isMake ? ' make' : '') + '">' + modeLabel + '</span><b>' + esc(e.name || '') + '</b>' + (e.num ? ' ' + esc(e.num) + '번' : '') + ' · ' + esc(e.word || '') + (when ? ' · ' + esc(when) : '') + '</div><div class="prv-text">' + esc(e.text || '') + '</div></div>';
+  }).join('');
 }
 
 /* ═══════════════ 시작 ═══════════════ */
