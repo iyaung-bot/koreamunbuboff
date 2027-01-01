@@ -63,7 +63,7 @@ var SECRET_TOKEN = '';       // 예: 'sjsheet-my-class-secret' — 비워 두면
 var SPREADSHEET_ID = '';     // 비워 두면 이 스크립트가 붙어 있는 구글 시트를 사용해요
 
 var APP_NAME = 'sejong-spelling';
-var APP_VERSION = '2.1';
+var APP_VERSION = '2.2';
 var TZ = 'Asia/Seoul';
 
 /* 기존 시험 판 저장(saveRound)이 쓰는 시트 3개 — 이름과 순서를 바꾸지 마세요. */
@@ -1201,8 +1201,19 @@ function setupStudentDashboard() {
   try { if (typeof sh.setTabColor === 'function') sh.setTabColor(PALETTE.navy); } catch (e1) {}
 
   var COLS = 8;
-  for (var cc = 1; cc <= COLS; cc++) sh.setColumnWidth(cc, 108);
-  var heights = { 1: 46, 2: 30, 3: 8, 4: 26, 5: 28, 6: 28, 7: 20 };
+  var colWidths = [110, 108, 108, 128, 128, 128, 112, 112];
+  for (var cc = 1; cc <= COLS; cc++) sh.setColumnWidth(cc, colWidths[cc - 1]);
+  /* 모든 행 높이를 명시적으로 지정해 도우미 표(I~Y)의 긴 문장이 리포트 행을 키우지 못하게 해요 */
+  var heights = {
+    1: 42, 2: 32, 3: 10,
+    4: 26, 5: 30, 6: 30, 7: 22,
+    8: 12,
+    9: 28, 10: 24, 11: 24, 12: 24, 13: 24, 14: 24, 15: 24,
+    16: 22, 17: 22, 18: 22, 19: 22, 20: 22, 21: 22, 22: 14,
+    23: 32, 24: 26, 25: 30, 26: 30, 27: 50, 28: 12,
+    29: 26, 30: 24, 31: 26, 32: 26, 33: 26, 34: 26, 35: 26, 36: 12,
+    37: 26, 38: 32, 39: 32, 40: 32, 41: 24
+  };
   Object.keys(heights).forEach(function (k) { try { sh.setRowHeight(Number(k), heights[k]); } catch (eh) {} });
 
   sh.getRange(1, 1, 46, COLS).setBackground(PALETTE.bg).setFontColor(PALETTE.ink);
@@ -1372,10 +1383,21 @@ function setupStudentDashboard() {
     .setValue('※ NEIS(나이스) 과목별 세부능력 및 특기사항·행동특성 입력란에 붙여넣은 뒤, 학생에게 맞게 다듬어 주세요. 수치는 학생현황·연습기록에서 자동으로 계산돼요.')
     .setFontSize(9).setFontColor(PALETTE.sub).setVerticalAlignment('middle');
 
-  /* 열 너비 (도우미 표는 좁게) */
+  /* 열 너비 + 도우미 표(I~Y) 줄바꿈 차단 및 숨김 처리(리포트 행이 거대해지는 문제 방지) */
   try { sh.setColumnWidth(9, 86); sh.setColumnWidth(10, 96); sh.setColumnWidth(11, 70); } catch (ew2) {}
   for (var hc = 12; hc <= 25; hc++) { try { sh.setColumnWidth(hc, 86); } catch (ew3) {} }
-  sh.getRange(1, 12, 46, 14).setFontColor(PALETTE.sub).setFontSize(8);
+  var helperRng = sh.getRange(1, 9, Math.max(46, helpStart + NMAX), 17);
+  helperRng.setFontColor(PALETTE.sub).setFontSize(8);
+  try {
+    if (SpreadsheetApp.WrapStrategy && SpreadsheetApp.WrapStrategy.CLIP) {
+      helperRng.setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
+    } else {
+      helperRng.setWrap(false);
+    }
+  } catch (ewrap) {}
+  try { if (typeof sh.hideColumns === 'function') sh.hideColumns(9, 17); } catch (ehide) {}
+  /* 숨김·CLIP 이후에도 행 높이를 한 번 더 고정 */
+  Object.keys(heights).forEach(function (k) { try { sh.setRowHeight(Number(k), heights[k]); } catch (eh2) {} });
 
   return { sheet: REPORT_SHEET, students: students.length };
 }
