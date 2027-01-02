@@ -2055,6 +2055,20 @@ body{
 .lvb-list .lvb-score{font-size:20px}
 .lvb-list .lvb-prog{font-size:12.5px}
 .lvb-list .lvb-st{font-size:11.5px}
+.lvb-score.lvb-score-pending{color:#B8AB96;font-family:var(--ff-title);font-weight:400;letter-spacing:.02em}
+/* v10.10-off F1: 참가자 11명 이상 TV 점수판은 2열 그리드 — 교실 TV 1280×800에서 20명 전원이 스크롤 없이 한 화면에.
+   (10명 이하 1열 여유 레이아웃 유지 · 좁은 모바일 390×844와 짧은 가로 844×390은 아래 미디어쿼리 밖이라 1열 유지) */
+@media (min-width:821px) and (min-height:521px){
+  .lvb-list.lvb-cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;column-gap:8px;row-gap:5px;align-content:start;max-height:52vh;overflow-y:auto;padding-right:2px}
+  .lvb-list.lvb-cols2 .lvb-row{grid-template-columns:18px minmax(46px,1.1fr) minmax(24px,1fr) 32px 40px auto;gap:4px;min-height:34px;padding:3px 6px;border-radius:11px}
+  .lvb-list.lvb-cols2 .lvb-rank{font-size:16px}
+  .lvb-list.lvb-cols2 .lvb-name{font-size:12.5px}
+  .lvb-list.lvb-cols2 .lvb-name small{font-size:10px}
+  .lvb-list.lvb-cols2 .lvb-track{height:8px;min-width:22px}
+  .lvb-list.lvb-cols2 .lvb-prog{font-size:11px}
+  .lvb-list.lvb-cols2 .lvb-score{font-size:16px}
+  .lvb-list.lvb-cols2 .lvb-st{font-size:10px;padding:2px 5px}
+}
 .lvb-help{font-size:12px;color:#B9AC97;font-weight:700;text-align:center;line-height:1.5}
 .lvb-help b{color:#F7D88C}
 .lvb-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -9660,9 +9674,10 @@ function roundToMarkdown(round) {
   lines.push('');
   lines.push('| 순위 | 학교 | 학년 | 반 | 번호 | 이름 | 맞힌 문항 | 정답률 | 힌트 | 틀린 낱말 |');
   lines.push('|---:|---|---:|---:|---:|---|---:|---:|---:|---|');
+  var lranks = (round.kind === 'live') ? liveTieRanks(round.entries) : null;   /* v10.10-off F2: 실시간 판은 공동 등수 */
   round.entries.forEach(function (e, i) {
     var ww = (e.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(', ');
-    lines.push('| ' + (i + 1) + ' | ' + mdCell(e.school || round.school || '') + ' | ' + (e.grade ? e.grade + '학년' : '') + ' | ' + mdCell(e.classNum || round.classNum || '') + ' | ' + mdCell(e.num || e.number || '') + ' | ' + mdCell(e.name) + ' | ' + e.correct + '/' + e.total + ' | ' + e.score + '% | ' + (e.hints || 0) + ' | ' + mdCell(ww) + ' |');
+    lines.push('| ' + (lranks ? lranks[i] : (i + 1)) + ' | ' + mdCell(e.school || round.school || '') + ' | ' + (e.grade ? e.grade + '학년' : '') + ' | ' + mdCell(e.classNum || round.classNum || '') + ' | ' + mdCell(e.num || e.number || '') + ' | ' + mdCell(e.name) + ' | ' + e.correct + '/' + e.total + ' | ' + e.score + '% | ' + (e.hints || 0) + ' | ' + mdCell(ww) + ' |');
   });
   lines.push('');
   lines.push('## ❌ 자주 틀린 단어 TOP ' + Math.min(10, s.topWrong.length));
@@ -9702,6 +9717,7 @@ function roundToXlsxBytes(round) {
   });
   var head = ['순위', '학교', '학년', '반', '번호', '이름', '맞힌 문항', '전체 문항', '정답률(%)', '힌트', '틀린 낱말', '시각', '비고'];
   var rows = [head];
+  var xranks = (round.kind === 'live') ? liveTieRanks(round.entries) : null;   /* v10.10-off F2: 실시간 판은 공동 등수 */
   round.entries.forEach(function (e, i) {
     var note = [];
     if (round.kind === 'live') {
@@ -9714,7 +9730,7 @@ function roundToXlsxBytes(round) {
       if (e.timedOut) note.push('시간 초과');
     } else if (e.modeLabel) note.push(e.modeLabel);
     rows.push([
-      n(i + 1), e.school || round.school || settings.school || '', e.grade ? n(e.grade) : '', e.classNum || round.classNum || settings.classNum || '',
+      n(xranks ? xranks[i] : (i + 1)), e.school || round.school || settings.school || '', e.grade ? n(e.grade) : '', e.classNum || round.classNum || settings.classNum || '',
       e.num || e.number || '', e.name || '', n(Number(e.correct) || 0), n(Number(e.total) || 0),
       n(Number(e.score) || 0), n(Number(e.hints) || 0),
       (e.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(' / '),
@@ -10047,8 +10063,9 @@ function gsheetRoundPayload(round) {
       if (e.timeUsedSec) note.push(fmtClock(e.timeUsedSec) + ' 소요');
       if (e.timedOut) note.push('시간 초과');
     } else if (e.modeLabel) note.push(e.modeLabel);
+    var srank = (round.kind === 'live') ? (liveTieRanks(round.entries)[i]) : (i + 1);   /* v10.10-off F2: 실시간 판은 공동 등수 */
     return [
-      round.id, title, i + 1, e.school || rSchool || '', e.grade || '', e.classNum || rClassNum || '', e.num || e.number || '', e.name || '',
+      round.id, title, srank, e.school || rSchool || '', e.grade || '', e.classNum || rClassNum || '', e.num || e.number || '', e.name || '',
       Number(e.correct) || 0, Number(e.total) || 0,
       Number(e.score) || 0, Number(e.hints) || 0,
       (e.wrongWords || []).map(function (w) { return w.given ? w.word + '(' + w.given + ')' : w.word; }).join(' / '),
@@ -14828,7 +14845,8 @@ var LIVE_BROKERS = [
   { id: 'mosquitto', name: 'Mosquitto', url: 'wss://test.mosquitto.org:8081/mqtt' }
 ];
 var LIVE_STATE_MS = 2500;
-var LIVE_JOIN_MS = 4000;
+var LIVE_JOIN_MS = 10000;        /* v10.10-off F4: 대기실 join 재전송 4초 → 10초 */
+var LIVE_WATCH_STALE_MS = 6000;  /* v10.10-off F6: 교사 신호(state·start·end·final) 기준 끊김 판정 — 2.5초 state 2회 여유 */
 var LIVE_KEEP_MAX = 12;
 var liveRooms = load(LS.live, []);
 if (!Array.isArray(liveRooms)) liveRooms = [];
@@ -14930,9 +14948,12 @@ function liveMqttClient(cfg) {
         resolve({ ok: ok, err: err || '' });
       }
       tm = setTimeout(function () { finish(false, 'timeout'); }, timeoutMs || 5000);
-      try { ws = new WebSocket(cfg.url, ['mqtt']); } catch (e) { finish(false, 'ws_error'); return; }
-      ws.binaryType = 'arraybuffer';
-      ws.onopen = function () {
+      var sock = null;
+      try { sock = new WebSocket(cfg.url, ['mqtt']); ws = sock; } catch (e) { finish(false, 'ws_error'); return; }
+      sock.binaryType = 'arraybuffer';
+      /* v10.10-off F6: 이전 소켓의 늦은 onclose/onmessage 가 새 연결 상태를 덮어쓰지 않도록 소켓별로 구분 */
+      sock.onopen = function () {
+        if (ws !== sock) return;
         var b = liveMqttStr('MQTT');
         b = liveMqttCat(b, new Uint8Array([4]));
         var fl = 0x02; if (cfg.user) fl |= 0x80; if (cfg.pass) fl |= 0x40;
@@ -14943,6 +14964,7 @@ function liveMqttClient(cfg) {
         wsSend(liveMqttPacket(0x10, b));
       };
       ws.onmessage = function (ev) {
+        if (ws !== sock) return;
         try {
           var d = ev.data instanceof ArrayBuffer ? new Uint8Array(ev.data) : (ev.data && ev.data.buffer ? new Uint8Array(ev.data.buffer) : new Uint8Array(0));
           rx = liveMqttCat(rx, d);
@@ -14971,8 +14993,9 @@ function liveMqttClient(cfg) {
           }
         } catch (e3) {}
       };
-      ws.onerror = function () { if (!settled) finish(false, 'ws_error'); };
+      ws.onerror = function () { if (ws !== sock) return; if (!settled) finish(false, 'ws_error'); };
       ws.onclose = function () {
+        if (ws !== sock) return;
         var wasReady = self.state === 'ready';
         self.state = 'closed'; stopPing();
         if (!settled) finish(false, 'ws_closed');
@@ -14987,6 +15010,13 @@ function liveMqttClient(cfg) {
     b = liveMqttCat(b, liveMqttStr(topic));
     b = liveMqttCat(b, new Uint8Array([0]));
     return wsSend(liveMqttPacket(0x82, b));
+  };
+  /* v10.10-off F5: 입장 후 find/CODE 구독 해제 — 불필요한 방 검색 메시지 수신을 끊어요 */
+  self.unsubscribe = function (topic) {
+    pid = (pid % 60000) + 1;
+    var b = new Uint8Array([(pid >> 8) & 255, pid & 255]);
+    b = liveMqttCat(b, liveMqttStr(topic));
+    return wsSend(liveMqttPacket(0xA2, b));
   };
   self.publish = function (topic, payloadObj) {
     /* retain 은 항상 false — 브로커에 아무것도 남기지 않아요 */
@@ -15032,14 +15062,47 @@ function liveStatsOf(room) {
   });
   return { joined: joined, ready: ready, done: done, avg: done ? Math.round(sum / done) : null };
 }
+/* v10.10-off F2: 동점 순위 기준 통일 — 점수 내림차순 → 번호 오름차순(숫자, 없으면 맨 뒤) → 이름 오름차순.
+   TV 점수판 · 교사 미니 순위표 · 학생 결과 순위 · 이번 판 기록(live:) 정렬과 등수가 모두 이 함수를 써요. */
+function liveNumKey(v) {
+  var s = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+  if (!s) return null;
+  var n = parseInt(s, 10);
+  return isFinite(n) ? n : null;
+}
+function liveNameCompare(a, b) {
+  var x = String(a || ''), y = String(b || '');
+  try { return x.localeCompare(y, 'ko'); } catch (e) { return x.localeCompare(y); }
+}
+function liveRankCompare(a, b) {
+  var as = Number(a && a.score) || 0, bs = Number(b && b.score) || 0;
+  if (bs !== as) return bs - as;
+  var an = liveNumKey(a && (a.num != null && a.num !== '' ? a.num : a.number));
+  var bn = liveNumKey(b && (b.num != null && b.num !== '' ? b.num : b.number));
+  if (an !== bn) { if (an == null) return 1; if (bn == null) return -1; return an - bn; }
+  return liveNameCompare(a && a.name, b && b.name);
+}
+/* 동점은 같은 등수(공동 등수): 앞사람과 점수가 같으면 그 등수를 그대로, 다르면 자기 순번 */
+function liveTieRanks(sorted) {
+  var out = [], prev = null, prevRank = 0;
+  for (var i = 0; i < (sorted || []).length; i++) {
+    var sc = Number(sorted[i] && sorted[i].score) || 0;
+    var rk = (prev !== null && sc === prev) ? prevRank : (i + 1);
+    out.push(rk); prev = sc; prevRank = rk;
+  }
+  return out;
+}
+function liveParticipantScore(p, total) {
+  if (p && p.status === 'done') return clampInt(p.score, 0, 100, 0);
+  var t = Math.max(1, Number(p && p.total) || Number(total) || 1);
+  return Math.round((Number(p && p.correct) || 0) / t * 100);
+}
 function liveSortedParticipants(room) {
-  var list = Object.keys(room.participants || {}).map(function (k) { return room.participants[k]; }).filter(Boolean);
+  var total = Math.max(1, Number(room && room.total) || 1);
+  var list = Object.keys((room && room.participants) || {}).map(function (k) { return room.participants[k]; }).filter(Boolean);
   list.sort(function (a, b) {
-    var ac = Number(a.correct) || 0, bc = Number(b.correct) || 0;
-    if (bc !== ac) return bc - ac;
-    var ad = Number(a.done) || 0, bd = Number(b.done) || 0;
-    if (bd !== ad) return bd - ad;
-    return (Number(a.num) || 999) - (Number(b.num) || 999) || String(a.name || '').localeCompare(String(b.name || ''));
+    return liveRankCompare({ score: liveParticipantScore(a, total), num: a.num, name: a.name },
+                           { score: liveParticipantScore(b, total), num: b.num, name: b.name });
   });
   return list;
 }
@@ -15049,20 +15112,26 @@ function liveRankRowsHTML(room) {
   if (!list.length) {
     return '<div class="lvb-empty">아직 들어온 친구가 없어요.<br>학생이 QR을 찍거나 방 코드 <b>' + esc(room.code) + '</b>를 넣으면 여기에 <b>실시간</b>으로 나타나요.</div>';
   }
+  var ranks = liveTieRanks(list.map(function (p) { return { score: liveParticipantScore(p, total) }; }));
+  var isLobby = room.status === 'lobby';
   return list.map(function (p, i) {
     var doneN = Math.min(total, Number(p.done) || 0);
     var pct = p.status === 'done' ? 100 : Math.round(doneN / total * 100);
-    var score = p.status === 'done' ? (Number(p.score) || 0) : Math.round((Number(p.correct) || 0) / total * 100);
-    var st = p.status === 'done' ? '<span class="lvb-st done">✅ 완료</span>'
+    var isDone = p.status === 'done';
+    var rankTxt = isLobby ? (i + 1) : ranks[i];
+    /* v10.10-off F3: 완료 전(대기·준비·풀이 중)에는 환산 점수 대신 — 표시 (진행률은 계속 실시간) */
+    var scoreHtml = isDone ? ('<span class="lvb-score">' + (Number(p.score) || 0) + '<small>점</small></span>')
+      : '<span class="lvb-score lvb-score-pending">—</span>';
+    var st = isDone ? '<span class="lvb-st done">✅ 완료</span>'
       : (p.status === 'left' ? '<span class="lvb-st left">나감</span>'
       : (p.status === 'playing' ? '<span class="lvb-st play">✏️ 풀이 중</span>'
       : (p.ready ? '<span class="lvb-st ready">🙋 준비 완료</span>' : '<span class="lvb-st wait">대기 중</span>')));
     return '<div class="lvb-row' + (i < 3 && p.status !== 'left' ? ' top' + (i + 1) : '') + (p.status === 'left' ? ' left' : '') + '" data-live-sk="' + esc(p.sk || '') + '">' +
-      '<span class="lvb-rank">' + (i + 1) + '</span>' +
+      '<span class="lvb-rank">' + rankTxt + '</span>' +
       '<span class="lvb-name">' + esc(p.name || '') + (p.num ? ' <small>' + esc(p.num) + '번</small>' : '') + '</span>' +
       '<span class="lvb-track"><i style="width:' + pct + '%"></i></span>' +
       '<span class="lvb-prog">' + doneN + '/' + total + '</span>' +
-      '<span class="lvb-score">' + score + '<small>점</small></span>' +
+      scoreHtml +
       '<span class="lvb-state-st">' + st + '</span>' +
     '</div>';
   }).join('');
@@ -15318,13 +15387,14 @@ function liveAttachTeacherConn(room, client) {
   liveTConn.watchdog = setInterval(function () {
     if (!liveTConn || liveTConn.closed || !liveTConn.client) return;
     if (liveTConn.status !== 'ready') return;
-    /* 내가 보낸 상태 메아리가 9초 넘게 안 돌아오면(반쯤 끊긴 소켓) 끊고 다시 연결해요 */
-    var stale = Date.now() - (liveTConn.lastMsgAt || 0) > 9000;
+    /* 내가 보낸 상태(state) 메아리가 일정 시간(기본 6초) 넘게 안 돌아오면(반쯤 끊긴 소켓) 끊고 다시 연결해요.
+       v10.10-off F6: 학생 메시지가 아니라 내 state 메아리 시각만으로 판정하고 검사 간격도 촘촘히 */
+    var stale = Date.now() - (liveTConn.lastMsgAt || 0) > LIVE_WATCH_STALE_MS;
     if (!liveTConn.client.isOpen() || stale) {
       try { liveTConn.client.close(); } catch (eW) {}
       liveMarkTeacherOffline(room);
     }
-  }, 4000);
+  }, 1500);
   scheduleLiveUiRefresh();
 }
 function liveMarkTeacherOffline(room) {
@@ -15332,7 +15402,7 @@ function liveMarkTeacherOffline(room) {
   if (liveTConn.status === 'reconnecting' || liveTConn.status === 'connecting') return;
   liveTConn.status = 'reconnecting';
   liveTConn.attempts = Math.min(8, (liveTConn.attempts || 0) + 1);
-  var delay = Math.min(8000, 1200 * liveTConn.attempts);
+  var delay = Math.min(4000, Math.round(400 * Math.pow(1.6, Math.max(0, liveTConn.attempts - 1))));
   if (liveTConn.retryTimer) clearTimeout(liveTConn.retryTimer);
   liveTConn.retryTimer = setTimeout(function () {
     if (liveTConn) liveTConn.retryTimer = null;
@@ -15345,10 +15415,10 @@ function liveTeacherReconnect(room) {
   if (!liveTConn.client) { liveResumeRoom(room); return; }
   liveTConn.status = 'connecting';
   scheduleLiveUiRefresh();
-  liveTConn.client.connect(3500).then(function (r) {
+  liveTConn.client.connect(2000).then(function (r) {
     if (!liveTConn || liveTConn.closed) { try { if (r && r.ok) liveTConn && liveTConn.client.close(); } catch (e) {} return; }
     if (r && r.ok) {
-      liveTConn.status = 'ready'; liveTConn.attempts = 0;
+      liveTConn.status = 'ready'; liveTConn.attempts = 0; liveTConn.lastMsgAt = Date.now();
       liveTConn.client.subscribe(liveTopic(room.code, room.nonce));
       liveTConn.client.subscribe(liveFindTopic(room.code));
       livePublishTeacherState(room);
@@ -15357,7 +15427,7 @@ function liveTeacherReconnect(room) {
       liveTConn.status = 'reconnecting';
       liveTConn.attempts = Math.min(8, (liveTConn.attempts || 0) + 1);
       if (liveTConn.retryTimer) clearTimeout(liveTConn.retryTimer);
-      liveTConn.retryTimer = setTimeout(function () { if (liveTConn) liveTConn.retryTimer = null; liveTeacherReconnect(room); }, Math.min(8000, 1400 * liveTConn.attempts));
+      liveTConn.retryTimer = setTimeout(function () { if (liveTConn) liveTConn.retryTimer = null; liveTeacherReconnect(room); }, Math.min(4000, Math.round(400 * Math.pow(1.6, Math.max(0, liveTConn.attempts - 1)))));
       scheduleLiveUiRefresh();
     }
   });
@@ -15396,10 +15466,13 @@ function liveDisconnectTeacher() {
 function livePublishTeacherState(room) {
   if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
   var s = liveStatsOf(room);
-  liveTConn.client.publish(liveTopic(room.code, room.nonce), {
+  var msg = {
     k: 'state', from: 't', state: room.status, title: room.title, mode: room.mode, total: room.total, perQ: room.perQ,
     startedAt: room.startedAt || '', joined: s.joined, ready: s.ready, done: s.done, ts: Date.now()
-  });
+  };
+  /* v10.10-off F4: 대기 중에는 이미 반영된 학생 키 목록(pks)을 함께 보내 — 학생은 자기가 반영된 것을 보고 join 재전송을 멈춰요 */
+  if (room.status === 'lobby') msg.pks = Object.keys(room.participants || {});
+  liveTConn.client.publish(liveTopic(room.code, room.nonce), msg);
   livePublishFindDescriptor(room);
 }
 function livePublishFindDescriptor(room) {
@@ -15418,8 +15491,10 @@ function livePublishStart(room) {
 }
 function livePublishFinal(room) {
   if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
-  var done = (room.results || []).slice().sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.name || '').localeCompare(String(b.name || '')); });
-  var rows = done.map(function (r, i) { return { sk: r.studentKey, name: r.name, num: r.num || '', correct: Number(r.correct) || 0, total: Number(r.total) || 0, score: Number(r.score) || 0, rank: i + 1 }; });
+  /* v10.10-off F2: TV 점수판·이번 판 기록과 같은 비교 함수(점수↓ → 번호↑ → 이름↑)로 정렬하고 동점은 같은 등수 */
+  var done = (room.results || []).slice().sort(liveRankCompare);
+  var ranks = liveTieRanks(done);
+  var rows = done.map(function (r, i) { return { sk: r.studentKey, name: r.name, num: r.num || '', correct: Number(r.correct) || 0, total: Number(r.total) || 0, score: Number(r.score) || 0, rank: ranks[i] }; });
   liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'final', from: 't', rows: rows, ts: Date.now() });
 }
 function liveStartRoom() {
@@ -15475,13 +15550,14 @@ function liveHandleTeacherMessage(room, topic, payload) {
   if (!room || !liveTConn) return;
   var d = null; try { d = JSON.parse(payload); } catch (e) { return; }
   if (!d || typeof d !== 'object') return;
-  liveTConn.lastMsgAt = Date.now();
   if (topic === liveFindTopic(room.code)) {
     if (d.k === 'find') livePublishFindDescriptor(room);
     return;
   }
   if (topic !== liveTopic(room.code, room.nonce)) return;
   if (d.from === 't') {
+    /* v10.10-off F6: 교사 와치독은 내가 보낸 state 메아리(교사 신호) 시각만 기준으로 판정해요 */
+    liveTConn.lastMsgAt = Date.now();
     if (d.k === 'state' && d.ts) {
       var diff = Date.now() - Number(d.ts);
       if (isFinite(diff) && diff >= 0 && diff < 15000) liveTConn.pingMs = Math.round(diff);
@@ -15652,6 +15728,8 @@ function liveBoardHTML(room) {
   var s = liveStatsOf(room);
   var url = liveInviteUrl(room);
   var qr = liveQrSvg(url);
+  var listCount = liveSortedParticipants(room).length;
+  var cols2 = listCount >= 11;   /* v10.10-off F1: 11명 이상이면 2열 그리드 */
   var stateTxt = room.status === 'lobby' ? '🟡 대기 중 · 시작 전' : (room.status === 'running' ? '🔴 진행 중' : '⏹ 마감됨');
   var codeSp = String(room.code);
   var btns = '';
@@ -15675,7 +15753,7 @@ function liveBoardHTML(room) {
           (s.avg != null ? '<span class="lvb-c">평균 <b>' + s.avg + '</b>점</span>' : '') +
           '<span class="lvb-c"><b>' + room.total + '</b>문제</span>' + (room.perQ ? '<span class="lvb-c">문항당 <b>' + room.perQ + '</b>초</span>' : '') +
         '</div>' +
-        '<div class="lvb-list" id="lvbList">' + liveRankRowsHTML(room) + '</div>' +
+        '<div class="lvb-list' + (cols2 ? ' lvb-cols2' : '') + '" id="lvbList" data-cols="' + (cols2 ? '2' : '1') + '">' + liveRankRowsHTML(room) + '</div>' +
         '<div class="lvb-help">학생은 QR을 찍거나 주소로 들어와요 · 또는 <b>우리말 과거 시험 → 🔴 실시간 같이 풀기</b>에 방 코드를 넣어도 돼요!</div>' +
         '<div class="lvb-btns">' + btns + '</div>' +
       '</div>' +
@@ -15787,14 +15865,21 @@ function liveJoinByCode(raw, opts) {
       title: desc.title || '실시간 같이 풀기', mode: desc.mode || 'choice', total: Number(desc.total) || 0, perQ: Number(desc.perQ) || 0,
       state: 'lobby', roomState: desc.state || 'lobby', ready: false, joined: 0, readyCount: 0,
       joinedAt: Date.now(), lastMsgAt: Date.now(), connStatus: 'ready', reconnAttempts: 0,
-      joinTimer: null, reconnectTimer: null, lastRank: null, lastDone: null
+      confirmed: false, joinSent: 0, joinTimer: null, reconnectTimer: null, lastRank: null, lastDone: null
     };
     found.client.onmessage = liveHandleStudentMessage;
     found.client.onclose = liveStudentConnectionLost;
     found.client.subscribe(liveStudent.topic);
+    /* v10.10-off F5: 방을 찾아 입장한 직후에는 find/CODE 구독을 바로 해제해 불필요한 방 검색 메시지 수신을 끊어요 */
+    try { found.client.unsubscribe(liveFindTopic(code)); } catch (eUnsub) {}
     liveStudentSendJoin();
     liveStartStudentWatchdog();
-    liveStudent.joinTimer = setInterval(function () { if (liveStudent && liveStudent.state === 'lobby') liveStudentSendJoin(); }, LIVE_JOIN_MS);
+    /* v10.10-off F4: join 재전송 10초 간격 · ready 또는 교사 state에 내가 반영되면(confirmed) 재전송 중단 */
+    liveStudent.joinTimer = setInterval(function () {
+      if (!liveStudent) return;
+      if (liveStudent.state !== 'lobby' || liveStudent.ready || liveStudent.confirmed) { clearInterval(liveStudent.joinTimer); liveStudent.joinTimer = null; return; }
+      liveStudentSendJoin();
+    }, LIVE_JOIN_MS);
     liveInvite = null;
     liveEntryErr('');
     ['#examLiveStatus', '#mLiveStatus', '#quizLiveStatus'].forEach(function (sel) { var el = $(sel); if (el) el.textContent = ''; });
@@ -15846,12 +15931,14 @@ function liveFindRoom(code, opts) {
 function liveStudentSendJoin() {
   if (!liveStudent || !liveStudent.conn || !liveStudent.conn.isOpen()) return;
   var st = current || {};
+  liveStudent.joinSent = (liveStudent.joinSent || 0) + 1;
   liveStudent.conn.publish(liveStudent.topic, {
     k: 'join', from: 's', sk: st.key || '', name: st.name || '', num: st.num || '', grade: Number(st.grade) || 0,
     school: normSchool(st.school || settings.school), classNum: normClassNum(st.classNum || settings.classNum), ts: Date.now()
   });
 }
-/* 학생 연결 살아있음 감시 — 교사가 2.5초마다 보내는 상태가 9초 넘게 끊기면 끊긴 것으로 보고 다시 연결해요 */
+/* 학생 연결 살아있음 감시 — v10.10-off F6: 다른 학생 메시지가 아니라 교사가 보낸 state·start·end·final 시각 기준.
+   교사 state는 2.5초마다 오므로 6초 넘게 교사 신호가 없으면(2회 놓침) 반쯤 끊긴 소켓으로 보고 다시 연결해요 */
 function liveStartStudentWatchdog() {
   if (liveStudentWatchTimer) clearInterval(liveStudentWatchTimer);
   liveStudentWatchTimer = setInterval(function () {
@@ -15859,16 +15946,17 @@ function liveStartStudentWatchdog() {
     if (liveStudent.connStatus !== 'ready') return;
     if (liveStudent.state === 'done' || liveStudent.roomState === 'ended') return;
     if (!liveStudent.conn || !liveStudent.conn.isOpen()) { try { liveStudent.conn.close(); } catch (e0) {} liveStudentConnectionLost(); return; }
-    if (Date.now() - (liveStudent.lastMsgAt || 0) > 9000) {
+    if (Date.now() - (liveStudent.lastMsgAt || 0) > LIVE_WATCH_STALE_MS) {
       try { liveStudent.conn.close(); } catch (e1) {}
       liveStudentConnectionLost();
     }
-  }, 2000);
+  }, 1500);
 }
 function liveStudentReady() {
   if (!liveStudent) return;
   if (!liveStudent.conn || !liveStudent.conn.isOpen()) { toast('연결을 기다리는 중이에요. 잠시 뒤 다시 눌러 주세요.', 1800); return; }
   liveStudent.ready = true;
+  if (liveStudent.joinTimer) { clearInterval(liveStudent.joinTimer); liveStudent.joinTimer = null; }   /* v10.10-off F4: 준비 완료 후 join 재전송 중단 */
   liveStudent.conn.publish(liveStudent.topic, { k: 'ready', from: 's', sk: (current && current.key) || '', ts: Date.now() });
   renderLiveLobby();
 }
@@ -15913,9 +16001,18 @@ function liveHandleStudentMessage(topic, payload) {
   if (!liveStudent || topic !== liveStudent.topic) return;
   var d = null; try { d = JSON.parse(payload); } catch (e) { return; }
   if (!d || typeof d !== 'object') return;
-  liveStudent.lastMsgAt = Date.now();
+  /* v10.10-off F6: 와치독 시각은 교사가 보낸 신호(state·start·end·final·pong)로만 갱신 — 다른 학생의 join/ready/prog/done 은 무시 */
+  if (d.from !== 't') return;
+  if (d.k === 'state' || d.k === 'start' || d.k === 'end' || d.k === 'final' || d.k === 'pong') liveStudent.lastMsgAt = Date.now();
   if (d.k === 'state') {
-    if (d.from !== 't') return;
+    /* v10.10-off F4: 교사 state의 pks(참가 중인 학생 키)에 내가 있으면 입장이 반영된 것 → join 재전송 중단 */
+    if (Array.isArray(d.pks)) {
+      var myKey = (current && current.key) || '';
+      if (myKey && d.pks.indexOf(myKey) >= 0) {
+        liveStudent.confirmed = true;
+        if (liveStudent.joinTimer) { clearInterval(liveStudent.joinTimer); liveStudent.joinTimer = null; }
+      }
+    }
     liveStudent.roomState = d.state || liveStudent.roomState;
     liveStudent.joined = Number(d.joined) || liveStudent.joined;
     liveStudent.readyCount = Number(d.ready) || 0;
@@ -15924,7 +16021,7 @@ function liveHandleStudentMessage(topic, payload) {
     if (d.state === 'ended' && liveStudent.state === 'exam' && S && S.kind === 'live' && !S.finished) finishSession(true);
     return;
   }
-  if (d.from !== 't') return;
+  if (d.k === 'pong') return;
   if (d.k === 'start') {
     if (liveStudent.state === 'lobby' && Array.isArray(d.items) && d.items.length) liveStudentStartExam(d);
     return;
@@ -15985,15 +16082,20 @@ function liveStudentDone(rec, result) {
 }
 function liveApplyFinalRank(rows) {
   if (!current) return;
-  var rank = 0, me = null;
-  for (var i = 0; i < rows.length; i++) if (rows[i] && rows[i].sk === current.key) { rank = i + 1; me = rows[i]; break; }
-  if (!rank || !me) return;
-  if (liveStudent) liveStudent.lastRank = { rank: rank, of: rows.length, score: Number(me.score) || 0 };
+  var idx = -1, me = null;
+  for (var i = 0; i < rows.length; i++) if (rows[i] && rows[i].sk === current.key) { idx = i; me = rows[i]; break; }
+  if (idx < 0 || !me) return;
+  /* v10.10-off F2: rows는 교사가 공용 비교 함수로 정렬한 순서 · 동점은 같은 등수(rank)를 그대로 써요 */
+  var myScore = Number(me.score) || 0;
+  var rank = Number(me.rank) || 0;
+  if (!rank) { rank = 1; for (var j = 0; j < idx; j++) if ((Number(rows[j].score) || 0) > myScore) rank++; }
+  if (liveStudent) liveStudent.lastRank = { rank: rank, of: rows.length, score: myScore };
   var el = $('#liveRankLine');
-  if (el) el.innerHTML = '🏆 우리 반 순위 <b>' + rank + '등</b> / ' + rows.length + '명 · ' + (Number(me.score) || 0) + '점';
+  if (el) el.innerHTML = '🏆 우리 반 순위 <b>' + rank + '등</b> / ' + rows.length + '명 · ' + myScore + '점';
 }
 function liveStudentConnectionLost() {
   if (!liveStudent) return;
+  if (liveStudent.connStatus === 'reconnecting') return;
   liveStudent.connStatus = 'reconnecting';
   try { renderLiveLobby(); } catch (e) {}
   liveUpdateExamConnPill();
@@ -16002,15 +16104,16 @@ function liveStudentConnectionLost() {
 function scheduleLiveStudentReconnect() {
   if (!liveStudent || liveStudent.reconnectTimer) return;
   liveStudent.reconnAttempts = Math.min(8, (liveStudent.reconnAttempts || 0) + 1);
-  var delay = Math.min(8000, 1200 * liveStudent.reconnAttempts);
+  /* v10.10-off F6: 백오프 단축 — 0.4s → 0.64s → 1.0s → … 최대 3s · 연결 시도 2초 */
+  var delay = Math.min(3000, Math.round(400 * Math.pow(1.6, Math.max(0, liveStudent.reconnAttempts - 1))));
   liveStudent.reconnectTimer = setTimeout(function () {
     if (!liveStudent) return;
     liveStudent.reconnectTimer = null;
     var ls = liveStudent;
-    ls.conn.connect(3500).then(function (r) {
+    ls.conn.connect(2000).then(function (r) {
       if (!liveStudent || liveStudent !== ls) return;
       if (r && r.ok) {
-        ls.connStatus = 'ready'; ls.reconnAttempts = 0;
+        ls.connStatus = 'ready'; ls.reconnAttempts = 0; ls.lastMsgAt = Date.now();
         ls.conn.onmessage = liveHandleStudentMessage;
         ls.conn.onclose = liveStudentConnectionLost;
         ls.conn.subscribe(ls.topic);
@@ -16061,7 +16164,10 @@ function buildLiveRound(room) {
   if (!room || !Array.isArray(room.results) || !room.results.length) return null;
   var exLike = { code: room.code, title: room.title };
   var entries = room.results.map(function (r) { return roundEntryFromExamResult(r, exLike); });
-  entries.sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.name).localeCompare(String(b.name)); });
+  /* v10.10-off F2: TV 점수판·학생 결과와 같은 비교 함수(점수↓ → 번호↑ → 이름↑)로 정렬하고 동점은 같은 등수(rank) */
+  entries.sort(liveRankCompare);
+  var ranks = liveTieRanks(entries);
+  entries.forEach(function (e, i) { e.rank = ranks[i]; });
   var latest = '', earliest = '';
   entries.forEach(function (e) {
     if (String(e.date || '') > latest) latest = String(e.date || '');
@@ -16089,12 +16195,13 @@ function openLiveResultsModal(roomId) {
     '<button class="btn ghost" type="button" data-act="close">닫기</button></div>');
   var body = $('#liveResultsBody');
   var s = round.summary || {};
-  var rlist = round.entries.slice().sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.name).localeCompare(String(b.name)); });
+  var rlist = round.entries.slice().sort(liveRankCompare);
+  var rranks = (round.kind === 'live') ? liveTieRanks(rlist) : null;   /* v10.10-off F2: 이번 판 기록도 같은 기준·공동 등수 */
   body.innerHTML = '<p class="muted"><b>' + rlist.length + '명 참여</b> · 평균 <b>' + (s.avg || 0) + '점</b> · 방 코드 ' + esc(room.code) + ' · ' + esc(liveModeShort(room.mode)) + (room.perQ ? ' · 문항당 ' + room.perQ + '초' : '') + '</p>' +
     '<div class="result-table">' + rlist.map(function (r, i) {
       var ww = r.wrongWords || [];
       return '<div class="er-row"><div class="er-main">' +
-        '<div class="er-name"><span class="pill">' + (i + 1) + '등</span> ' + esc(r.name) + (r.num ? ' <span class="pill">' + esc(r.num) + '번</span>' : '') + ' <span class="pill grade-pill">' + gradeLabel(r.grade) + '</span>' + (r.timedOut ? ' <span class="pill">⏰ 시간 초과</span>' : '') + '</div>' +
+        '<div class="er-name"><span class="pill">' + (rranks ? rranks[i] : (i + 1)) + '등</span> ' + esc(r.name) + (r.num ? ' <span class="pill">' + esc(r.num) + '번</span>' : '') + ' <span class="pill grade-pill">' + gradeLabel(r.grade) + '</span>' + (r.timedOut ? ' <span class="pill">⏰ 시간 초과</span>' : '') + '</div>' +
         '<div class="er-meta">' + esc(fmtDateTime(r.date)) + (r.timeUsedSec ? ' · ' + fmtClock(r.timeUsedSec) + ' 소요' : '') + (r.hints ? ' · 힌트 ' + r.hints + '회' : '') + '</div>' +
         (ww.length ? '<div class="rec-wrong" style="margin-top:4px">' + ww.map(function (w) { return '<span class="wchip"><b>' + esc(w.word) + '</b>' + (w.given ? ' ← ' + esc(w.given) : '') + '</span>'; }).join('') + '</div>' : '') +
         '</div><div class="er-score">' + r.correct + '/' + r.total + '<span style="font-size:12px;color:var(--quiet)"> · ' + r.score + '점</span></div></div>';
@@ -16143,6 +16250,29 @@ function liveOnAct(act, el) {
   if (act === 'hist-xlsx') { var rh = liveRoomById(id); var rhRound = rh ? buildLiveRound(rh) : null; if (rhRound) exportRoundXlsx(rhRound); return; }
   if (act === 'hist-board') { openLiveBoard(id); return; }
 }
+
+/* v10.10-off F6: 브라우저가 오프라인/온라인으로 바뀌는 순간을 바로 반영 — 끊김 감지를 기다리지 않고 재시도 */
+try {
+  window.addEventListener('online', function () {
+    try {
+      if (liveStudent && liveStudent.connStatus !== 'ready') liveStudentRetryNow();
+      if (liveTConn && !liveTConn.closed && liveTConn.status !== 'ready') liveTeacherReconnectNow();
+    } catch (eOn) {}
+  });
+  window.addEventListener('offline', function () {
+    try {
+      if (liveStudent && liveStudent.connStatus === 'ready') {
+        try { if (liveStudent.conn) liveStudent.conn.close(); } catch (eOff1) {}
+        liveStudentConnectionLost();
+      }
+      var trOff = liveRoom || liveFindActiveRoom();
+      if (trOff && liveTConn && liveTConn.status === 'ready' && !liveTConn.closed) {
+        try { if (liveTConn.client) liveTConn.client.close(); } catch (eOff2) {}
+        liveMarkTeacherOffline(trOff);
+      }
+    } catch (eOff) {}
+  });
+} catch (eNetListeners) {}
 
 /* ═══════════════ 시작 ═══════════════ */
 function init() {
