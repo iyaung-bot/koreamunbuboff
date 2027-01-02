@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.3 · v10.10-off)
+ *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.4 · v10.11-off)
  * ═══════════════════════════════════════════════════════════════════════════
  *  준비 (처음 한 번만, 3단계)
  *   1) 구글 스프레드시트를 하나 만들고 → 상단 [확장 프로그램] → [Apps Script]
@@ -63,6 +63,19 @@
  *          학생별 NEIS 평가표 · 학생별 진단 리포트 원본을 그대로 담아요.
  *        · 요청 형식은 v2.2와 100% 호환돼요(같은 웹 앱 URL · 재배포만 해 주세요).
  *
+ *   [v2.4] 📚 2022 개정 국어 학기·단원별 성적 처리
+ *        · '_기록_YYYY-MM' 탭 — 맨 오른쪽에 '학기' · '단원' · '단원코드' · '단원별 정답' 열을 추가해요.
+ *          v2.3 이하 15칸 시트에는 새 열을 오른쪽에 덧붙이므로 기존 열이 밀리지 않아요(100% 호환).
+ *        · '단원별 기록' 탭 — 학생×단원 누적(학년·학기·단원코드·단원명·번호·이름·정답·총문항·정답률).
+ *          saveRound / saveSnapshot 요청의 studentUnits(기기 기록 전체 누적)를 받아 다시 써요.
+ *        · '단원별 현황' 탭 — 학년·학기·단원별 평균 정답률 · 응시 학생 수 · 정답 문항 수 +
+ *          취약 단원 TOP 10(정답률 낮은 순). 저장할 때와 대시보드 갱신 때 자동으로 다시 만들어요.
+ *        · '학생별 NEIS 평가표' — 1학기 정답률 · 2학기 정답률 · 단원별 정답률 · 취약 단원 열 추가(P~S).
+ *          NEIS 평가 초안에도 학기별 정답률과 취약 단원 문장이 들어가요.
+ *        · '학생별 진단 리포트' — 선택한 학생의 1·2학기 정답률 · 취약 단원 · 단원별 정답률 요약 박스 추가.
+ *        · 메뉴 [👑 우리말 맞춤법] → [📚 단원별 현황 만들기](setupUnitStatus) 추가.
+ *        · 요청 형식은 v2.3과 100% 호환돼요(같은 웹 앱 URL · 새 코드 붙여넣고 새 버전으로 재배포).
+ *
  *  ── v1.1 그대로 100% 호환 ───────────────────────────────────────────────
  *   · saveRound : '이번 판 요약' · '학생별 기록' · '자주 틀린 단어' 3개 탭 + 같은 roundId 중복 방지 + overwrite
  *   · saveSnapshot : '학생현황'(학교·학년·반·번호·이름 기준 upsert) · '오답TOP10'(지우고 최신 TOP 10 다시 쓰기)
@@ -77,7 +90,7 @@ var SECRET_TOKEN = '';       // 예: 'sjsheet-my-class-secret' — 비워 두면
 var SPREADSHEET_ID = '';     // 비워 두면 이 스크립트가 붙어 있는 구글 시트를 사용해요
 
 var APP_NAME = 'sejong-spelling';
-var APP_VERSION = '2.3';
+var APP_VERSION = '2.4';
 var TZ = 'Asia/Seoul';
 
 /* 기존 시험 판 저장(saveRound)이 쓰는 시트 3개 — 이름과 순서를 바꾸지 마세요. */
@@ -85,7 +98,10 @@ var SHEET_NAMES = ['이번 판 요약', '학생별 기록', '자주 틀린 단�
 /* v1.1: 시험 없이 저장하는 전체 현황(snapshot)이 쓰는 시트 + v2.0 연습기록 */
 var SNAPSHOT_SHEET_NAMES = ['학생현황', '오답TOP10', '연습기록'];
 var PRACTICE_SHEET = '연습기록';
-var ALL_SHEET_NAMES = SHEET_NAMES.concat(SNAPSHOT_SHEET_NAMES);
+/* v2.4: 학기·단원별 성적 처리 — 학생×단원 누적 · 단원별 현황 */
+var UNIT_SHEET = '단원별 기록';
+var UNIT_STATUS_SHEET = '단원별 현황';
+var ALL_SHEET_NAMES = SHEET_NAMES.concat(SNAPSHOT_SHEET_NAMES).concat([UNIT_SHEET, UNIT_STATUS_SHEET]);
 
 /* v2.0: 월별 자동 누적 탭 · 대시보드 관련 이름 */
 var MONTH_SHEET_PREFIX = '_기록_';
@@ -95,10 +111,14 @@ var MENU_NAME = '👑 우리말 맞춤법';
 /* v2.1: 학생별 NEIS 평가표 · 학생별 진단 리포트 */
 var NEIS_SHEET = '학생별 NEIS 평가표';
 var REPORT_SHEET = '학생별 진단 리포트';
-var NEIS_HEADERS = ['번호', '이름', '학년', '반', '총점', '배우기', '빈칸', '쓰기', '연습건수', '오답', '졸업', '도장', '잘하는 영역', '부족한 영역', 'NEIS 평가 초안(복붙용)'];
+/* v2.4: P~S열 — 1학기 정답률 · 2학기 정답률 · 단원별 정답률 · 취약 단원 (기존 A~O열 그대로) */
+var NEIS_HEADERS = ['번호', '이름', '학년', '반', '총점', '배우기', '빈칸', '쓰기', '연습건수', '오답', '졸업', '도장', '잘하는 영역', '부족한 영역', 'NEIS 평가 초안(복붙용)', '1학기 정답률', '2학기 정답률', '단원별 정답률', '취약 단원'];
 
 /* v2.0: 월별 누적 탭 머리글 15칸 — 순서를 바꾸지 마세요. */
 var MONTH_HEADERS = ['기록시각', '유형', '학교', '학년', '반', '번호', '이름', '총점', '배우기', '빈칸', '쓰기', '오답', '졸업', '연습건수', '도장수'];
+/* v2.4: 맨 오른쪽에 덧붙이는 4칸 (v2.3 이하 시트에는 오른쪽에 자동으로 덧붙여요) */
+var MONTH_EXTRA_HEADERS = ['학기', '단원', '단원코드', '단원별 정답'];
+MONTH_HEADERS = MONTH_HEADERS.concat(MONTH_EXTRA_HEADERS);
 
 /* 대시보드 팔레트 — 연파스텔 배경 + 딥네이비 + 민트그린 */
 var PALETTE = {
@@ -120,7 +140,10 @@ var DEFAULT_HEADERS = {
   '자주 틀린 단어': ['판 ID', '판 이름', '순위', '바른 낱말', '자주 쓴 오답', '틀린 형태들', '틀린 횟수', '틀린 학생 수', '틀린 학생', '저장 시각'],
   '학생현황': ['학교', '학년', '반', '번호', '이름', '총점', '배우기(쌍)', '빈칸 정답', '쓰기 정답', '오답 낱말', '오답 졸업', '도장 수', '획득 도장', '최근 활동', '저장 시각'],
   '오답TOP10': ['순위', '바른 낱말', '자주 쓴 오답', '틀린 횟수', '틀린 학생 수', '틀린 학생', '저장 시각'],
-  '연습기록': ['시각', '번호', '이름', '낱말', '모드', '작성 문장']
+  '연습기록': ['시각', '번호', '이름', '낱말', '모드', '작성 문장'],
+  /* v2.4: 학기·단원별 성적 처리 */
+  '단원별 기록': ['학년', '학기', '단원코드', '단원명', '번호', '이름', '정답', '총문항', '정답률(%)', '저장 시각'],
+  '단원별 현황': ['학년', '학기', '단원코드', '단원명', '응시 학생 수', '총 문항 수', '정답 문항 수', '평균 정답률(%)', '평가']
 };
 
 /* ───────────────────────── 시트 메뉴 (v2.0) ───────────────────────── */
@@ -129,6 +152,7 @@ function onOpen() {
     SpreadsheetApp.getUi()
       .createMenu(MENU_NAME)
       .addItem('📊 우리반 대시보드 만들기 / 갱신', 'setupDashboard')
+      .addItem('📚 단원별 현황 만들기', 'setupUnitStatus')
       .addItem('📝 학생별 NEIS 평가표 / 진단 리포트 만들기', 'setupNeis')
       .addItem('🗂️ 기본 시트 준비', 'setup')
       .addToUi();
@@ -147,7 +171,7 @@ function doGet(e) {
     tokenRequired: SECRET_TOKEN !== '',
     time: new Date().toISOString(),
     dashboard: true,
-    features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard', 'liveRound'],
+    features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard', 'liveRound', 'unitStats', 'unitStatus'],
     message: '세종대왕의 우리말 맞춤법 — 구글 시트 연동 서버 v' + APP_VERSION + ' 가 살아 있어요.'
   });
 }
@@ -188,7 +212,7 @@ function doPost(e) {
         tokenRequired: SECRET_TOKEN !== '',
         time: new Date().toISOString(),
         dashboard: true,
-        features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard', 'liveRound'],
+        features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard', 'liveRound', 'unitStats', 'unitStatus'],
         message: '연결 성공!'
       });
     }
@@ -246,14 +270,17 @@ function handleSaveRound_(payload) {
       var spec = (payload.sheets && payload.sheets[name]) ? payload.sheets[name] : null;
       var rows = (spec && Array.isArray(spec.rows)) ? spec.rows : [];
       if (!rows.length) { added[name] = 0; return; }
+      /* v2.4: 앱이 보낸 머리글에 새 열(학기·단원코드·단원명·단원별 정답)이 있으면 기존 시트의 맨 오른쪽에 덧붙여요 (v2.3 시트 열 밀림 0) */
+      try { ensureHeadersFromSpec_(sh, spec && spec.headers); } catch (eh) {}
       var width = Math.max(sh.getLastColumn() || 0, 1);
+      rows.forEach(function (r) { if (Array.isArray(r) && r.length > width) width = r.length; });
       var clean = rows.map(function (r) { return padRow_(r, width); });
       sh.getRange(sh.getLastRow() + 1, 1, clean.length, width).setValues(clean);
       added[name] = clean.length;
       total += clean.length;
     });
 
-    /* v2.0: 이 판을 그 달의 '_기록_YYYY-MM' 탭에도 누적해요. (유형 '시험') */
+    /* v2.0: 이 판을 그 달의 '_기록_YYYY-MM' 탭에도 누적해요. (유형 '시험' / '실시간') — v2.4 학기·단원 4칸 포함 */
     var monthAdded = 0, monthSheetName = '';
     try {
       var roundKind = String((payload.round && payload.round.kind) || '').trim();
@@ -267,11 +294,23 @@ function handleSaveRound_(payload) {
       /* 월별 기록은 부가 기능 — 실패해도 기존 저장 결과는 그대로 돌려줘요. */
     }
 
+    /* v2.4: 학생×단원 누적(studentUnits) → '단원별 기록' · '단원별 현황' 갱신 */
+    var unitWritten = 0, unitStatus = false;
+    try {
+      if (Array.isArray(payload.studentUnits) && payload.studentUnits.length) {
+        var uw = writeStudentUnits_(ss, payload.studentUnits, savedAt);
+        unitWritten = uw.written || 0;
+        buildUnitStatus_(ss);
+        unitStatus = true;
+      }
+    } catch (unitErr) {}
+
     return {
       ok: true, duplicated: false, roundId: roundId, savedAt: savedAt,
       sheets: SHEET_NAMES, added: added, totalRows: total,
       monthSheet: monthSheetName, monthRows: monthAdded,
-      message: '저장 완료' + (monthAdded ? ' · ' + monthSheetName + ' 에 ' + monthAdded + '줄 누적' : '')
+      unitSheet: unitWritten ? UNIT_SHEET : '', unitRows: unitWritten, unitStatusSheet: unitStatus ? UNIT_STATUS_SHEET : '',
+      message: '저장 완료' + (monthAdded ? ' · ' + monthSheetName + ' 에 ' + monthAdded + '줄 누적' : '') + (unitWritten ? ' · 단원별 기록 ' + unitWritten + '줄' : '')
     };
   } finally {
     if (locked) { try { lock.releaseLock(); } catch (releaseErr) {} }
@@ -372,11 +411,19 @@ function handleSaveSnapshot_(payload) {
       topSh.getRange(2, 1, topRows.length, topCols.width).setValues(topRows);
     }
 
-    /* ③ v2.0: 월별 '_기록_YYYY-MM' 누적 (유형 '현황') */
+    /* ③ v2.0: 월별 '_기록_YYYY-MM' 누적 (유형 '현황') — v2.4 학기·단원 요약 포함 */
     var monthAdded = 0, monthSheetName = '';
+    var unitMapRaw = Array.isArray(payload.studentUnits) ? payload.studentUnits : [];
+    var unitMap = {};
     try {
+      unitMapRaw.forEach(function (u) {
+        if (!u || typeof u !== 'object') return;
+        var uk = String(u.num == null ? '' : u.num).trim() + '|' + String(u.name == null ? '' : u.name).trim();
+        if (!unitMap[uk]) unitMap[uk] = [];
+        unitMap[uk].push(u);
+      });
       var monthRows = monthRowsFromSnapshot_(students, {
-        sentAt: sentAt, school: snapSchool, grade: snapGrade, classNum: snapClass
+        sentAt: sentAt, school: snapSchool, grade: snapGrade, classNum: snapClass, unitMap: unitMap
       });
       if (monthRows.length) {
         var mr = appendMonthRows_(ss, monthKeyOf_(sentAt), monthRows);
@@ -398,15 +445,28 @@ function handleSaveSnapshot_(payload) {
       /* 연습기록도 부가 기능 — 실패해도 나머지 저장 결과는 그대로 돌려줘요. */
     }
 
+    /* ⑤ v2.4: 학생×단원 누적 → '단원별 기록' · '단원별 현황' */
+    var unitWritten = 0, unitStatus = false;
+    try {
+      if (unitMapRaw.length) {
+        var uw = writeStudentUnits_(ss, unitMapRaw, sentAt);
+        unitWritten = uw.written || 0;
+        buildUnitStatus_(ss);
+        unitStatus = true;
+      }
+    } catch (unitErr) {}
+
     return {
       ok: true, type: 'snapshot', snapshotId: String(payload.snapshotId || ''), sentAt: sentAt,
       sheets: ALL_SHEET_NAMES, students: students.length, added: added, updated: updated,
       wrongTop10: topRows.length,
       monthSheet: monthSheetName, monthRows: monthAdded,
       practiceAdded: practiceAdded, practiceSkipped: practiceSkipped,
+      unitSheet: unitWritten ? UNIT_SHEET : '', unitRows: unitWritten, unitStatusSheet: unitStatus ? UNIT_STATUS_SHEET : '',
       message: '저장 완료 — 학생 ' + added + '명 추가 · ' + updated + '명 갱신 · 오답 TOP ' + topRows.length + '개'
         + (monthAdded ? ' · ' + monthSheetName + ' ' + monthAdded + '줄' : '')
         + (practiceAdded ? ' · 연습기록 ' + practiceAdded + '줄' : '')
+        + (unitWritten ? ' · 단원별 기록 ' + unitWritten + '줄' : '')
     };
   } finally {
     if (locked) { try { lock.releaseLock(); } catch (releaseErr) {} }
@@ -439,7 +499,7 @@ function listMonthSheets_(ss) {
   return names;
 }
 
-/* 그 달의 '_기록_YYYY-MM' 탭을 (없으면) 만들고 머리글 15칸을 넣어요. */
+/* 그 달의 '_기록_YYYY-MM' 탭을 (없으면) 만들고 머리글 19칸을 넣어요. (v2.4) */
 function ensureMonthSheet_(ss, monthKey) {
   var name = monthSheetName_(monthKey);
   var sh = ss.getSheetByName(name);
@@ -451,9 +511,29 @@ function ensureMonthSheet_(ss, monthKey) {
     head.setBackground('#DCE8F5');
     head.setFontColor(PALETTE.deep);
     sh.setFrozenRows(1);
+  } else {
+    /* v2.4: 기존 v2.3 이하 월별 시트(15칸)에는 '학기·단원·단원코드·단원별 정답'을 맨 오른쪽에 덧붙여요 */
+    ensureMonthHeaders_(sh);
   }
   try { if (typeof sh.setTabColor === 'function') sh.setTabColor(PALETTE.navy); } catch (e0) {}
   return sh;
+}
+function ensureMonthHeaders_(sh) {
+  var lastCol = sh.getLastColumn() || 0;
+  if (!lastCol) return;
+  var head = sh.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) { return String(h == null ? '' : h).trim(); });
+  var have = {};
+  head.forEach(function (h) { if (h) have[h] = true; });
+  var missing = MONTH_HEADERS.filter(function (h) { return !have[h]; });
+  if (!missing.length) return;
+  var start = lastCol + 1;
+  sh.getRange(1, start, 1, missing.length).setValues([missing]);
+  try {
+    var rng = sh.getRange(1, start, 1, missing.length);
+    rng.setFontWeight('bold');
+    rng.setBackground('#DCE8F5');
+    rng.setFontColor(PALETTE.deep);
+  } catch (e) {}
 }
 
 /* 월별 누적 행을 append 하고 { sheet, added } 를 돌려줘요. */
@@ -467,10 +547,11 @@ function appendMonthRows_(ss, monthKey, rows) {
   return { sheet: name, added: clean.length };
 }
 
-/* snapshot(students[]) → 월별 누적 행들 (유형 '현황') */
+/* snapshot(students[]) → 월별 누적 행들 (유형 '현황', 19칸 · v2.4 학기/단원 요약 포함) */
 function monthRowsFromSnapshot_(students, opts) {
   opts = opts || {};
   var when = kstFormat_(opts.sentAt || new Date(), 'yyyy-MM-dd HH:mm:ss');
+  var unitMap = opts.unitMap || {};
   var out = [];
   (students || []).forEach(function (st) {
     if (!st || typeof st !== 'object') return;
@@ -480,15 +561,38 @@ function monthRowsFromSnapshot_(students, opts) {
     var school = String(st.school || opts.school || '').trim();
     var grade = (st.grade == null || st.grade === '') ? String(opts.grade || '').trim() : String(st.grade).trim();
     var classNum = (st.classNum == null || st.classNum === '') ? String(opts.classNum || '').trim() : String(st.classNum).trim();
+    var rows = unitMap[num + '|' + name] || unitMap['|' + name] || [];
+    var us = snapshotUnitSummaryFor_(rows);
     out.push([
       when, '현황', school, grade, classNum, num, name,
       numOrZero_(st.points), numOrZero_(st.learned), numOrZero_(st.quizCorrect), numOrZero_(st.writeCorrect),
       numOrZero_(st.wrong), numOrZero_(st.graduated),
       numOrZero_(st.practiceCount),
-      numOrZero_(st.stampCount)
+      numOrZero_(st.stampCount),
+      us.semText, us.unitText, '', ''
     ]);
   });
   return out;
+}
+/* v2.4: 학생의 단원 누적 행들 → 월별 '현황' 행의 학기·단원 요약 문자열 */
+function snapshotUnitSummaryFor_(rows) {
+  if (!rows || !rows.length) return { semText: '', unitText: '' };
+  var acc = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 } };
+  rows.forEach(function (r) {
+    var k = Number(r.semester);
+    if (k === 1 || k === 2) { acc[k].c += numOrZero_(r.correct); acc[k].t += numOrZero_(r.total); }
+  });
+  var parts = [];
+  [1, 2].forEach(function (k) { if (acc[k].t > 0) parts.push(k + '학기 ' + Math.round(acc[k].c / acc[k].t * 100) + '%'); });
+  var sorted = rows.slice().sort(function (a, b) { return (Number(a.semester) - Number(b.semester)) || String(a.unit).localeCompare(String(b.unit)); });
+  var up = [];
+  sorted.forEach(function (r) {
+    if (up.length >= 4) return;
+    var t = numOrZero_(r.total); if (!t) return;
+    up.push((r.unit || '단원 미지정') + ' ' + Math.round(numOrZero_(r.correct) / t * 100) + '%');
+  });
+  if (sorted.length > 4) up.push('외 ' + (sorted.length - 4) + '단원');
+  return { semText: parts.join(' · '), unitText: up.join(' · ') };
 }
 
 /* saveRound 의 '학생별 기록' rows → 월별 누적 행들 (유형 '시험', 총점=맞힌 문항 수) */
@@ -515,10 +619,16 @@ function monthRowsFromRound_(spec, savedAt, roundKind) {
     if (!name && !num) return;
     var wrongWords = String(cell(r, '틀린 낱말')).trim();
     var wrongN = wrongWords ? wrongWords.split(/[,;·\/]/).filter(function (s) { return String(s).trim() !== ''; }).length : 0;
+    /* v2.4: 맨 오른쪽 4칸 — 학기 · 단원(단원명) · 단원코드 · 단원별 정답 */
+    var semTxt = String(cell(r, '학기')).trim();
+    var unitName = String(cell(r, '단원명')).trim() || String(cell(r, '단원')).trim();
+    var unitCode = String(cell(r, '단원코드')).trim();
+    var unitDetail = String(cell(r, '단원별 정답')).trim();
     out.push([
       when, logType, String(cell(r, '학교')).trim(), String(cell(r, '학년')).trim(), String(cell(r, '반')).trim(),
       num, name,
-      numOrZero_(cell(r, '맞힌 문항')), '', '', '', wrongN, '', '', ''
+      numOrZero_(cell(r, '맞힌 문항')), '', '', '', wrongN, '', '', '',
+      semTxt, unitName, unitCode, unitDetail
     ]);
   });
   return out;
@@ -592,6 +702,203 @@ function pieceAt_(row, col, name) {
   return v == null ? '' : v;
 }
 
+
+/* ═════════════════════ v2.4: 단원별 기록 · 단원별 현황 (2022 개정 국어 학기·단원) ═════════════════════ */
+function readStudentUnits_(ss) {
+  var sh = ss.getSheetByName(UNIT_SHEET);
+  if (!sh) return [];
+  var cols = headerColumns_(sh, UNIT_SHEET);
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var vals = sh.getRange(2, 1, last - 1, cols.width).getValues();
+  var out = [];
+  vals.forEach(function (row) {
+    var name = String(pieceAt_(row, cols.col, '이름')).trim();
+    var num = String(pieceAt_(row, cols.col, '번호')).trim();
+    if (!name && !num) return;
+    out.push({
+      grade: String(pieceAt_(row, cols.col, '학년')).trim(),
+      semester: numOrZero_(pieceAt_(row, cols.col, '학기')),
+      unit: String(pieceAt_(row, cols.col, '단원코드')).trim(),
+      unitName: String(pieceAt_(row, cols.col, '단원명')).trim(),
+      num: num, name: name,
+      correct: numOrZero_(pieceAt_(row, cols.col, '정답')),
+      total: numOrZero_(pieceAt_(row, cols.col, '총문항'))
+    });
+  });
+  return out;
+}
+/* 학생별 단원 누적 행 묶음 — { byKey: {'번호|이름': rows}, byName: {이름: rows} } */
+function unitStatsByStudent_(ss) {
+  var list = readStudentUnits_(ss);
+  var byKey = {}, byName = {};
+  list.forEach(function (u) {
+    var k = u.num + '|' + u.name;
+    if (!byKey[k]) byKey[k] = [];
+    byKey[k].push(u);
+    if (u.name) { if (!byName[u.name]) byName[u.name] = []; byName[u.name].push(u); }
+  });
+  return { byKey: byKey, byName: byName };
+}
+function studentUnitRows_(map, num, name) {
+  if (!map) return [];
+  var k = String(num || '') + '|' + String(name || '');
+  return map.byKey[k] || map.byKey['|' + name] || (name ? (map.byName[name] || []) : []);
+}
+/* 1학기·2학기 정답률(%) — 응시 문항이 없으면 null */
+function unitSemesterPct_(rows) {
+  var acc = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 } };
+  (rows || []).forEach(function (r) {
+    var k = Number(r.semester);
+    if (k === 1 || k === 2) { acc[k].c += numOrZero_(r.correct); acc[k].t += numOrZero_(r.total); }
+  });
+  return {
+    1: acc[1].t ? Math.round(acc[1].c / acc[1].t * 1000) / 10 : null,
+    2: acc[2].t ? Math.round(acc[2].c / acc[2].t * 1000) / 10 : null
+  };
+}
+function unitRowsSorted_(rows) {
+  return (rows || []).slice().sort(function (a, b) {
+    return (Number(a.grade) - Number(b.grade)) || (Number(a.semester) - Number(b.semester)) || String(a.unit).localeCompare(String(b.unit));
+  });
+}
+/* 단원별 정답률 요약 문자열 — '3-2-4 4. 서로 존중하며 대화해요 80%(4/5) · ...' */
+function unitSummaryText_(rows) {
+  var sorted = unitRowsSorted_(rows).filter(function (r) { return numOrZero_(r.total) > 0; });
+  if (!sorted.length) return '';
+  var parts = sorted.slice(0, 8).map(function (r) {
+    var pct = Math.round(numOrZero_(r.correct) / numOrZero_(r.total) * 100);
+    return (r.unit || '단원 미지정') + (r.unitName ? ' ' + r.unitName : '') + ' ' + pct + '%(' + numOrZero_(r.correct) + '/' + numOrZero_(r.total) + ')';
+  });
+  if (sorted.length > 8) parts.push('외 ' + (sorted.length - 8) + '단원');
+  return parts.join(' · ');
+}
+/* 취약 단원 — 평균 정답률 60% 미만을 낮은 순으로 */
+function unitWeakRows_(rows) {
+  return unitRowsSorted_(rows).filter(function (r) {
+    var t = numOrZero_(r.total); if (!t) return false;
+    return (numOrZero_(r.correct) / t * 100) < 60;
+  }).sort(function (a, b) {
+    var pa = numOrZero_(a.correct) / Math.max(1, numOrZero_(a.total)), pb = numOrZero_(b.correct) / Math.max(1, numOrZero_(b.total));
+    return pa - pb;
+  });
+}
+function weakUnitsText_(rows) {
+  var weak = unitWeakRows_(rows);
+  if (!weak.length) return '';
+  var parts = weak.slice(0, 3).map(function (r) {
+    var pct = Math.round(numOrZero_(r.correct) / numOrZero_(r.total) * 100);
+    return (r.unit || '단원 미지정') + (r.unitName ? ' ' + r.unitName : '') + ' ' + pct + '%(' + numOrZero_(r.correct) + '/' + numOrZero_(r.total) + ')';
+  });
+  return parts.join(', ') + (weak.length > 3 ? ' 외 ' + (weak.length - 3) + '단원' : '');
+}
+/* payload.studentUnits → '단원별 기록' 시트에 학생×단원 누적 행을 다시 써요 */
+function writeStudentUnits_(ss, list, sentAt) {
+  var arr = Array.isArray(list) ? list : [];
+  if (!arr.length) return { written: 0, kept: true };
+  var sh = ss.getSheetByName(UNIT_SHEET);
+  if (!sh) sh = ss.insertSheet(UNIT_SHEET);
+  var cols = headerColumns_(sh, UNIT_SHEET);
+  var last = sh.getLastRow();
+  if (last > 1) sh.getRange(2, 1, last - 1, Math.max(cols.width, 1)).clearContent();
+  var rows = arr.map(function (u) {
+    if (!u || typeof u !== 'object') return null;
+    var c = numOrZero_(u.correct), t = numOrZero_(u.total);
+    var o = {};
+    o['학년'] = String(u.grade == null ? '' : u.grade).trim();
+    o['학기'] = numOrZero_(u.semester);
+    o['단원코드'] = String(u.unit || '').slice(0, 12);
+    o['단원명'] = String(u.unitName || '').slice(0, 80);
+    o['번호'] = String(u.num == null ? '' : u.num).trim();
+    o['이름'] = String(u.name == null ? '' : u.name).trim();
+    o['정답'] = c;
+    o['총문항'] = t;
+    o['정답률(%)'] = t ? Math.round(c / t * 1000) / 10 : 0;
+    o['저장 시각'] = sentAt || '';
+    return rowToHeaderOrder_(o, cols.header);
+  }).filter(Boolean);
+  if (rows.length) {
+    var width = Math.max(sh.getLastColumn() || 0, cols.width, 1);
+    sh.getRange(2, 1, rows.length, width).setValues(rows.map(function (r) { return padRow_(r, width); }));
+  }
+  return { written: rows.length, kept: false };
+}
+/* '단원별 현황' — 학년·학기·단원별 평균 정답률·응시 학생 수 + 취약 단원 TOP 10 */
+function buildUnitStatus_(ss) {
+  ss = ss || getSpreadsheet_();
+  var list = readStudentUnits_(ss);
+  var map = {}, order = [];
+  list.forEach(function (u) {
+    var t = numOrZero_(u.total); if (!t) return;
+    var key = [u.grade, u.semester, u.unit].join('|');
+    if (!map[key]) { map[key] = { grade: u.grade, semester: u.semester, unit: u.unit, unitName: u.unitName, students: {}, total: 0, correct: 0 }; order.push(key); }
+    var a = map[key];
+    if (!a.unitName && u.unitName) a.unitName = u.unitName;
+    a.total += t; a.correct += numOrZero_(u.correct);
+    a.students[String(u.num || '') + '|' + String(u.name || '')] = true;
+  });
+  var rows = order.map(function (k) {
+    var a = map[k];
+    var sc = Object.keys(a.students).length;
+    var pct = a.total ? Math.round(a.correct / a.total * 1000) / 10 : 0;
+    return { grade: Number(a.grade) || 0, semester: Number(a.semester) || 0, unit: a.unit, unitName: a.unitName, students: sc, total: a.total, correct: a.correct, pct: pct, wrong: Math.max(0, a.total - a.correct) };
+  }).sort(function (a, b) { return (a.grade - b.grade) || (a.semester - b.semester) || String(a.unit).localeCompare(String(b.unit)); });
+
+  var sh = ss.getSheetByName(UNIT_STATUS_SHEET);
+  if (!sh) sh = ss.insertSheet(UNIT_STATUS_SHEET);
+  try { if (typeof sh.clear === 'function') sh.clear(); } catch (e0) {}
+  try { if (typeof sh.setTabColor === 'function') sh.setTabColor(PALETTE.mint); } catch (e1) {}
+
+  var grid = [];
+  function put(r, arr) { grid[r - 1] = arr; }
+  put(1, ['📚 단원별 현황 — 2022 개정 국어 학기·단원별 정답률', '', '', '', '', '', '', '', '']);
+  put(2, ['갱신 시각', kstFormat_(new Date(), 'yyyy-MM-dd HH:mm'), '', '기준: 단원별 기록(학생×단원 누적) · 응시 학생 수 = 이 단원을 푼 학생 수', '', '', '', '', '', '']);
+  put(4, ['학년', '학기', '단원코드', '단원명', '응시 학생 수', '총 문항 수', '정답 문항 수', '평균 정답률(%)', '평가']);
+  rows.forEach(function (r, i) {
+    var label = r.pct >= 80 ? '우수' : (r.pct >= 60 ? '보통' : '취약');
+    put(5 + i, [r.grade ? r.grade + '학년' : '', r.semester ? r.semester + '학기' : '', r.unit || '단원 미지정', r.unitName || '', r.students, r.total, r.correct, r.pct, label]);
+  });
+  if (!rows.length) put(5, ['(아직 단원별 기록이 없어요 — 앱에서 기록을 시트에 저장하면 자동으로 채워져요)', '', '', '', '', '', '', '', '']);
+
+  var topStart = Math.max(7 + rows.length, 12);
+  put(topStart, ['🔥 취약 단원 TOP ' + Math.min(10, rows.length) + ' (평균 정답률이 낮은 단원부터)', '', '', '', '', '', '', '', '']);
+  put(topStart + 1, ['순위', '학년', '학기', '단원코드', '단원명', '평균 정답률(%)', '응시 학생 수', '총 문항 수', '']);
+  var weak = rows.slice().sort(function (a, b) { return (a.pct - b.pct) || (b.students - a.students) || String(a.unit).localeCompare(String(b.unit)); }).slice(0, 10);
+  weak.forEach(function (r, i) {
+    put(topStart + 2 + i, [i + 1, r.grade ? r.grade + '학년' : '', r.semester ? r.semester + '학기' : '', r.unit || '단원 미지정', r.unitName || '', r.pct, r.students, r.total, '']);
+  });
+  if (!weak.length) put(topStart + 2, ['(취약 단원이 생기면 여기에 보여요)', '', '', '', '', '', '', '', '']);
+
+  var maxRow = topStart + 12;
+  var data = [];
+  for (var rr = 0; rr < maxRow; rr++) data.push(padRow_(grid[rr] || [], 9));
+  sh.getRange(1, 1, maxRow, 9).setValues(data);
+
+  sh.getRange(1, 1, 1, 9).merge().setFontWeight('bold').setFontSize(12).setFontColor(PALETTE.deep);
+  sh.getRange(2, 1, 1, 4).setFontColor(PALETTE.sub).setFontSize(9);
+  sh.getRange(4, 1, 1, 9).setBackground(PALETTE.navy).setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+  sh.getRange(topStart, 1, 1, 9).merge().setBackground(PALETTE.navy).setFontColor('#FFFFFF').setFontWeight('bold');
+  sh.getRange(topStart + 1, 1, 1, 9).setBackground(PALETTE.soft).setFontColor(PALETTE.deep).setFontWeight('bold');
+  if (rows.length) {
+    sh.getRange(5, 1, rows.length, 9).setVerticalAlignment('middle');
+    sh.getRange(5, 8, rows.length, 1).setNumberFormat('0.#');
+    rows.forEach(function (r, i) {
+      var bg = r.pct < 60 ? '#FBEAE5' : (r.pct >= 80 ? '#E6F4EB' : '#FFF9E8');
+      try { sh.getRange(5 + i, 8, 1, 1).setBackground(bg); } catch (eb) {}
+    });
+  }
+  var widths = [70, 60, 90, 260, 90, 80, 90, 100, 70];
+  widths.forEach(function (w, i) { try { sh.setColumnWidth(i + 1, w); } catch (ew) {} });
+  try { sh.setFrozenRows(4); } catch (ef) {}
+  return { rows: rows.length, weak: weak.length, sheet: UNIT_STATUS_SHEET };
+}
+function setupUnitStatus() {
+  var ss = getSpreadsheet_();
+  ensureSheets_(ss);
+  var r = buildUnitStatus_(ss);
+  return '📚 단원별 현황을 만들었어요 — 단원 ' + r.rows + '개 · 취약 단원 TOP ' + r.weak + '개 (' + UNIT_STATUS_SHEET + ')';
+}
+
 /* ═════════════════════ v2.0: 원클릭 대시보드 (setupDashboard) ═════════════════════ */
 function setupDashboard() {
   var ss = getSpreadsheet_();
@@ -606,7 +913,8 @@ function setupDashboard() {
   try {
     var na = setupNeisSheet();
     var nb = setupStudentDashboard();
-    neisNote = ' · ' + NEIS_SHEET + '(' + na.rows + '명) · ' + REPORT_SHEET;
+    var nu = buildUnitStatus_(ss);
+    neisNote = ' · ' + NEIS_SHEET + '(' + na.rows + '명) · ' + REPORT_SHEET + ' · ' + UNIT_STATUS_SHEET + '(' + nu.rows + '단원)';
   } catch (neisErr) {}
   return '👑 우리반 대시보드를 만들었어요 — KPI 스코어카드 4장 + 차트 ' + chartCount + '종 (' + DASH_SHEET + ' · ' + AGG_SHEET + ')' + neisNote;
 }
@@ -903,6 +1211,32 @@ function ensureSheets_(ss) {
 }
 
 /* 머리글 줄을 읽어 열 번호를 찾아요. 빠진 머리글이 있으면 줄 끝에 덧붙여요. */
+
+/* v2.4: 앱 요청의 머리글 중 시트에 없는 열을 맨 오른쪽에 덧붙여요 (기존 열 순서·데이터 유지) */
+function ensureHeadersFromSpec_(sh, headers) {
+  var specs = (Array.isArray(headers) ? headers : []).map(function (h) { return String(h == null ? '' : h).trim(); }).filter(Boolean);
+  if (!specs.length) return;
+  var lastCol = sh.getLastColumn() || 0;
+  var have = {};
+  if (lastCol) {
+    sh.getRange(1, 1, 1, lastCol).getValues()[0].forEach(function (h) { var v = String(h == null ? '' : h).trim(); if (v) have[v] = true; });
+  }
+  var missing = [];
+  specs.forEach(function (h) { if (!have[h]) { missing.push(h); have[h] = true; } });
+  if (!missing.length) return;
+  if (lastCol === 0 || sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, specs.length).setValues([specs]);
+    var h0 = sh.getRange(1, 1, 1, specs.length);
+    h0.setFontWeight('bold'); h0.setBackground('#F6E7C8'); h0.setFontColor('#5A2A1A');
+    try { sh.setFrozenRows(1); } catch (ef0) {}
+    return;
+  }
+  var start = lastCol + 1;
+  sh.getRange(1, start, 1, missing.length).setValues([missing]);
+  var hr = sh.getRange(1, start, 1, missing.length);
+  try { hr.setFontWeight('bold'); hr.setBackground('#F6E7C8'); hr.setFontColor('#5A2A1A'); } catch (ef1) {}
+}
+
 function headerColumns_(sh, name) {
   var def = DEFAULT_HEADERS[name] || [];
   var width = Math.max(sh.getLastColumn(), 1);
@@ -1046,6 +1380,17 @@ function readNeisStudents_(ss) {
   out.sort(function (a, b) {
     return (Number(a.grade) - Number(b.grade)) || ((Number(a.num) || 999) - (Number(b.num) || 999)) || String(a.name).localeCompare(String(b.name));
   });
+  /* v2.4: '단원별 기록' 시트에서 학생별 1·2학기 정답률 · 단원별 정답률 요약 · 취약 단원을 붙여요 */
+  var unitMap = null;
+  try { unitMap = unitStatsByStudent_(ss); } catch (eUnit) { unitMap = null; }
+  out.forEach(function (st) {
+    var urows = studentUnitRows_(unitMap, st.num, st.name);
+    st.unitRows = urows;
+    var sem = unitSemesterPct_(urows);
+    st.sem1 = sem[1]; st.sem2 = sem[2];
+    st.unitSummary = unitSummaryText_(urows);
+    st.weakUnits = weakUnitsText_(urows);
+  });
   return out;
 }
 
@@ -1079,6 +1424,9 @@ function neisStrongAreas_(st) {
   if (st.graduated >= 1) out.push('오답 졸업 ' + st.graduated + '개');
   if (st.practice >= 3) out.push('연습하기 ' + st.practice + '건');
   if (st.stampCount >= 3) out.push('도장 ' + st.stampCount + '개');
+  /* v2.4: 학기 정답률이 높으면 강점으로 */
+  if (st.sem1 != null && st.sem1 >= 80) out.push('1학기 정답률 ' + st.sem1 + '%');
+  if (st.sem2 != null && st.sem2 >= 80) out.push('2학기 정답률 ' + st.sem2 + '%');
   return out;
 }
 
@@ -1104,6 +1452,10 @@ function neisWeakAreas_(st) {
   if (st.learned < 3) {
     out.push({ short: '단어장 배우기', detail: '단어장 배우기 부족 (' + st.learned + '쌍 / 목표 3쌍)' });
   }
+  /* ⑤ v2.4: 취약 단원 (2022 개정 국어 단원 평균 정답률 60% 미만) */
+  if (st.weakUnits) {
+    out.push({ short: '취약 단원 보완', detail: '취약 단원 (' + st.weakUnits + ')' });
+  }
   return out;
 }
 
@@ -1116,6 +1468,7 @@ function neisPrescription_(weak) {
     else if (w.short === '쓰기 문제 연습') tips.push('🎯 퀴즈 → ✍️ 쓰기 문제를 5문항씩 풀고, 초성 힌트 대신 직접 써 보게 하세요.');
     else if (w.short === '연습하기 문장 연습') tips.push('✍️ 연습하기에서 그날 배운 낱말로 “문장 따라 쓰기 → 문장 만들기”를 1개씩 해 보세요.');
     else if (w.short === '단어장 배우기') tips.push('📚 단어장에서 내 학년 낱말을 매일 3쌍씩 “공부했어요”로 표시하게 하세요.');
+    else if (w.short === '취약 단원 보완') tips.push('📅 퀴즈 → 학기·단원에서 그 단원만 골라 5문항씩 다시 풀고, ✍️ 연습하기로 문장까지 써 보게 하세요.');
   });
   return tips.join(' ');
 }
@@ -1132,7 +1485,7 @@ function neisSubjectParticle_(text) {
 /* NEIS 평가 초안 — 실제 수치·획득 도장·부족한 영역을 반영한 평어체 2문장 (~함. / ~보임. / ~기대됨.) */
 function neisDraft_(st, weak) {
   var hasAny = (st.points || st.learned || st.quiz || st.write || st.practice || st.stampCount);
-  if (!hasAny) {
+  if (!hasAny && st.sem1 == null && st.sem2 == null) {
     return '우리말 맞춤법 학습을 시작하는 단계로 아직 학습 기록이 충분하지 않음. 단어장에서 낱말을 익히고 연습하기 문장 연습을 시작하면 바른 맞춤법 실력이 자랄 것으로 기대됨.';
   }
   var s1 = '단어장에서 맞춤법 ' + st.learned + '쌍을 배우고 빈칸 퀴즈 ' + st.quiz + '개·쓰기 문제 ' + st.write + '개를 맞혀 총점 ' + st.points + '점을 얻었으며, ';
@@ -1142,18 +1495,23 @@ function neisDraft_(st, weak) {
   } else {
     s1 += '아직 획득한 도장은 없으나 배운 내용을 차근차근 쌓아 가고 있음.';
   }
+  /* v2.4: 학기별 정답률 (단원별 기록이 있을 때) */
+  var semParts = [];
+  if (st.sem1 != null) semParts.push('1학기 ' + st.sem1 + '%');
+  if (st.sem2 != null) semParts.push('2학기 ' + st.sem2 + '%');
+  var semLead = semParts.length ? ('학기별 정답률은 ' + semParts.join(', ') + '이며, ') : '';
   var s2;
   if (weak && weak.length) {
     var names = weak.slice(0, 2).map(function (w) { return w.short; }).join(', ');
     var more = weak.length > 2 ? ' 등' : '';
-    s2 = names + more + neisSubjectParticle_(names) + ' 조금 더 필요해 보이며, 꾸준히 이어 가면 맞춤법 실력이 한층 탄탄해질 것으로 기대됨.';
+    s2 = semLead + names + more + neisSubjectParticle_(names) + ' 조금 더 필요해 보이며, 꾸준히 이어 가면 맞춤법 실력이 한층 탄탄해질 것으로 기대됨.';
     if (st.practice > 0) s2 = '연습하기에서 문장 ' + st.practice + '건을 연습했고, ' + s2;
   } else {
-    s2 = '배운 낱말을 고루 익히고 있어, 바른 우리말을 문장으로 자신 있게 표현할 것으로 기대됨.';
+    s2 = (semLead ? semLead : '') + '배운 낱말을 고루 익히고 있어, 바른 우리말을 문장으로 자신 있게 표현할 것으로 기대됨.';
   }
+  if (st.weakUnits) s2 += ' 취약 단원(' + st.weakUnits + ')의 낱말을 다시 익히면 좋겠음.';
   return s1 + ' ' + s2;
 }
-
 /* 학생 1명의 NEIS 평가표 한 줄을 만들어요. */
 function neisProfileOf_(st) {
   var strong = neisStrongAreas_(st);
@@ -1163,7 +1521,9 @@ function neisProfileOf_(st) {
     weak: weak.length ? weak.map(function (w) { return w.detail; }).join(', ') : '부족한 영역 없음 (모든 영역 고루 잘함)',
     draft: neisDraft_(st, weak),
     prescribe: neisPrescription_(weak),
-    weakShort: weak.map(function (w) { return w.short; }).join(', ')
+    weakShort: weak.map(function (w) { return w.short; }).join(', '),
+    sem1: st.sem1, sem2: st.sem2,
+    unitSummary: st.unitSummary || '', weakUnits: st.weakUnits || ''
   };
 }
 
@@ -1181,14 +1541,15 @@ function setupNeisSheet() {
   var rows = [headers];
   students.forEach(function (st) {
     var p = neisProfileOf_(st);
-    rows.push([st.num, st.name, st.grade, st.classNum, st.points, st.learned, st.quiz, st.write, st.practice, st.wrong, st.graduated, st.stampCount, p.strong, p.weak, p.draft]);
+    rows.push([st.num, st.name, st.grade, st.classNum, st.points, st.learned, st.quiz, st.write, st.practice, st.wrong, st.graduated, st.stampCount, p.strong, p.weak, p.draft,
+      st.sem1 == null ? '' : st.sem1, st.sem2 == null ? '' : st.sem2, p.unitSummary || '', p.weakUnits || '']);
   });
   sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
 
   var head = sh.getRange(1, 1, 1, headers.length);
   head.setBackground(PALETTE.deep).setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(10).setHorizontalAlignment('center').setVerticalAlignment('middle');
   try { sh.setFrozenRows(1); } catch (e2) {}
-  var widths = [60, 90, 60, 60, 70, 80, 70, 70, 90, 70, 70, 70, 220, 280, 420];
+  var widths = [60, 90, 60, 60, 70, 80, 70, 70, 90, 70, 70, 70, 220, 280, 420, 90, 90, 360, 260];
   widths.forEach(function (w, i) { try { sh.setColumnWidth(i + 1, w); } catch (ew) {} });
   if (students.length) {
     sh.getRange(2, 1, students.length, headers.length).setVerticalAlignment('top').setWrap(true);
@@ -1196,8 +1557,13 @@ function setupNeisSheet() {
     sh.getRange(2, 14, students.length, 1).setFontColor('#962A1E');
     sh.getRange(2, 15, students.length, 1).setFontWeight('bold').setFontColor(PALETTE.deep);
     sh.getRange(2, 13, students.length, 1).setFontColor('#1E7A46');
+    /* v2.4: P~S열 — 학기 정답률 · 단원별 정답률 · 취약 단원 */
+    sh.getRange(2, 16, students.length, 2).setNumberFormat('0.#').setFontWeight('bold').setFontColor(PALETTE.navy).setHorizontalAlignment('center');
+    sh.getRange(2, 18, students.length, 2).setWrap(true).setVerticalAlignment('top');
+    sh.getRange(2, 19, students.length, 1).setFontColor('#962A1E');
   }
   sh.getRange(1, 15, 1, 1).setNote('나이스(NEIS) 평가 입력란에 그대로 붙여넣을 수 있는 평어체 초안이에요. 학생에게 맞게 다듬어 쓰세요.');
+  try { sh.getRange(1, 16, 1, 4).setNote('2022 개정 국어 학기·단원별 정답률은 「' + UNIT_SHEET + '」 탭에서 자동으로 계산돼요.'); } catch (eNote2) {}
   return { sheet: NEIS_SHEET, rows: students.length, students: students };
 }
 
@@ -1229,11 +1595,12 @@ function setupStudentDashboard() {
     16: 22, 17: 22, 18: 22, 19: 22, 20: 22, 21: 22, 22: 14,
     23: 32, 24: 26, 25: 30, 26: 30, 27: 50, 28: 12,
     29: 26, 30: 24, 31: 26, 32: 26, 33: 26, 34: 26, 35: 26, 36: 12,
-    37: 26, 38: 32, 39: 32, 40: 32, 41: 24
+    37: 26, 38: 32, 39: 32, 40: 32, 41: 24,
+    42: 8, 43: 28, 44: 24, 45: 24, 46: 8, 47: 26, 48: 30, 49: 30, 50: 22
   };
   Object.keys(heights).forEach(function (k) { try { sh.setRowHeight(Number(k), heights[k]); } catch (eh) {} });
 
-  sh.getRange(1, 1, 46, COLS).setBackground(PALETTE.bg).setFontColor(PALETTE.ink);
+  sh.getRange(1, 1, 52, COLS).setBackground(PALETTE.bg).setFontColor(PALETTE.ink);
 
   /* 제목 */
   sh.getRange(1, 1, 1, COLS).merge().setValue('👑 학생별 진단 리포트 — 우리 반 맞춤법 학습 진단')
@@ -1255,8 +1622,8 @@ function setupStudentDashboard() {
   var HELP_COL = 12; /* L */
   var NMAX = Math.max(students.length, 20);
   var helpStart = 4;
-  sh.getRange(1, HELP_COL, 1, 14).setValue('🧰 도우미 표 (자동 계산 — 지우거나 고치지 마세요)').setFontColor(PALETTE.sub).setFontSize(9).setFontWeight('bold');
-  var helpHead = ['선택키(번호 이름)', '총점', '배우기', '빈칸', '쓰기', '연습건수', '오답', '졸업', '도장', '오답졸업률', '잘하는 영역', '부족한 영역', 'NEIS 초안', '처방 한마디'];
+  sh.getRange(1, HELP_COL, 1, 18).setValue('🧰 도우미 표 (자동 계산 — 지우거나 고치지 마세요)').setFontColor(PALETTE.sub).setFontSize(9).setFontWeight('bold');
+  var helpHead = ['선택키(번호 이름)', '총점', '배우기', '빈칸', '쓰기', '연습건수', '오답', '졸업', '도장', '오답졸업률', '잘하는 영역', '부족한 영역', 'NEIS 초안', '처방 한마디', '1학기 정답률', '2학기 정답률', '단원별 정답률 요약', '취약 단원'];
   sh.getRange(3, HELP_COL, 1, helpHead.length).setValues([helpHead]).setBackground(PALETTE.soft).setFontColor(PALETTE.deep).setFontWeight('bold').setFontSize(9);
 
   /* 선택 위치(도우미 J2) · 선택한 학생 이름(도우미 J4) */
@@ -1289,10 +1656,14 @@ function setupStudentDashboard() {
       '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$M$' + nr + ')',
       '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$N$' + nr + ')',
       '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$O$' + nr + ')',
-      p.prescribe || ''
+      p.prescribe || '',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$P$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$Q$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$R$' + nr + ')',
+      '=IF($L' + hr + '="","",\'' + NEIS_SHEET + '\'!$S$' + nr + ')'
     ]);
   }
-  sh.getRange(helpStart, HELP_COL, NMAX, 14).setValues(helpRows).setFontSize(8).setFontColor(PALETTE.sub).setVerticalAlignment('top');
+  sh.getRange(helpStart, HELP_COL, NMAX, 18).setValues(helpRows).setFontSize(8).setFontColor(PALETTE.sub).setVerticalAlignment('top');
   sh.getRange(helpStart, HELP_COL + 13, NMAX, 1).setWrap(true);
 
   /* B2 데이터 확인(드롭다운) — 도우미 L열(선택키) */
@@ -1397,13 +1768,33 @@ function setupStudentDashboard() {
     .setWrap(true).setVerticalAlignment('middle').setHorizontalAlignment('left');
   try { neisBox.setBorder(true, true, true, true, false, false, '#1E7A46', BS.SOLID_MEDIUM || BS.SOLID || null); } catch (eb3) {}
   sh.getRange(41, 1, 1, COLS).merge()
-    .setValue('※ NEIS(나이스) 과목별 세부능력 및 특기사항·행동특성 입력란에 붙여넣은 뒤, 학생에게 맞게 다듬어 주세요. 수치는 학생현황·연습기록에서 자동으로 계산돼요.')
+    .setValue('※ NEIS(나이스) 과목별 세부능력 및 특기사항·행동특성 입력란에 붙여넣은 뒤, 학생에게 맞게 다듬어 주세요. 수치는 학생현황·연습기록·단원별 기록에서 자동으로 계산돼요.')
+    .setFontSize(9).setFontColor(PALETTE.sub).setVerticalAlignment('middle');
+
+  /* v2.4: 📈 학기별 · 단원별 정답률 (선택 학생) */
+  var dispIdx = function (colLetter) {
+    var ref = 'IFERROR(INDEX($' + colLetter + '$' + helpStart + ':$' + colLetter + '$' + (helpStart + NMAX - 1) + ',$J$2),"")';
+    return '=IF($J$2=0,"—",IF(' + ref + '="","—",' + ref + '))';
+  };
+  sh.getRange(43, 1, 1, COLS).merge().setValue('📈 학기별 · 단원별 정답률 (선택 학생 · 2022 개정 국어)')
+    .setBackground(PALETTE.navy).setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(10).setVerticalAlignment('middle');
+  sh.getRange(44, 1, 1, 2).merge().setValue('1학기 정답률(%)').setBackground(PALETTE.soft).setFontColor(PALETTE.deep).setFontWeight('bold').setFontSize(9).setVerticalAlignment('middle');
+  sh.getRange(44, 3, 1, 2).merge().setFormula(dispIdx('Z')).setBackground(PALETTE.card).setFontWeight('bold').setFontColor(PALETTE.navy).setHorizontalAlignment('center').setVerticalAlignment('middle').setNumberFormat('0.#');
+  sh.getRange(45, 1, 1, 2).merge().setValue('2학기 정답률(%)').setBackground(PALETTE.soft).setFontColor(PALETTE.deep).setFontWeight('bold').setFontSize(9).setVerticalAlignment('middle');
+  sh.getRange(45, 3, 1, 2).merge().setFormula(dispIdx('AA')).setBackground(PALETTE.card).setFontWeight('bold').setFontColor(PALETTE.navy).setHorizontalAlignment('center').setVerticalAlignment('middle').setNumberFormat('0.#');
+  sh.getRange(44, 5, 2, 1).merge().setValue('🔥 취약 단원').setBackground('#962A1E').setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(9).setHorizontalAlignment('center').setVerticalAlignment('middle');
+  sh.getRange(44, 6, 2, 3).merge().setFormula(dispIdx('AC')).setBackground('#FBEAE5').setFontColor('#5A1E12').setFontWeight('bold').setFontSize(10).setWrap(true).setVerticalAlignment('middle').setHorizontalAlignment('left');
+  sh.getRange(47, 1, 1, COLS).merge().setValue('📚 단원별 정답률 요약 (학기·단원별 정답/총문항과 정답률)')
+    .setBackground('#1E7A46').setFontColor('#FFFFFF').setFontWeight('bold').setFontSize(10).setVerticalAlignment('middle');
+  sh.getRange(48, 1, 2, COLS).merge().setFormula(dispIdx('AB')).setBackground(PALETTE.card).setFontColor(PALETTE.ink).setFontSize(10).setWrap(true).setVerticalAlignment('middle').setHorizontalAlignment('left');
+  sh.getRange(50, 1, 1, COLS).merge()
+    .setValue('※ 학기·단원 정답률은 「' + UNIT_SHEET + '」 탭(학생×단원 누적)에서 자동 계산돼요. 기록을 시트에 저장한 뒤 [👑 우리말 맞춤법] → [📊 우리반 대시보드 만들기 / 갱신]을 누르면 최신으로 바뀌어요.')
     .setFontSize(9).setFontColor(PALETTE.sub).setVerticalAlignment('middle');
 
   /* 열 너비 + 도우미 표(I~Y) 줄바꿈 차단 및 숨김 처리(리포트 행이 거대해지는 문제 방지) */
   try { sh.setColumnWidth(9, 86); sh.setColumnWidth(10, 96); sh.setColumnWidth(11, 70); } catch (ew2) {}
-  for (var hc = 12; hc <= 25; hc++) { try { sh.setColumnWidth(hc, 86); } catch (ew3) {} }
-  var helperRng = sh.getRange(1, 9, Math.max(46, helpStart + NMAX), 17);
+  for (var hc = 12; hc <= 29; hc++) { try { sh.setColumnWidth(hc, 86); } catch (ew3) {} }
+  var helperRng = sh.getRange(1, 9, Math.max(52, helpStart + NMAX), 21);
   helperRng.setFontColor(PALETTE.sub).setFontSize(8);
   try {
     if (SpreadsheetApp.WrapStrategy && SpreadsheetApp.WrapStrategy.CLIP) {
@@ -1412,9 +1803,16 @@ function setupStudentDashboard() {
       helperRng.setWrap(false);
     }
   } catch (ewrap) {}
-  try { if (typeof sh.hideColumns === 'function') sh.hideColumns(9, 17); } catch (ehide) {}
+  try { if (typeof sh.hideColumns === 'function') sh.hideColumns(9, 21); } catch (ehide) {}
   /* 숨김·CLIP 이후에도 행 높이를 한 번 더 고정 */
   Object.keys(heights).forEach(function (k) { try { sh.setRowHeight(Number(k), heights[k]); } catch (eh2) {} });
+  /* v2.4: 새로 붙인 도우미 Z~AC열은 줄바꿈을 잘라(CLIP) 두고 행 높이를 다시 고정 */
+  try {
+    var extraHelp = sh.getRange(1, 26, Math.max(52, helpStart + NMAX), 4);
+    if (SpreadsheetApp.WrapStrategy && SpreadsheetApp.WrapStrategy.CLIP) extraHelp.setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
+    else extraHelp.setWrap(false);
+  } catch (ewrap2) {}
+  Object.keys(heights).forEach(function (k) { try { sh.setRowHeight(Number(k), heights[k]); } catch (eh3) {} });
 
   return { sheet: REPORT_SHEET, students: students.length };
 }
@@ -1430,7 +1828,9 @@ function setupNeis() {
   ensureSheets_(ss);
   var a = setupNeisSheet();
   var b = setupStudentDashboard();
-  return '📝 학생별 NEIS 평가표(' + a.rows + '명) · 학생별 진단 리포트 를 만들었어요 — 시트 메뉴 [👑 우리말 맞춤법]에서 다시 갱신할 수 있어요.';
+  var c = null;
+  try { c = buildUnitStatus_(ss); } catch (eu) {}
+  return '📝 학생별 NEIS 평가표(' + a.rows + '명) · 학생별 진단 리포트' + (c ? ' · 단원별 현황(' + c.rows + '단원)' : '') + ' 를 만들었어요 — 시트 메뉴 [👑 우리말 맞춤법]에서 다시 갱신할 수 있어요.';
 }
 
 
