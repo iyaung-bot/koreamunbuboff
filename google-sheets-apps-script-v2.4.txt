@@ -56,6 +56,7 @@
  *        · 1~41행 높이와 열 너비를 모두 지정해 리포트가 한눈에 들어와요.
  *        · 기능은 v2.1과 그대로 호환돼요(같은 웹 앱 URL·같은 요청 형식).
  *
+ *   [v2.4패치] 🎲 우리말 마블 반영 — saveRound 의 round.kind='marble' 이면 _기록_YYYY-MM 유형을 '마블'로 남겨요
  *   [v2.3] 🔴 실시간 우리반 같이 풀기 반영
  *        · saveRound 의 round.kind 가 'live'(실시간 같이 풀기 방)이면
  *          '_기록_YYYY-MM' 누적 행의 유형을 '실시간'으로 남겨요. (총점 = 그 방에서 맞힌 문항 수)
@@ -609,8 +610,8 @@ function monthRowsFromRound_(spec, savedAt, roundKind) {
     return v == null ? '' : v;
   }
   var when = kstFormat_(savedAt || new Date(), 'yyyy-MM-dd HH:mm:ss');
-  /* v2.3: 실시간 같이 풀기 방(round.kind === 'live')은 유형을 '실시간'으로 구분해요 */
-  var logType = (String(roundKind || '').trim() === 'live') ? '실시간' : '시험';
+  /* v2.3: 실시간 같이 풀기 방(round.kind === 'live')은 유형을 '실시간'으로 구분해요 · v2.4 패치: 우리말 마블(round.kind === 'marble')은 유형을 '마블'로 구분해요 */
+  var logType = (String(roundKind || '').trim() === 'live') ? '실시간' : (String(roundKind || '').trim() === 'marble' ? '마블' : '시험');
   var out = [];
   rows.forEach(function (r) {
     if (!Array.isArray(r)) return;
