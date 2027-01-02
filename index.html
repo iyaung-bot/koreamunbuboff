@@ -22069,7 +22069,7 @@ var MarbleApp = (function () {
   function newS() {
     return { active: false, code: '', nonce: '', broker: 'shiftr', phase: 'idle', joinSeq: 0, meKey: '', me: null,
       client: null, conn: 'idle', lobbyTopic: '', findTopic: '', groupTopic: '', group: null, hostKey: '', members: [], myJoins: 0,
-      lastHostAt: 0, seq: 0, epoch: 1, hereAt: {}, actIdx: 0, actSeen: {}, joinTimer: null, hereTimer: null, hbTimer: null, snapTimer: null, watchTimer: null,
+      lastHostAt: 0, seq: 0, maxSeq: 0, connAt: 0, awaitHost: false, epoch: 1, hereAt: {}, actIdx: 0, actSeen: {}, joinTimer: null, hereTimer: null, hbTimer: null, snapTimer: null, watchTimer: null,
       takeover: null, pauseAt: 0, err: '', startedAt: 0, pendingActs: [], roster: [], rev: 0, reconnectTries: 0 };
   }
   function studentLobbyActive() { return !!(S && S.active && (S.phase === 'finding' || S.phase === 'lobby' || S.phase === 'assigned' || (S.phase === 'playing' && !M.state))); }
@@ -22143,6 +22143,7 @@ var MarbleApp = (function () {
   function subscribeLobbyAndJoin() {
     if (!S || !S.client) return;
     S.lobbyTopic = tLobby(S.code, S.nonce);
+    S.connAt = Date.now();
     S.client.subscribe(S.lobbyTopic);
     S.phase = 'lobby';
     sendJoin(); 
@@ -22214,7 +22215,7 @@ var MarbleApp = (function () {
     if (msg.k === 'hb') {
       window.__mbNetStats.hbRx++;
       if (M.role === 'host' && msg.key && msg.key !== S.meKey && (msg.epoch || 1) > (S.epoch || 1)) { stepDown(msg.epoch, msg.key, null); return; }
-      if (!S.hostKey || msg.key === S.hostKey || msg.from === 'h') { S.hostKey = msg.key || S.hostKey; S.lastHostAt = Date.now(); S.epoch = Math.max(S.epoch, msg.epoch || 1); S.seq = Math.max(S.seq, msg.seq || 0); }
+      if (!S.hostKey || msg.key === S.hostKey || msg.from === 'h') { S.awaitHost = false; S.hostKey = msg.key || S.hostKey; S.lastHostAt = Date.now(); S.epoch = Math.max(S.epoch, msg.epoch || 1); S.seq = Math.max(S.seq, msg.seq || 0); S.maxSeq = Math.max(S.maxSeq || 0, msg.seq || 0); if (msg.key && msg.key !== S.meKey) S.takeover = null; }
       return;
     }
     if (msg.k === 'here') { window.__mbNetStats.hereRx++; S.hereAt[msg.key] = Date.now(); return; }
@@ -22222,7 +22223,8 @@ var MarbleApp = (function () {
       if (msg.to && msg.to !== S.meKey) return;
       if (M.role === 'host' && msg.key && msg.key !== S.meKey && (msg.epoch || 1) > (S.epoch || 1)) stepDown(msg.epoch, msg.key, null);
       if ((msg.epoch || 1) < S.epoch) return;
-      window.__mbNetStats.snapRx++;
+      window.__mbNetStats.snapRx++; S.awaitHost = false;
+      S.maxSeq = Math.max(S.maxSeq || 0, msg.seq || (msg.state && msg.state.seq) || 0);
       adoptState(msg.state, msg.seq || msg.state.seq || 0, msg.epoch || 1, msg.hostKey || S.hostKey);
       S.lastHostAt = Date.now();
       return;
@@ -22232,6 +22234,8 @@ var MarbleApp = (function () {
       if (M.role === 'host' && msg.key && msg.key !== S.meKey && (msg.epoch || 1) > (S.epoch || 1)) { stepDown(msg.epoch, msg.key, null); return; }
       if ((msg.epoch || 1) < S.epoch) return;
       var seq = msg.seq || 0;
+      S.awaitHost = false;
+      S.maxSeq = Math.max(S.maxSeq || 0, seq);
       window.__mbNetStats.evRx++;
       if (seq && S.seq && seq > S.seq + 1 && !S.resyncAt) { requestResync(); }
       if (msg.st) adoptState(msg.st, seq, msg.epoch || 1, msg.hostKey || S.hostKey);
@@ -22241,7 +22245,7 @@ var MarbleApp = (function () {
     if (msg.k === 'takeover' && msg.snap) {
       if ((msg.epoch || 1) >= S.epoch) {
         if (M.role === 'host' && msg.key !== S.meKey) stepDown(msg.epoch, msg.key, null);
-        S.epoch = msg.epoch; S.hostKey = msg.key; S.lastHostAt = Date.now(); S.takeover = null;
+        S.epoch = msg.epoch; S.hostKey = msg.key; S.lastHostAt = Date.now(); S.takeover = null; S.awaitHost = false;
         adoptState(msg.snap, msg.snap.seq || 0, msg.epoch, msg.key);
         if (msg.key === S.meKey) promoteToHost();
       } else if (msg.key === S.meKey) { /* 내 제안이 밀림 */ S.takeover = null; }
@@ -22299,8 +22303,8 @@ var MarbleApp = (function () {
     S.startedFor = msg.startedAt;
     var g = msg.group || S.group;
     if (S.groupTopic !== g.topic) { S.groupTopic = g.topic; try { S.client.subscribe(S.groupTopic); } catch (e) {} }
-    S.group = g; S.hostKey = g.host; S.members = (g.members || []).map(function (m) { return m.key; }); S.epoch = 1; S.seq = 0;
-    S.lastHostAt = Date.now();
+    S.group = g; S.hostKey = g.host; S.members = (g.members || []).map(function (m) { return m.key; }); S.epoch = 1; S.seq = 0; S.maxSeq = 0; S.connAt = Date.now();
+    S.lastHostAt = Date.now(); S.awaitHost = true;
     var settings = msg.settings || {};
     if (g.host === S.meKey) {
       /* 호스트: 게임 상태를 만들어 시작 */
@@ -22401,27 +22405,30 @@ var MarbleApp = (function () {
   }
   function studentWatch() {
     if (!S || !S.active || !S.groupTopic || S.phase !== 'playing') return;
-    var state = M.state;
+    var state = M.state; if (!state) return;
     /* 내 차례인데 오래 대답이 없으면? (호스트가 자동 처리) */
     if (M.role === 'host') return;
     var now = Date.now();
     if (!S.lastHostAt || now - S.lastHostAt < takeoverMs()) return;
     if (state && state.paused) return;
+    /* 재연결 직후 아직 호스트 신호를 못 받았거나, 내 상태가 최신 seq보다 뒤처져 있으면 승계 후보에서 빠져요(낡은 상태로 승계 방지) */
+    if (S.awaitHost || (S.connAt || 0) > (S.lastHostAt || 0)) return;
+    if ((state ? (state.seq || 0) : 0) < (S.maxSeq || 0)) return;
     /* 후보: 살아있는(here 6초 이내) 조원 중 joinSeq 최소 = members 배열 앞쪽 */
     var alive = (S.members || []).filter(function (k) { return k === S.meKey || (S.hereAt[k] && now - S.hereAt[k] < 6000); });
     var ordered = (S.members || []).filter(function (k) { return alive.indexOf(k) !== -1; });
     var cand = ordered[0];
     if (cand !== S.meKey) return;
-    if (S.takeover && now - S.takeover.at < graceMs() + 400) return;
-    S.epoch = (S.epoch || 1) + 1;
-    var snap = M.state ? JSON.parse(JSON.stringify(M.state)) : null;
-    if (snap) snap.epoch = S.epoch;
+    if (S.takeover && now - S.takeover.at < Math.max(3000, takeoverMs())) return;
+    var propEpoch = (S.epoch || 1) + 1;
+    var snap = JSON.parse(JSON.stringify(M.state));
+    snap.epoch = propEpoch;
     window.__mbNetStats.takeovers++;
-    S.takeover = { at: now, epoch: S.epoch };
-    S.client.publish(S.groupTopic, { k: 'takeover', from: 'h', key: S.meKey, epoch: S.epoch, snap: snap, ts: now });
+    S.takeover = { at: now, epoch: propEpoch };
+    S.client.publish(S.groupTopic, { k: 'takeover', from: 'h', key: S.meKey, epoch: propEpoch, snap: snap, ts: now });
     setTimeout(function () {
-      if (!S || !S.takeover || S.takeover.epoch !== S.epoch) return;
-      if (S.hostKey === S.meKey && M.role !== 'host') { S.lastHostAt = Date.now(); promoteToHost(); }
+      if (!S || !S.takeover || S.takeover.epoch !== propEpoch) return;
+      if (S.hostKey === S.meKey && M.role !== 'host') { S.epoch = propEpoch; S.lastHostAt = Date.now(); promoteToHost(); }
     }, graceMs());
   }
   function sendStudentAct(act) {
@@ -22449,6 +22456,7 @@ var MarbleApp = (function () {
       mqttConnect(S.broker, 2400).then(function (res) {
         if (!res || !S || !S.active) { scheduleStudentReconnect(); return; }
         S.client = res.client; S.broker = res.broker; S.conn = 'ready'; window.__mbNetStats.reconnects++;
+        S.lastHostAt = Date.now(); S.takeover = null; S.resyncAt = 0; S.connAt = Date.now(); S.awaitHost = true;
         S.client.onmessage = function (topic, payload) { studentOnMsg(topic, payload); };
         S.client.onclose = function () { if (S && S.active) { S.conn = 'lost'; scheduleStudentReconnect(); } };
         if (S.groupTopic) { S.client.subscribe(S.groupTopic); requestResync(); }
