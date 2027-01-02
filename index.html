@@ -2168,8 +2168,130 @@ body{
 }
 
 
+/* ═════════════ v10.12-off: 🌱 성장형 함께 풀기 (1문항씩 제한시간 · 비경쟁 공개 화면 · 우리 반 집계 · 다시 도전 성장 루프) ═════════════ */
+.lg-wrap{max-width:1180px}
+.lg-stage{display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(247,216,140,.22);border-radius:22px;padding:16px 14px;text-align:center;min-width:0}
+.lg-step{font-size:14px;font-weight:900;color:#D9B86C;letter-spacing:.02em}
+.lg-step b{font-family:var(--ff-title);font-weight:400;font-size:26px;color:#F7D88C;line-height:1}
+.lg-timer{font-family:var(--ff-title);font-weight:400;font-size:clamp(30px,5vw,52px);color:#F7D88C;line-height:1}
+.lg-timer.warn{color:#FF9B85}
+.lg-sentence{font-size:clamp(19px,2.6vw,30px);font-weight:800;color:#FFF7E6;line-height:1.55;word-break:keep-all;max-width:960px}
+.lg-sentence .q-blank{display:inline-block;min-width:2.2em;border-bottom:3px solid #F7D88C;color:#F7D88C;padding:0 .25em}
+.lg-sentence .q-blank.filled{border-bottom-color:#8FE0B0;color:#B7F0CF}
+.lg-opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:960px}
+.lg-opt{font-size:clamp(15px,1.9vw,21px);font-weight:800;color:#F8F0DF;background:rgba(255,255,255,.08);border:1px solid rgba(247,216,140,.28);border-radius:14px;padding:7px 15px}
+.lg-opt b{color:#F7D88C;margin-right:2px}
+.lg-submit{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:560px}
+.lg-sub-n{font-size:clamp(18px,2.4vw,26px);font-weight:900;color:#F8F0DF}
+.lg-sub-n b{font-family:var(--ff-title);font-weight:400;font-size:clamp(28px,4vw,44px);color:#F7D88C;line-height:1}
+.lg-sub-bar{width:100%;height:14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.lg-sub-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3E8E62,#8FE0B0);transition:width .35s ease}
+.lg-class-ans{font-size:clamp(22px,3.4vw,38px);font-weight:900;color:#FFF7E6;line-height:1.3;word-break:keep-all}
+.lg-class-ans b{font-family:var(--ff-title);font-weight:400;font-size:clamp(34px,5.4vw,60px);color:#8FE0B0;line-height:1}
+.lg-class-ans span{font-size:.62em;color:#D9B86C}
+.lg-answer-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center}
+.lg-ans-label{font-size:12px;font-weight:900;color:#231507;background:#F7D88C;border-radius:999px;padding:2px 9px}
+.lg-ans-word{font-family:var(--ff-title);font-weight:400;font-size:clamp(26px,4vw,42px);color:#F7D88C;line-height:1.1}
+.lg-answer-row s{font-size:clamp(15px,2vw,20px);color:#B8AB96;font-weight:700}
+.lg-expl{font-size:clamp(15px,1.9vw,21px);font-weight:700;color:#F4E9D2;line-height:1.65;max-width:920px;word-break:keep-all}
+.lg-tip{font-size:clamp(13px,1.6vw,17px);font-weight:800;color:#D9B86C;line-height:1.55}
+.lg-wrongtop{font-size:13px;font-weight:800;color:#CFC3AE;background:rgba(255,255,255,.06);border-radius:999px;padding:4px 12px}
+.lg-auto{font-size:13px;font-weight:800;color:#8FE0B0}
+.lg-final-title{font-family:var(--ff-title);font-weight:400;font-size:clamp(24px,3.6vw,38px);color:#FFF7E6;line-height:1.3}
+.lg-final-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.lg-final-cell{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(247,216,140,.25);border-radius:20px;padding:16px 10px;min-width:0}
+.lg-final-cell small{font-size:12.5px;font-weight:900;color:#D9B86C;letter-spacing:.02em}
+.lg-final-cell b{font-family:var(--ff-title);font-weight:400;font-size:clamp(30px,4.6vw,52px);color:#F7D88C;line-height:1.1}
+.lg-final-cell b span{font-size:.55em;color:#CFC3AE}
+.lg-final-cell.badge b{font-size:clamp(20px,2.8vw,30px);color:#8FE0B0;display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap}
+.lg-final-cell em{font-style:normal;font-size:13px;font-weight:800;color:#F4E9D2;line-height:1.5}
+.lg-final-sub{font-size:14px;font-weight:800;color:#CFC3AE}
+.lg-lobby-note{font-size:14px;font-weight:800;color:#F4E9D2;line-height:1.6;text-align:center;word-break:keep-all}
+.lg-lobby-note b{color:#F7D88C}
+/* 교사 패널 성장형 진행 상자 */
+.lg-ctl{display:flex;flex-direction:column;gap:7px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 11px}
+.lg-ctl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--ink)}
+.lg-ctl-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--fill);border:1px solid var(--line);color:var(--quiet)}
+.lg-ctl-pill.hot{background:#FBE8E4;color:#8E2C1F;border-color:#E2A08E}
+.lg-ctl-pill.good{background:#E6F4EB;color:#16603A;border-color:#B9DEC7}
+.lg-ctl-btns{display:flex;flex-wrap:wrap;gap:7px}
+.lg-ctl-btns .btn{flex:1 1 120px}
+.lg-ctl-time{font-family:var(--ff-title);font-weight:400;font-size:22px;color:var(--burgundy);line-height:1}
+.lg-ctl-time.warn{color:#BE3A2B}
+/* 교사 패널 성장형 교사 전용 개인 현황(어두운 보드) */
+.lvg-row{display:grid;grid-template-columns:minmax(70px,1.2fr) minmax(54px,.9fr) minmax(40px,1fr) auto;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(247,216,140,.16);border-radius:12px;padding:5px 8px;min-height:34px}
+.lvg-name{font-size:13.5px;font-weight:800;color:#F8F0DF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lvg-name small{font-size:11px;color:#CFC3AE;font-weight:700}
+.lvg-cnt{font-size:12px;font-weight:800;color:#D8CBB6;text-align:right;white-space:nowrap}
+.lvg-cnt b{font-family:var(--ff-title);font-weight:400;font-size:16px;color:#F7D88C}
+.lvg-st{font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;display:inline-block;white-space:nowrap;text-align:right}
+.lvg-st.sub{background:#1E7A46;color:#EAFBF1}
+.lvg-st.wait{background:rgba(255,255,255,.12);color:#D8CBB6}
+.lvg-st.ok{background:rgba(143,224,176,.2);color:#8FE0B0}
+.lvg-st.no{background:rgba(190,58,43,.3);color:#FFD3C8}
+/* 비경쟁 행(이름·제출 여부만 · 점수·등수 없음) */
+.lvb-row.lvb-norank{grid-template-columns:minmax(70px,1.2fr) minmax(40px,1.6fr) 44px auto}
+.lvb-list.lvb-cols2 .lvb-row.lvb-norank{grid-template-columns:minmax(54px,1.2fr) minmax(24px,1fr) 30px auto}
+/* 학생 성장형 화면 */
+.lg-wait-card{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 16px;text-align:center}
+.lg-wait-ico{font-size:40px;line-height:1}
+.lg-wait-title{font-family:var(--ff-title);font-weight:400;font-size:23px;color:var(--burgundy);line-height:1.3}
+.lg-wait-sub{font-size:13.5px;font-weight:800;color:var(--quiet);line-height:1.6}
+.lg-reveal-box{display:flex;flex-direction:column;gap:7px;width:100%}
+.lg-reveal-class{font-size:15px;font-weight:900;color:#16603A;background:#E6F4EB;border:1.5px solid #B9DEC7;border-radius:14px;padding:9px 11px;text-align:center;line-height:1.5}
+.lg-reveal-class b{font-family:var(--ff-title);font-weight:400;font-size:24px;color:#0F4A2C}
+.lg-reveal-class span{font-size:.82em;color:#16603A}
+.lg-reveal-wrong{font-size:12.5px;font-weight:800;color:var(--quiet)}
+.lg-reveal-wait{font-size:13px;font-weight:800;color:var(--quiet);background:var(--fill);border:1px dashed var(--line);border-radius:12px;padding:8px 10px;text-align:center;line-height:1.5}
+.lg-submitted{display:flex;flex-direction:column;align-items:center;gap:8px;background:#FFF7EE;border:1.5px solid #E7C2B3;border-radius:18px;padding:14px 12px;text-align:center}
+.lg-submitted .lg-submitted-t{font-size:17px;font-weight:900;color:#8E2C1F}
+.lg-submitted .lg-submitted-s{font-size:13px;font-weight:800;color:#4A4239;line-height:1.55}
+.lg-submitted .lg-submitted-c{font-size:14px;font-weight:900;color:var(--teal-deep)}
+.lg-submitted .lg-submitted-c b{font-family:var(--ff-title);font-weight:400;font-size:24px;color:var(--burgundy)}
+/* 학생 결과: 성장 루프 */
+.lg-class-line{font-size:14px;font-weight:800;color:#16603A;background:#F1FAF4;border:1.5px solid #B9DEC7;border-radius:16px;padding:10px 12px;line-height:1.65;width:100%}
+.lg-class-line b{font-family:var(--ff-title);font-weight:400;font-size:20px;color:#0F4A2C}
+.lg-retry-wrap{display:flex;flex-direction:column;gap:7px;width:100%}
+.lg-retry-btn{width:100%;font-size:16px;font-weight:900;padding:14px 12px;background:#2E7D54;border-color:#1F6B45;color:#fff}
+.lg-retry-btn:hover{background:#256843}
+.lg-perfect{width:100%;font-size:16px;font-weight:900;color:#8E6A12;background:linear-gradient(180deg,#FFF9E3 0%,#FDF0C8 100%);border:1.5px solid #E6CF9F;border-radius:16px;padding:12px 10px;text-align:center;line-height:1.5}
+.lg-own-note{font-size:12px;font-weight:800;color:var(--quiet);line-height:1.5}
+.gr-card{display:flex;flex-direction:column;gap:10px;width:100%}
+.gr-gain{font-size:clamp(17px,4.4vw,21px);font-weight:900;color:#16603A;background:#E6F4EB;border:1.5px solid #B9DEC7;border-radius:16px;padding:11px 10px;line-height:1.55;text-align:center}
+.gr-gain.flat{color:#7A5208;background:#FBF0D8;border-color:#E6C56A}
+.gr-bars{display:flex;flex-direction:column;gap:7px;width:100%;background:var(--fill);border:1px solid var(--line);border-radius:16px;padding:10px 11px}
+.gr-bar-row{display:grid;grid-template-columns:64px minmax(0,1fr) 46px;align-items:center;gap:8px}
+.gr-bar-row span{font-size:12px;font-weight:900;color:var(--quiet);text-align:left}
+.gr-bar-row em{font-style:normal;font-family:var(--ff-title);font-weight:400;font-size:17px;color:var(--burgundy);text-align:right}
+.gr-bar{height:14px;border-radius:999px;background:rgba(142,44,31,.08);overflow:hidden;border:1px solid var(--line)}
+.gr-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#C8963E,#F0C367)}
+.gr-bar.now i{background:linear-gradient(90deg,#2E7D54,#8FE0B0)}
+.gr-mini-prog{width:100%;display:flex;flex-direction:column;gap:4px}
+.gr-mini-prog small{font-size:12px;font-weight:800;color:var(--quiet);text-align:left}
+.gr-mini-prog .gr-bar i{background:linear-gradient(90deg,#2E7D54,#8FE0B0)}
+.live-check{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink)}
+.live-check input{width:16px;height:16px}
+@media (max-width:520px){
+  .lg-final-grid{grid-template-columns:1fr}
+  .lg-sentence{font-size:19px}
+  .lg-opts{gap:6px}
+  .lg-opt{font-size:15px;padding:6px 11px}
+}
+@media (max-height:520px){
+  .lg-stage{padding:9px 10px;gap:6px}
+  .lg-timer{font-size:30px}
+  .lg-sentence{font-size:17px}
+  .lg-class-ans b{font-size:34px}
+  .lg-ans-word{font-size:26px}
+  .lg-expl{font-size:14px}
+  .lg-final-cell{padding:8px 6px}
+  .lg-final-cell b{font-size:30px}
+  .lg-final-cell.badge b{font-size:19px}
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    v10.11-off: 공용 '학기 · 단원' 출제 필터 (RangePicker) · 문항 관리 단원 배지
+   v10.12-off: 🌱 성장형 함께 풀기(1문항씩 제한시간 · 비경쟁 공개 화면 · 우리 반 집계 · 내가 틀린 문제 다시 도전 성장 루프)
    ═══════════════════════════════════════════════════════════════════════════ */
 .rp-box{margin-top:10px;padding:11px 12px 12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .rp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -2288,7 +2410,7 @@ body{
         <span class="rt"><b>학생 기록하기</b><small>다음에 이 기기에서 바로 로그인할 수 있어요</small></span>
       </label>
 
-      <div class="pa-foot">세종대왕의 우리말 맞춤법 v10.11-off · 배포용 · 서버 없음</div>
+      <div class="pa-foot">세종대왕의 우리말 맞춤법 v10.12-off · 배포용 · 서버 없음</div>
       <!-- 저작권 푸터 (첫 화면 맨 아래) -->
       <footer class="app-footer start-footer" role="contentinfo"><span class="app-footer-icon" aria-hidden="true"></span><span class="app-footer-text">© 2027 쫑디쌤 · 교육 목적 무료 이용 (무단 재배포·상업적 이용 금지)</span></footer>
     </div>
@@ -2898,7 +3020,7 @@ body{
                 <label class="btn ghost file-btn">⬆ JSON 백업 복원<input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
               </div>
             </div>
-            <div class="app-version">세종대왕의 우리말 맞춤법 <b>v10.11-off</b> · 배포용 · 서버 없음 · 💾 이 기기 저장 / 📗 구글 시트 연결 가능</div>
+            <div class="app-version">세종대왕의 우리말 맞춤법 <b>v10.12-off</b> · 배포용 · 서버 없음 · 💾 이 기기 저장 / 📗 구글 시트 연결 가능</div>
             <div class="card settings-card danger-zone">
               <h3>🧹 기록 초기화</h3>
               <p class="muted">‘학습 기록 초기화’는 기록·오답·통계·시험 결과만 지워요(학생 명단·설정·시험지는 남아요). ‘전체 데이터 초기화’는 모든 것을 처음 상태로 되돌려요.</p>
@@ -2939,7 +3061,7 @@ body{
 <!-- v10.3: 구글 시트 연동용 Apps Script 코드 (앱 안 [📋 Apps Script 코드 복사] 버튼이 이 내용을 복사해요) -->
 <script type="text/plain" id="gsheetAppsScriptCode" hidden>/**
  * ═══════════════════════════════════════════════════════════════════════════
- *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.4 · v10.11-off)
+ *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.4 · v10.12-off)
  * ═══════════════════════════════════════════════════════════════════════════
  *  준비 (처음 한 번만, 3단계)
  *   1) 구글 스프레드시트를 하나 만들고 → 상단 [확장 프로그램] → [Apps Script]
@@ -5029,7 +5151,7 @@ const LS = {
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
-const APP_VERSION_LABEL = 'v10.11-off';   // 배포용 · 서버 없음
+const APP_VERSION_LABEL = 'v10.12-off';   // 배포용 · 서버 없음
 /* 저작권 푸터 문구·마크업 — 모든 화면 맨 아래 한 줄 (시험·결과 전체 화면에서 사용) */
 const APP_FOOTER_TEXT = '© 2027 쫑디쌤 · 교육 목적 무료 이용 (무단 재배포·상업적 이용 금지)';
 const APP_FOOTER_HTML = '<footer class="app-footer exam-footer" role="contentinfo"><span class="app-footer-icon" aria-hidden="true"></span><span class="app-footer-text">' + APP_FOOTER_TEXT + '</span></footer>';
@@ -7842,8 +7964,9 @@ function openSession(cfg) {
     if (cfg.kind === 'class') sentSeed = 'class|' + String(cfg.code || '') + '|' + i + '|' + it.id;
     else if (cfg.kind === 'leveltest' && cfg.seed !== undefined && cfg.seed !== null) sentSeed = 'lt|' + String(cfg.seed) + '|' + i + '|' + it.id;
     /* v10.10-off: 실시간 같이 풀기 — 교사가 보낸 문제(예문 확정)를 그대로 쓰고, 보기 순서도 모두 같게(시드 고정) */
-    var sent = (cfg.kind === 'live') ? (it.sentence || '') : pickItemSentence(it, sentSeed);
-    return { item: it, mode: qm, opts: qm === 'choice' ? buildOpts(it, cfg.kind === 'class' || cfg.kind === 'live') : null, sentence: sent };
+    /* v10.12-off: 성장형 다시 도전(grow)도 그때 받은 예문·보기 순서를 그대로 써요 */
+    var sent = (cfg.kind === 'live' || cfg.kind === 'grow') ? (it.sentence || '') : pickItemSentence(it, sentSeed);
+    return { item: it, mode: qm, opts: qm === 'choice' ? buildOpts(it, cfg.kind === 'class' || cfg.kind === 'live' || cfg.kind === 'grow') : null, sentence: sent };
   });
   S = {
     kind: cfg.kind, mode: cfg.mode, qs: qs, idx: 0, correct: 0, hints: 0,
@@ -7855,7 +7978,9 @@ function openSession(cfg) {
     answered: false, given: null, lastCorrect: null, hintShown: false, hintUsedThis: false,
     writeDraft: '', curOpts: null, curMode: null, lastNote: null, finished: false, result: null, timerId: null,
     top10Full: !!cfg.top10Full, top10Source: cfg.top10Source || null,
-    perQSec: Number(cfg.perQSec) || 0, qTimerId: null, qDeadline: 0, qTimeLeft: 0, live: cfg.live || null
+    perQSec: Number(cfg.perQSec) || 0, qTimerId: null, qDeadline: 0, qTimeLeft: 0, live: cfg.live || null,
+    liveGrowth: !!cfg.liveGrowth, liveStarted: cfg.liveGrowth ? false : true, liveRevealed: false, liveReveal: null,
+    qEndsAt: 0, timedOutThis: false, growBase: cfg.growBase || null
   };
   var layer = $('#examLayer');
   layer.hidden = false;
@@ -7877,7 +8002,9 @@ function paintLiveQTimer() {
 function startLiveQTimer() {
   stopLiveQTimer();
   if (!S || S.answered || S.finished || !S.perQSec) return;
-  S.qDeadline = Date.now() + S.perQSec * 1000; S.qTimeLeft = S.perQSec;
+  var qms = S.perQSec * 1000;
+  if (S.kind === 'live' && S.liveGrowth && S.qEndsAt > 0) qms = Math.max(0, S.qEndsAt - Date.now());
+  S.qDeadline = Date.now() + qms; S.qTimeLeft = Math.max(0, Math.ceil(qms / 1000));
   paintLiveQTimer();
   S.qTimerId = setInterval(function () {
     if (!S || S.finished) { stopLiveQTimer(); return; }
@@ -7889,10 +8016,17 @@ function startLiveQTimer() {
 function liveQuestionTimeout() {
   if (!S || S.answered || S.finished) return;
   var q = S.qs[S.idx], item = q.item, qMode = q.mode || S.mode;
-  S.answered = true; S.given = ''; S.lastCorrect = false;
+  S.answered = true; S.given = ''; S.lastCorrect = false; S.timedOutThis = true;
   S.wrongList.push({ itemId: item.id, word: item.correct, given: '' });
   S.answers[S.idx] = { itemId: item.id, given: '', correct: false, mode: qMode, hint: false, timedOut: true };
   S.lastNote = noteAnswer(item, false, '', S.student, (S.kind === 'class' || S.kind === 'live') ? (S.code || '1') : '', q.sentence);
+  if (S.kind === 'live' && S.liveGrowth) {
+    /* v10.12-off: 성장형 — 시간 초과를 교사에게 알리고 정답 공개를 기다려요 (맞음/틀림을 바로 알려 주지 않아요) */
+    stopSpeak();
+    try { liveSendQAns(S.idx, '', false, qMode, false, true); } catch (eT0) {}
+    renderQuestion();
+    return;
+  }
   stopSpeak(); playSfx('bad');
   renderQuestion();
   if (S && S.kind === 'live') liveSendProgress();
@@ -7931,6 +8065,7 @@ function hintHTML(item) {
   return '<div class="hint-box"><span>💡 초성 힌트</span><span class="hint-chars">' + esc(ch) + '</span><span>· ' + len + '글자</span></div>';
 }
 function feedbackHTML(item) {
+  if (S.kind === 'live' && S.liveGrowth) return liveGrowthFeedbackHTML(item);
   var good = S.lastCorrect;
   var mood = good ? 'praise' : 'cheer';
   var h = '<div class="feedback"><img src="' + IMG[mood] + '" alt="세종대왕"><div class="fb-body">';
@@ -7942,6 +8077,12 @@ function feedbackHTML(item) {
   if (S.lastNote && S.lastNote.streak) {
     h += '<div class="fb-streak">' + (S.lastNote.graduated ? '🎓 연속 ' + S.lastNote.streak + '번 정답! 오답 단어장을 졸업했어요!' : '🔥 연속 ' + S.lastNote.streak + '번 정답! 한 번 더 맞히면 졸업!') + '</div>';
   }
+  if (S.kind === 'grow') {
+    /* v10.12-off: 내가 틀린 문제 다시 도전 — 성장 진행 바 */
+    var nOkG = 0, nDoneG = 0;
+    for (var giG = 0; giG < S.qs.length; giG++) { var gaG = S.answers[giG]; if (gaG) { nDoneG++; if (gaG.correct) nOkG++; } }
+    h += '<div class="gr-mini-prog"><small>🌱 성장 도전 진행 ' + nDoneG + ' / ' + S.qs.length + ' · 지금 맞힌 문제 ' + nOkG + '개</small><div class="gr-bar"><i style="width:' + Math.round(nOkG / Math.max(1, S.qs.length) * 100) + '%"></i></div></div>';
+  }
   h += '<div class="answer-actions"><button type="button" class="btn primary" data-ex="next">' + (S.idx === S.qs.length - 1 ? '결과 보기 👑' : '다음 문제 →') + '</button></div>';
   h += '</div></div>';
   return h;
@@ -7949,17 +8090,20 @@ function feedbackHTML(item) {
 function renderQuestion() {
   var body = $('#examBody');
   if (!body || !S) return;
+  if (S.kind === 'live' && S.liveGrowth && !S.liveStarted) { renderLiveGrowthWaitStart(); return; }
   var q = S.qs[S.idx], item = q.item;
   var qSentence = q.sentence || item.sentence;
   var qMode = q.mode || S.mode;
   S.curMode = qMode;
   S.curOpts = q.opts;
+  if (S.kind === 'live' && S.liveGrowth && S.answered && !S.liveRevealed) { renderLiveGrowthSubmitted(q, item, qMode); return; }
   var len = S.qs.length;
   var bar = $('#examProgressBar');
   if (bar) bar.style.width = Math.round(((S.answered ? S.idx + 1 : S.idx) / len) * 100) + '%';
   var mood = 'explain', bubble = '';
   if (!S.answered) {
     if (S.kind === 'leveltest') bubble = '실력 테스트! 차근차근 풀어 보렴. 모르면 넘어가도 괜찮아!';
+    else if (S.kind === 'live' && S.liveGrowth) bubble = qMode === 'write' ? '🌱 함께 1문항씩! 제한시간 안에 빈칸에 들어갈 낱말을 직접 써 보렴!' : '🌱 함께 1문항씩! 제한시간 안에 빈칸에 들어갈 알맞은 말을 골라 보렴!';
     else if (qMode === 'write') bubble = S.mode === 'mixed' ? '이번 문제는 쓰기야! 문장을 듣고 빈칸에 알맞은 낱말을 직접 써 보렴!' : '빈칸에 들어갈 알맞은 낱말을 직접 써 보렴! 문장 듣기 버튼으로 문장을 들어 봐도 좋아!';
     else bubble = S.mode === 'mixed' ? '이번 문제는 빈칸 고르기야! 빈칸에 들어갈 알맞은 말을 골라 보렴!' : '빈칸에 들어갈 알맞은 말을 골라 보렴!';
   } else {
@@ -7970,7 +8114,10 @@ function renderQuestion() {
   html += '<div class="q-avatar-wrap"><img class="q-avatar' + (S.answered ? ' pop' : '') + '" src="' + IMG[mood] + '" alt="세종대왕">' +
     '<div class="q-bubble ' + (S.answered ? (S.lastCorrect ? 'good' : 'bad') : '') + '">' + esc(bubble) + '</div></div>';
   html += '<div class="q-card">';
-  html += '<div class="q-count"><span>' + (S.kind === 'top10' ? ('🔥 TOP 10 재도전 · <b class="t10-prog">' + (S.idx + 1) + '/' + len + '</b>') : ('문제 ' + (S.idx + 1) + ' / ' + len)) + '</span><span>' + esc(GRADE_NAMES[item.grade] || '') +
+  var countTxt = (S.kind === 'top10') ? ('🔥 TOP 10 재도전 · <b class="t10-prog">' + (S.idx + 1) + '/' + len + '</b>')
+    : (S.kind === 'grow' ? ('🌱 다시 도전 · <b>' + (S.idx + 1) + ' / ' + len + '</b>')
+    : ((S.kind === 'live' && S.liveGrowth) ? ('🌱 함께 풀기 · <b>' + (S.idx + 1) + ' / ' + len + '</b>') : ('문제 ' + (S.idx + 1) + ' / ' + len)));
+  html += '<div class="q-count"><span>' + countTxt + '</span><span>' + esc(GRADE_NAMES[item.grade] || '') +
     (S.mode === 'mixed' && (S.kind === 'class' || S.kind === 'live') ? ' · ' + (qMode === 'write' ? '✍️ 직접 쓰기' : '📝 빈칸 고르기') : '') +
     (S.hintUsedThis ? ' · 힌트 사용' : '') +
     (S.perQSec ? ' · <span class="q-timer" id="qTimer">⏱ ' + (S.answered ? '—' : ((S.qTimeLeft || S.perQSec) + '초')) + '</span>' : '') + '</span></div>';
@@ -8079,6 +8226,13 @@ function answerChoice(value) {
   S.lastNote = noteAnswer(item, correct, value, S.student, (S.kind === 'class' || S.kind === 'live') ? (S.code || '1') : '', S.qs[S.idx].sentence);
   stopLiveQTimer();
   stopSpeak();
+  if (S.kind === 'live' && S.liveGrowth) {
+    /* v10.12-off: 성장형 — 답을 내도 맞음/틀림을 바로 알려 주지 않고, 모두 함께 정답을 확인해요 */
+    S.timedOutThis = false;
+    try { liveSendQAns(S.idx, value, correct, 'choice', false, false); } catch (eAG0) {}
+    renderQuestion();
+    return;
+  }
   playSfx(correct ? 'good' : 'bad');
   renderQuestion();
   if (S.kind === 'live') liveSendProgress();
@@ -8108,6 +8262,12 @@ function answerWrite() {
   S.lastNote = noteAnswer(item, correct, v, S.student, (S.kind === 'class' || S.kind === 'live') ? (S.code || '1') : '', S.qs[S.idx].sentence);
   stopLiveQTimer();
   stopSpeak();
+  if (S.kind === 'live' && S.liveGrowth) {
+    S.timedOutThis = false;
+    try { liveSendQAns(S.idx, v, correct, 'write', !!S.hintUsedThis, false); } catch (eAG1) {}
+    renderQuestion();
+    return;
+  }
   playSfx(correct ? 'good' : 'bad');
   renderQuestion();
   if (S.kind === 'live') liveSendProgress();
@@ -8132,6 +8292,120 @@ function nextQuestion() {
   } else {
     finishSession(false);
   }
+}
+/* ═══════════════ v10.12-off: 🌱 성장형 화면 · 내가 틀린 문제 다시 도전 성장 루프 ═══════════════ */
+function renderLiveGrowthWaitStart() {
+  var body = $('#examBody'); if (!body || !S) return;
+  var bar = $('#examProgressBar'); if (bar) bar.style.width = '0%';
+  body.innerHTML = '<div class="lg-wait-card"><div class="lg-wait-ico">🌱</div>' +
+    '<div class="lg-wait-title">함께 1문항씩 · 성장형</div>' +
+    '<div class="lg-wait-sub">선생님이 시작하면 <b>1번 문제</b>가 열려요.<br>한 문제씩 제한시간 안에 함께 풀고, <b>정답·쉬운 해설·우리 반 정답 수</b>를 같이 확인해요!</div></div>';
+}
+function renderLiveGrowthSubmitted(q, item, qMode) {
+  var body = $('#examBody'); if (!body || !S) return;
+  var len = S.qs.length;
+  var bar = $('#examProgressBar'); if (bar) bar.style.width = Math.round(((S.idx + 1) / len) * 100) + '%';
+  var qc = (liveStudent && liveStudent.qCount && liveStudent.qCount.idx === S.idx) ? liveStudent.qCount : null;
+  var cntTxt = qc ? ('<div class="lg-submitted-c"><b>' + (Number(qc.submitted) || 0) + '</b> / ' + (Number(qc.total) || 0) + '명 제출</div>') : '';
+  var title = S.timedOutThis ? '⏰ 시간이 다 됐어요!' : '✅ 답을 제출했어요!';
+  var sub = S.timedOutThis ? '친구들의 제출을 기다리고 있어요. 시간이 끝나면 함께 정답을 확인해요.' : '친구들이 모두 제출하거나 시간이 끝나면 <b>정답·쉬운 해설·우리 반 정답 수</b>를 함께 확인해요.';
+  var sentence = q.sentence || item.sentence || '';
+  body.innerHTML = '<div class="q-card"><div class="q-count"><span>' + (S.kind === 'live' && S.liveGrowth ? ('🌱 함께 풀기 · <b>' + (S.idx + 1) + ' / ' + len + '</b>') : ('문제 ' + (S.idx + 1) + ' / ' + len)) + '</span><span>' + esc(GRADE_NAMES[item.grade] || '') + (S.perQSec ? ' · 함께 풀기' : '') + '</span></div>' +
+    '<div class="q-sentence">' + sentenceBlankNode(sentence, 'q-blank', '____') + '</div></div>' +
+    '<div class="lg-submitted"><div class="lg-submitted-t">' + title + '</div><div class="lg-submitted-s">' + sub + '</div>' + cntTxt + '</div>';
+  stopLiveQTimer();
+}
+function liveGrowthFeedbackHTML(item) {
+  var good = S.lastCorrect;
+  var rv = S.liveReveal || {};
+  var cc = Number(rv.correctCount) || 0, ts = Number(rv.totalStudents) || 0;
+  var pct = ts ? Math.round(cc / ts * 100) : 0;
+  var h = '<div class="feedback"><img src="' + IMG[good ? 'praise' : 'cheer'] + '" alt="세종대왕"><div class="fb-body">';
+  h += '<div class="lg-reveal-box">';
+  h += '<div class="lg-reveal-class">우리 반 <b>' + cc + ' / ' + ts + '명</b> 정답! <span>(' + pct + '%)</span></div>';
+  h += '<div class="fb-title ' + (good ? 'good' : 'bad') + '">' + (good ? '정답이야! 🎉' : '아쉬워요! 괜찮아요 💪') + '</div>';
+  if (good) h += '<div class="fb-answer">정답: <b>' + esc(item.correct) + '</b></div>';
+  else h += '<div class="fb-answer">정답은 <b>' + esc(item.correct) + '</b> · 내가 ' + (S.curMode === 'write' ? '쓴' : '고른') + ' 답: <s>' + esc(S.given || '(비어 있음 / 시간 초과)') + '</s></div>';
+  h += '<div class="fb-expl">' + esc(item.explanation) + '</div>';
+  h += '<div class="fb-tip">💡 기억 팁: ' + esc(item.tip) + '</div>';
+  if (Array.isArray(rv.wrongTop) && rv.wrongTop.length) {
+    h += '<div class="lg-reveal-wrong">친구들이 많이 고른 답: ' + rv.wrongTop.slice(0, 2).map(function (x) { return esc(x.g) + ' (' + x.n + '명)'; }).join(' · ') + '</div>';
+  }
+  if (S.lastNote && S.lastNote.streak) {
+    h += '<div class="fb-streak">' + (S.lastNote.graduated ? '🎓 연속 ' + S.lastNote.streak + '번 정답! 오답 단어장을 졸업했어요!' : '🔥 연속 ' + S.lastNote.streak + '번 정답! 한 번 더 맞히면 졸업!') + '</div>';
+  }
+  h += '<div class="lg-reveal-wait">' + (S.idx === S.qs.length - 1 ? '마지막 문제까지 함께 풀었어요! 선생님이 결과를 열면 우리 반 성장 결과를 볼 수 있어요.' : '선생님이 <b>다음 문제 →</b>를 누르면 이어서 함께 풀어요.') + '</div>';
+  h += '</div></div></div>';
+  return h;
+}
+function renderGrowthResult() {
+  if (!S || !S.result) return;
+  var r = S.result, g = r.grow || {};
+  var initScore = Number(g.initScore) || 0, retryScore = Number(g.retryScore) || 0, gain = Number(g.gain) || 0;
+  var allOk = (r.total > 0 && r.correct === r.total);
+  var imgMood = (allOk || retryScore >= 60) ? 'praise' : 'cheer';
+  var gainHtml = '';
+  if (allOk && gain > 0) gainHtml = '<div class="gr-gain">🎉 성장했어요! 처음 ' + initScore + '점 → 다시 도전 ' + retryScore + '점 (+' + gain + '점 성장!)</div>';
+  else if (gain > 0) gainHtml = '<div class="gr-gain">🌱 성장 중이에요! 처음 ' + initScore + '점 → 다시 도전 ' + retryScore + '점 (+' + gain + '점 성장!)</div>';
+  else if (allOk) gainHtml = '<div class="gr-gain">🌱 틀린 문제를 모두 맞혔어요! 처음 ' + initScore + '점 → 다시 도전 ' + retryScore + '점</div>';
+  else gainHtml = '<div class="gr-gain flat">🌱 다시 도전 완료! 처음 ' + initScore + '점 → 다시 도전 ' + retryScore + '점 · 틀린 문제의 해설을 꼭 읽어 보자!</div>';
+  var bars = '<div class="gr-bars">' +
+    '<div class="gr-bar-row"><span>처음</span><div class="gr-bar"><i style="width:' + Math.max(0, Math.min(100, initScore)) + '%"></i></div><em>' + initScore + '점</em></div>' +
+    '<div class="gr-bar-row"><span>다시 도전</span><div class="gr-bar now"><i style="width:' + Math.max(0, Math.min(100, retryScore)) + '%"></i></div><em>' + retryScore + '점</em></div>' +
+  '</div>';
+  var ws;
+  if (r.wrongList && r.wrongList.length) {
+    ws = '<div class="wrong-summary-box"><h4>아직 남은 문제 ' + r.wrongList.length + '개 — 해설을 보고 한 번 더 도전해 봐요!</h4><div class="ws-pair">' +
+      r.wrongList.map(function (w) { return '<span class="ws-chip"><b>' + esc(w.word) + '</b>' + (w.given ? ' ← 내 답 ' + esc(w.given) : ' ← 시간 초과') + '</span>'; }).join('') + '</div></div>';
+  } else {
+    ws = '<div class="wrong-summary-box"><h4>틀린 문제를 모두 이겼어요! 오답 단어장에 연속 정답으로 기록됐어요 🌟</h4></div>';
+  }
+  var actions = '';
+  if (r.wrongList && r.wrongList.length) actions += '<button class="btn primary" type="button" data-ex="grow-retry-again">🌱 남은 문제 한 번 더 도전하기 (' + r.wrongList.length + '문항)</button>';
+  actions += '<button class="btn teal" type="button" data-ex="go-book">📖 오답 단어장</button><button class="btn ghost" type="button" data-ex="go-quiz">🎯 퀴즈로</button>';
+  var body = '<div class="result-card gr-card">' +
+    '<div class="result-top"><img class="res-img" src="' + IMG[imgMood] + '" alt="세종대왕"></div>' +
+    '<div class="result-title">🌱 내가 틀린 문제 다시 도전</div>' +
+    '<div class="result-score">' + retryScore + '<small>점 / 100점</small></div>' +
+    '<div class="result-sub">' + r.total + '문항 중 ' + r.correct + '개 맞힘</div>' +
+    gainHtml + bars + ws +
+    '<div class="result-sub" style="font-size:12.5px">💾 다시 도전 결과는 이 기기의 오답 단어장·통계에 성장 기록으로 남았어요.</div>' +
+    '<div class="result-actions">' + actions + '</div></div>';
+  $('#examLayer').innerHTML = '<div class="exam-shell"><div class="exam-top"><div class="ex-title">' + esc(S.title) + '</div>' +
+    '<button class="sound-btn" type="button" data-ex="sound" aria-label="효과음">' + (settings.sound ? '🔊' : '🔇') + '</button></div>' +
+    '<div class="exam-body">' + body + '</div>' + APP_FOOTER_HTML + '</div>';
+  $('#examLayer').scrollTop = 0;
+}
+function startGrowRetry(servings, base) {
+  if (!current) { if (isTeacherPreview()) { previewBlockedToast(); return; } showStart(); return; }
+  if (!servings || !servings.length) { toast('다시 도전할 틀린 문제가 없어요.', 2000); return; }
+  var items = servings.map(function (sv) {
+    var it = Object.assign({}, sv.item, { sentence: sv.sentence || sv.item.sentence || '' });
+    return it;
+  });
+  var qmodes = servings.map(function (sv) { return sv.mode === 'write' ? 'write' : 'choice'; });
+  openSession({ kind: 'grow', mode: 'mixed', qmodes: qmodes, items: items, title: '🌱 내가 틀린 문제 다시 도전 (' + items.length + '문항)', student: current, growBase: base || {} });
+}
+function startGrowRetryFromLive() {
+  if (!S || S.kind !== 'live' || !S.result) return;
+  var wrong = S.result.wrongList || [];
+  if (!wrong.length) return;
+  var byQ = {};
+  S.qs.forEach(function (q) { byQ[q.item.id] = q; });
+  var servings = [];
+  wrong.forEach(function (w) { var q = byQ[w.itemId]; if (q) servings.push({ item: q.item, sentence: q.sentence, mode: q.mode || S.mode }); });
+  startGrowRetry(servings, { initScore: S.result.pct, initCorrect: S.result.correct, initTotal: S.result.total });
+}
+function startGrowRetryFromCurrent() {
+  if (!S || S.kind !== 'grow' || !S.result) return;
+  var wrong = S.result.wrongList || [];
+  if (!wrong.length) return;
+  var byQ = {};
+  S.qs.forEach(function (q) { byQ[q.item.id] = q; });
+  var servings = [];
+  wrong.forEach(function (w) { var q = byQ[w.itemId]; if (q) servings.push({ item: q.item, sentence: q.sentence, mode: q.mode || S.mode }); });
+  var gb = S.growBase || {};
+  startGrowRetry(servings, { initScore: gb.initScore, initCorrect: gb.initCorrect, initTotal: gb.initTotal });
 }
 function titleForScore(score) {
   if (score >= 90) return { title: '어전 장원급제', icon: '👑', msg: '세종대왕 앞에서 장원급제! 어마어마한 실력이야!' };
@@ -8165,6 +8439,16 @@ function finishSession(timedOut) {
   var total = len;
   var pct = total ? Math.round(correct / total * 100) : 0;
   var now = nowIso();
+  /* v10.12-off: 내가 틀린 문제 다시 도전 — 새 기록을 만들지 않고 성장 결과 화면으로 (stats·wrongbook은 noteAnswer가 이미 반영) */
+  if (S.kind === 'grow') {
+    var gb = S.growBase || {};
+    var initScore = Number(gb.initScore) || 0, initCorrect = Number(gb.initCorrect) || 0, initTotal = Number(gb.initTotal) || 0;
+    var gr = { kind: 'grow', mode: S.mode, correct: correct, total: total, pct: pct, wrongList: wrongList, timedOut: !!timedOut, hints: S.hints || 0, title: S.title, newBadges: [],
+      grow: { initScore: initScore, initCorrect: initCorrect, initTotal: initTotal, retryScore: pct, retryCorrect: correct, retryTotal: total, gain: pct - initScore } };
+    S.finished = true; S.result = gr;
+    renderGrowthResult();
+    return;
+  }
   var choiceCorrectN = 0, writeCorrectN = 0, hintCorrectN = 0;
   for (j = 0; j < len; j++) {
     var aj = S.answers[j];
@@ -8202,7 +8486,7 @@ function finishSession(timedOut) {
   else if (S.kind === 'top10') { modeKey = (S.mode === 'write') ? 'write' : 'choice'; modeLabel = 'TOP 10 재도전 · ' + (S.mode === 'write' ? '쓰기' : '빈칸'); rec.source = 'top10'; }
   rec.mode = modeKey; rec.modeLabel = modeLabel;
 
-  var result = { kind: S.kind, mode: S.mode, correct: correct, total: total, pct: pct, wrongList: wrongList, timedOut: !!timedOut, hints: S.hints || 0, title: S.title, top10Full: (S.kind === 'top10') ? !!S.top10Full : false, newBadges: [] };
+  var result = { kind: S.kind, mode: S.mode, correct: correct, total: total, pct: pct, wrongList: wrongList, timedOut: !!timedOut, hints: S.hints || 0, title: S.title, top10Full: (S.kind === 'top10') ? !!S.top10Full : false, newBadges: [], growth: !!(S.kind === 'live' && S.liveGrowth) };
 
   if (S.kind === 'leveltest') {
     var bands = LEVEL_BANDS.map(function (b) { return { label: b.label, start: b.start, end: b.end, total: 0, correct: 0, pct: 0 }; });
@@ -8295,7 +8579,7 @@ function finishSession(timedOut) {
 /* P8: 결과 화면에 저장 상태(저장 중 / 저장됨 / 저장 대기)를 보여줘요 */
 function savedLineText() {
   if (!S) return '';
-  if (S.kind === 'live') return '💾 내 기기에 저장됐어요 — 선생님 화면 실시간 점수판에 내 결과를 보냈어요. (임시 방 · 기록은 기기에 남아요)';
+  if (S.kind === 'live') return S.liveGrowth ? '💾 내 기기에 저장됐어요 — 우리 반 함께 성장 기록이 남았어요. (임시 방 · 기록은 기기에 남아요)' : ((liveStudent && liveStudent.showRank === true) ? '💾 내 기기에 저장됐어요 — 선생님 화면 실시간 점수판에 내 결과를 보냈어요. (임시 방 · 기록은 기기에 남아요)' : '💾 내 기기에 저장됐어요 — 선생님께 내 결과를 보냈어요. (임시 방 · 기록은 기기에 남아요)');
   if (S.kind === 'class') return '💾 이 기기에 저장됐어요 — 교사 화면 🏫 우리말 과거시험 결과에 남았어요. (서버 없음)';
   if (S.kind === 'top10') return '💾 이 기기에 저장됐어요 — 오답 단어장과 도장판에 반영됐어요. (서버 없음)';
   return (S.kind === 'leveltest' ? '💾 이 기기에 ‘실력 테스트’ 기록으로 저장됐어요.' : '💾 이 기기에 저장됐어요 — 교사용 대시보드 📊 기록에서 볼 수 있어요.') + ' (서버 없음)';
@@ -8306,7 +8590,7 @@ function updateResultSavedText() {
 }
 function resultTitleOf(r) {
   if (r.kind === 'class') return '우리말 과거시험 제출 완료!';
-  if (r.kind === 'live') return '실시간 같이 풀기 완료!';
+  if (r.kind === 'live') return r.growth ? '🌱 함께 풀기 완주! 우리 반 성장 결과' : '실시간 같이 풀기 완료!';
   if (r.kind === 'review-choice' || r.kind === 'review-write') return '오답 복습 완료!';
   if (r.kind === 'write') return '쓰기 문제 완료!';
   if (r.kind === 'leveltest') return '실력 테스트 완료!';
@@ -8332,6 +8616,17 @@ function renderResultCard() {
   } else {
     ws = '<div class="wrong-summary-box"><h4>틀린 낱말이 없어요! 멋져요 👏</h4></div>';
   }
+  var liveBlock = '';
+  if (r.kind === 'live') {
+    var showRankStu = !(S && S.liveGrowth) && liveStudent && liveStudent.showRank === true;
+    var clsHtml = '';
+    if (showRankStu) clsHtml = '<div class="result-sub live-rank-line" id="liveRankLine">' + ((liveStudent && liveStudent.lastRank) ? ('🏆 우리 반 순위 <b>' + liveStudent.lastRank.rank + '등</b> / ' + liveStudent.lastRank.of + '명 · ' + liveStudent.lastRank.score + '점') : '🏆 선생님이 방을 마감하면 우리 반 순위를 알려 줘요!') + '</div>';
+    else clsHtml = '<div class="result-sub live-rank-line lg-class-line" id="liveClassLine">' + liveClassLineHTML(liveStudent && liveStudent.finalClassMsg ? liveStudent.finalClassMsg : null) + '</div>';
+    var retryHtml = '';
+    if (r.wrongList && r.wrongList.length) retryHtml = '<div class="lg-retry-wrap"><button class="btn lg-retry-btn" type="button" data-ex="grow-retry">🌱 내가 틀린 문제 다시 도전하기 (' + r.wrongList.length + '문항)</button><div class="lg-own-note">내 점수와 틀린 문제는 내 기기에만 보여요 · 다른 친구 순위는 없어요</div></div>';
+    else retryHtml = '<div class="lg-perfect">🌟 모두 맞혔어요! 멋지게 완주했어요</div>';
+    liveBlock = clsHtml + retryHtml;
+  }
   var savedLine = savedLineText();
   var actions;
   if (r.kind === 'class' || r.kind === 'live') {
@@ -8349,7 +8644,7 @@ function renderResultCard() {
     '<div class="result-sub">' + r.total + '문항 중 ' + r.correct + '개 맞힘' + (r.hints ? ' · 힌트 ' + r.hints + '회 사용' : '') + (r.timedOut ? ' · ⏰ 시간이 다 되어 자동 제출했어요' : '') + '</div>' +
     '<div class="result-sub">' + esc(praise) + '</div>' + newBadgesLineHTML(r.newBadges) + ws +
     '<div class="result-sub" id="resultSavedLine" style="font-size:12.5px">' + esc(savedLine) + '</div>' +
-    (r.kind === 'live' ? '<div class="result-sub live-rank-line" id="liveRankLine">' + (liveStudent && liveStudent.lastRank ? ('🏆 우리 반 순위 <b>' + liveStudent.lastRank.rank + '등</b> / ' + liveStudent.lastRank.of + '명 · ' + liveStudent.lastRank.score + '점') : '🏆 선생님이 방을 마감하면 우리 반 순위를 알려 줘요!') + '</div>' : '') +
+    liveBlock +
     '<div class="result-actions">' + actions + '</div></div>';
   $('#examLayer').innerHTML = '<div class="exam-shell"><div class="exam-top"><div class="ex-title">' + esc(S.title) + '</div>' +
     '<button class="sound-btn" type="button" data-ex="sound" aria-label="효과음">' + (settings.sound ? '🔊' : '🔇') + '</button></div>' +
@@ -10117,7 +10412,7 @@ function exportRecordsCsv(rows) {
 function ymdCompact(d) { return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
 function backupData() {
   return {
-    app: 'sejong-spelling', appVersion: 'v10.11-off', version: 1, exportedAt: nowIso(),
+    app: 'sejong-spelling', appVersion: 'v10.12-off', version: 1, exportedAt: nowIso(),
     classInfo: { school: settings.school || '', grade: settings.classGrade || '', classNum: settings.classNum || '' },
     settings: settings, students: students, records: records, stats: stats, done: doneMap,
     wrongbook: wrongbook, exams: exams, examresults: examResults, leveltests: levelTests,
@@ -10561,7 +10856,7 @@ function roundToJsonBackup(round) {
   var examRes = round.kind === 'exam' ? round.entries.map(roundEntryToExamResult) : [];
   var s = round.summary || summarizeRoundEntries(round.entries);
   return {
-    app: 'sejong-spelling', kind: 'round-backup', version: 2, appVersion: 'v10.11-off',
+    app: 'sejong-spelling', kind: 'round-backup', version: 2, appVersion: 'v10.12-off',
     exportedAt: nowIso(),
     meta: {
       roundId: round.id, title: round.title, kind: round.kind, examCode: round.examCode || null,
@@ -11063,7 +11358,7 @@ function gsheetRoundPayload(round) {
   var unitSummary = s.unitSummary || roundUnitAggregate(round.entries || []);
   var studentUnits = gsheetStudentUnitsPayload(null);
   return {
-    action: 'saveRound', app: 'sejong-spelling', appVersion: 'v10.11-off',
+    action: 'saveRound', app: 'sejong-spelling', appVersion: 'v10.12-off',
     roundId: round.id, savedAt: savedAt, overwrite: false,
     token: cfg.token || '',
     round: {
@@ -11194,7 +11489,7 @@ function gsheetTestConnection() {
   settings.gsheetUrl = url; settings.gsheetToken = token; save(LS.settings, settings);
   gsheetSetStatus('', '⏳ 연결 확인 중…');
   var btn = $('#btnGsheetTest'); if (btn) btn.disabled = true;
-  return gsheetPost({ action: 'ping', app: 'sejong-spelling', appVersion: 'v10.11-off', token: token, sentAt: nowIso() }, 15000).then(function (res) {
+  return gsheetPost({ action: 'ping', app: 'sejong-spelling', appVersion: 'v10.12-off', token: token, sentAt: nowIso() }, 15000).then(function (res) {
     if (btn) btn.disabled = false;
     if (res && res.ok) {
       var sh = Array.isArray(res.sheets) ? res.sheets : [];
@@ -11416,7 +11711,7 @@ function gsheetSnapshotPayload() {
   /* v10.11-off: 학생×단원 누적 정답/총문항 — 시트의 단원별 현황 · NEIS 학기/단원 정답률 · 취약 단원 원본 */
   var studentUnits = gsheetStudentUnitsPayload(allowed);
   return {
-    action: 'saveSnapshot', type: 'snapshot', app: 'sejong-spelling', appVersion: 'v10.11-off',
+    action: 'saveSnapshot', type: 'snapshot', app: 'sejong-spelling', appVersion: 'v10.12-off',
     snapshotId: 'snap:' + sentAt, sentAt: sentAt, token: cfg.token || '',
     school: normSchool(settings.school), grade: Number(settings.classGrade) || 0, classNum: normClassNum(settings.classNum),
     classLabel: classInfoLabel(),
@@ -12385,6 +12680,7 @@ function bindEvents() {
         if (!e.target) return;
         if (e.target.id === 'liveSource') liveToggleSourceFields();
         else if (e.target.id === 'liveGrade') renderLiveRangePicker();
+        else if (e.target.id === 'livePace') liveTogglePaceFields();
       });
     }
   })();
@@ -12867,6 +13163,8 @@ function bindEvents() {
     if (a === 'hint') { useHint(); return; }
     if (a === 'submit-write') { answerWrite(); return; }
     if (a === 'next') { nextQuestion(); return; }
+    if (a === 'grow-retry') { startGrowRetryFromLive(); return; }
+    if (a === 'grow-retry-again') { startGrowRetryFromCurrent(); return; }
     if (a === 'go-learn') { exitExam(); goTab('learn'); return; }
     if (a === 'go-book') { exitExam(); goTab('book'); return; }
     if (a === 'go-quiz') { exitExam(); goTab('quiz'); return; }
@@ -16016,6 +16314,8 @@ var liveInvite = null;        /* 주소의 ?live=CODE&t=NONCE&b=broker 초대 �
 var liveQrCache = {};
 var liveEntryBusy = false;
 var liveStudentWatchTimer = null;
+/* v10.12-off: 🌱 성장형 함께 풀기 — 교사 자동 공개/자동 넘김 타이머 */
+var liveGrowTimer = null, liveGrowAutoTimer = null, liveGrowRevealTimer = null, liveGrowTickAt = 0;
 
 /* ── 공통 유틸 ── */
 function liveBrokerById(id) {
@@ -16290,6 +16590,29 @@ function liveRankRowsHTML(room) {
     '</div>';
   }).join('');
 }
+/* v10.12-off: 교사 패널 전용(비공개) 성장형 개인 현황 — 교사는 학생별 제출·정답·맞힌 수를 볼 수 있어요 */
+function liveGrowthTeacherRowsHTML(room) {
+  var list = liveJoinedParticipants(room).slice();
+  list.sort(function (a, b) { return liveRankCompare({ score: 0, num: a.num, name: a.name }, { score: 0, num: b.num, name: b.name }); });
+  var total = Math.max(1, Number(room.total) || 1);
+  if (!list.length) return '<div class="lvb-empty">아직 들어온 친구가 없어요.<br>학생이 QR을 찍거나 방 코드 <b>' + esc(room.code) + '</b>를 넣으면 여기에 <b>실시간</b>으로 나타나요.</div>';
+  var idx = (typeof room.qIdx === 'number') ? room.qIdx : -1;
+  var isReveal = room.qPhase === 'reveal';
+  return list.map(function (p) {
+    var a = (p.answers && idx >= 0) ? p.answers[idx] : null;
+    var st = '';
+    if (room.status === 'lobby') st = p.ready ? '<span class="lvg-st ok">🙋 준비</span>' : '<span class="lvg-st wait">대기</span>';
+    else if (isReveal && a) st = a.correct ? '<span class="lvg-st ok">✓ 정답</span>' : '<span class="lvg-st no">✗ 오답</span>';
+    else if (room.status === 'ended') st = '<span class="lvg-st sub">✅ 완료</span>';
+    else if (a) st = '<span class="lvg-st sub">✅ 제출</span>';
+    else st = '<span class="lvg-st wait">⏳ 미제출</span>';
+    return '<div class="lvg-row" data-live-sk="' + esc(p.sk || '') + '">' +
+      '<span class="lvg-name">' + esc(p.name || '') + (p.num ? ' <small>' + esc(p.num) + '번</small>' : '') + '</span>' +
+      '<span class="lvg-cnt">맞힌 문제 <b>' + (Number(p.correct) || 0) + '</b></span>' +
+      '<span class="lvg-cnt">제출 <b>' + (Number(p.done) || 0) + '</b>/' + total + '</span>' +
+      '<span>' + st + '</span></div>';
+  }).join('');
+}
 function liveConnBadgeHTML(room) {
   if (!liveTConn || liveTConn.roomId !== room.id) return '<span class="live-badge off">⚪ 연결 준비</span>';
   if (liveTConn.status === 'ready') {
@@ -16318,7 +16641,7 @@ function liveTeacherFormHTML() {
       '<button class="btn tiny ghost" type="button" data-liveact="hist-board" data-liveid="' + esc(r.id) + '">📺 점수판</button></div></div>';
   }).join('') + '</div>') : '';
   return '<div class="live-card-head"><h3 class="ts-title"><span class="live-dot"></span>🔴 실시간 같이 풀기</h3>' +
-      '<span class="live-card-sub">방을 열면 6자리 코드·QR이 만들어지고, 학생들이 <b>동시에</b> 풀며 교실 TV에 점수가 실시간으로 떠요.</span></div>' +
+      '<span class="live-card-sub">기본은 🌱 <b>함께 1문항씩 (성장형)</b> — 한 문제씩 제한시간 안에 같이 풀고 <b>우리 반 정답 수·해설</b>을 나눠요. (개인 순위는 공개 화면에 띄우지 않아요)</span></div>' +
     '<div class="live-form">' +
       '<label class="field"><span>방 제목 (선택)</span><input id="liveTitle" type="text" maxlength="40" autocomplete="off" placeholder="예: ' + esc((settings.classGrade ? settings.classGrade + '학년 ' : '') + '실시간 우리말 맞춤법') + '"></label>' +
       '<div class="form-grid live-form-grid">' +
@@ -16328,8 +16651,12 @@ function liveTeacherFormHTML() {
         '<label class="field" id="liveExamWrap" hidden><span>만든 시험</span><select id="liveExamSel">' + exOpts + '</select></label>' +
         '<label class="field"><span>방식</span><select id="liveMode"><option value="choice">📝 빈칸 고르기</option><option value="write">✍️ 직접 쓰기</option><option value="mixed">🔀 혼합</option></select></label>' +
         '<label class="field"><span>문항 수</span><select id="liveCount"><option value="5">5문제</option><option value="10" selected>10문제</option><option value="15">15문제</option><option value="20">20문제</option></select></label>' +
-        '<label class="field"><span>문항 제한시간</span><select id="livePerQ"><option value="0" selected>없음</option><option value="15">15초</option><option value="20">20초</option><option value="30">30초</option></select></label>' +
+        '<label class="field"><span>문항 제한시간</span><select id="livePerQ"><option value="0">없음</option><option value="15">15초</option><option value="20" selected>20초</option><option value="30">30초</option></select></label>' +
+        '<label class="field"><span>진행 방식</span><select id="livePace"><option value="together" selected>🌱 함께 1문항씩 (성장형)</option><option value="self">🏃 각자 속도 풀기</option></select></label>' +
+        '<label class="field" id="liveAutoNextWrap"><span>다음 문제 넘기기</span><select id="liveAutoNext"><option value="0" selected>교사가 [다음 문제] 누를 때</option><option value="3">정답 공개 후 3초 자동</option><option value="5">정답 공개 후 5초 자동</option></select></label>' +
+        '<label class="field" id="liveShowRankWrap" hidden><span>공개 화면 순위 (TV·학생 화면)</span><span class="live-check"><input type="checkbox" id="liveShowRank"> 개인 순위 표시 (기본: 숨김 · 교사 기록엔 항상 저장)</span></label>' +
       '</div>' +
+      '<p class="muted live-form-note" id="livePaceNote"></p>' +
       '<div id="liveRangeBox" class="rp-box"></div>' +
       '<p class="muted live-form-note" id="liveSourceNote">① 학년 랜덤 — 고른 학년에서 문제를 무작위로 골라요. 같은 방에 들어온 학생은 <b>모두 같은 문제·순서</b>로 풀어요.</p>' +
       '<div class="live-open-row"><button class="btn live-btn big" id="btnLiveOpen" type="button" data-liveact="open">🔴 실시간 같이 풀기 방 열기 →</button></div>' +
@@ -16345,7 +16672,24 @@ function renderLiveRangePicker() {
   renderRangePicker('#liveRangeBox', liveGradeGrades(), liveRange, function () { renderLiveRangePicker(); },
     { note: '고른 학기·단원에서 실시간 퀴즈를 출제해요. 문항이 없는 단원은 고를 수 없어요.' });
 }
+function liveTogglePaceFields() {
+  var pace = $('#livePace') ? $('#livePace').value : 'together';
+  var together = pace !== 'self';
+  var an = $('#liveAutoNextWrap'), sr = $('#liveShowRankWrap'), pq = $('#livePerQ'), note = $('#livePaceNote');
+  if (an) an.hidden = !together;
+  if (sr) sr.hidden = together;
+  if (pq) {
+    var opt0 = pq.querySelector('option[value="0"]');
+    if (opt0) opt0.disabled = together;
+    if (together && (!pq.value || pq.value === '0')) pq.value = '20';
+    if (!pq.value) pq.value = together ? '20' : '0';
+  }
+  if (note) note.innerHTML = together
+    ? '🌱 <b>함께 1문항씩 (성장형)</b> — 선생님 신호에 맞춰 전원이 같은 문제를 1번씩 제한시간 안에 풀고, 시간 종료·전원 제출 시 <b>정답·해설·우리 반 ○○명 정답!</b>을 함께 봐요. 개인 순위·개인 점수는 TV·학생 화면에 나오지 않아요.'
+    : '🏃 <b>각자 속도 풀기</b> — 학생이 자기 속도로 풀어요. 공개 화면 개인 순위는 체크를 켤 때만 보여요. (교사 기록·엑셀·시트에는 개인 기록이 항상 저장돼요)';
+}
 function liveToggleSourceFields() {
+  try { liveTogglePaceFields(); } catch (eTP) {}
   var src = $('#liveSource') ? $('#liveSource').value : 'random';
   var gw = $('#liveGradeWrap'), ew = $('#liveExamWrap'), note = $('#liveSourceNote'), modeSel = $('#liveMode'), cnt = $('#liveCount');
   var rb = $('#liveRangeBox');
@@ -16366,16 +16710,52 @@ function liveTeacherRoomHTML(room) {
   var isLobby = room.status === 'lobby', isRun = room.status === 'running', isEnded = room.status === 'ended';
   var stateTxt = isLobby ? '🟡 대기 중' : (isRun ? '🔴 진행 중' : '⏹ 마감됨');
   var qr = liveQrSvg(url);
+  var grow = livePaceOf(room) === 'together';
   var meta = [];
   meta.push(room.total + '문제');
   meta.push(liveModeShort(room.mode));
+  meta.push(grow ? '🌱 함께 1문항씩 (성장형)' : ('🏃 각자 속도 풀기 · 공개 순위 ' + (liveShowsRank(room) ? '표시' : '숨김')));
   if (room.rangeLabel) meta.push(esc(room.rangeLabel));
   if (room.perQ) meta.push('문항당 ' + room.perQ + '초');
+  if (grow && room.autoNext) meta.push('정답 공개 후 ' + room.autoNext + '초 자동 넘김');
   meta.push('코드 ' + room.code);
   meta.push(esc(fmtDateTime(room.createdAt || '')));
+  var growCtl = '';
+  if (grow) {
+    if (isRun) {
+      if (room.qPhase === 'reveal' && room.qRevealed) {
+        var rvP = room.qRevealed, pctP = rvP.totalStudents ? Math.round(rvP.correctCount / rvP.totalStudents * 100) : 0;
+        growCtl = '<div class="lg-ctl" id="liveGrowCtl">' +
+          '<div class="lg-ctl-row"><span class="lg-ctl-pill hot">🔴 제 ' + (Number(room.qIdx) + 1) + ' / ' + room.total + '문항 · 정답 공개</span>' +
+            '<span class="lg-ctl-pill good">우리 반 ' + rvP.correctCount + ' / ' + rvP.totalStudents + '명 정답! (' + pctP + '%)</span></div>' +
+          '<div class="lg-ctl-row">정답 <b>' + esc(rvP.correct) + '</b>' + (rvP.tip ? ' · 💡 ' + esc(rvP.tip) : '') + '</div>' +
+          '<div class="lg-ctl-btns">' + ((Number(room.qIdx) + 1 < room.total)
+            ? '<button class="btn primary big" type="button" data-liveact="nextq">다음 문제 →</button>'
+            : '<button class="btn primary big" type="button" data-liveact="finishgrow">🏁 우리 반 성장 결과 보기</button>') +
+            '<button class="btn live-end" type="button" data-liveact="end">⏹ 마감·결과 확정</button></div>' +
+          (room.autoNext && Number(room.qIdx) + 1 < room.total ? '<div class="muted" style="font-size:12px">정답 공개 후 ' + room.autoNext + '초 뒤 자동으로 다음 문제가 열려요.</div>' : '') +
+          '</div>';
+      } else {
+        var remainP = Math.max(0, Math.ceil(((room.qDeadlineAt || 0) - Date.now()) / 1000));
+        var subP = liveSubmittedCount(room, room.qIdx), jnP = liveJoinedCount(room);
+        growCtl = '<div class="lg-ctl" id="liveGrowCtl">' +
+          '<div class="lg-ctl-row"><span class="lg-ctl-pill hot">제 ' + (Number(room.qIdx) + 1) + ' / ' + room.total + '문항 진행 중</span>' +
+            '<span class="lg-ctl-pill">제출 ' + subP + ' / ' + jnP + '명</span>' +
+            '<span class="lg-ctl-time' + (remainP <= 5 ? ' warn' : '') + '">⏱ ' + remainP + '초</span></div>' +
+          '<div class="lg-ctl-btns"><button class="btn primary big" type="button" data-liveact="reveal">👁 정답 공개</button>' +
+            '<button class="btn live-end" type="button" data-liveact="end">⏹ 마감·결과 확정</button></div>' +
+          '<div class="muted" style="font-size:12px">시간이 끝나거나 전원이 제출하면 정답·해설을 함께 공개해요.</div>' +
+          '</div>';
+      }
+    } else if (isEnded) {
+      var csE = liveClassSummary(room), bgE = liveGrowthBadgeOf(csE);
+      growCtl = '<div class="lg-ctl"><div class="lg-ctl-row"><span class="lg-ctl-pill good">🌱 함께 성장 결과</span>' +
+        (csE ? '<span class="lg-ctl-pill">우리 반 평균 ' + csE.avg + '점</span><span class="lg-ctl-pill">총 ' + csE.totalCorrect + ' / ' + csE.totalQuestions + '문제 정답</span><span class="lg-ctl-pill">' + bgE.icon + ' ' + esc(bgE.label) + '</span>' : '') + '</div></div>';
+    }
+  }
   var btns = '';
-  if (isLobby) btns += '<button class="btn primary big" type="button" data-liveact="start"' + ((!liveTConn || liveTConn.status !== 'ready') ? ' disabled' : '') + '>🚀 시작하기</button>';
-  if (isRun) btns += '<button class="btn live-end" type="button" data-liveact="end">⏹ 마감·결과 확정</button>';
+  if (isLobby) btns += '<button class="btn primary big" type="button" data-liveact="start"' + ((!liveTConn || liveTConn.status !== 'ready') ? ' disabled' : '') + '>' + (grow ? '🚀 시작하기 — 1번 문제 열기' : '🚀 시작하기') + '</button>';
+  if (isRun && !grow) btns += '<button class="btn live-end" type="button" data-liveact="end">⏹ 마감·결과 확정</button>';
   if (isEnded) {
     btns += '<button class="btn primary" type="button" data-liveact="hist-results" data-liveid="' + esc(room.id) + '">📋 결과 보기·저장</button>';
     btns += '<button class="btn teal" type="button" data-liveact="hist-xlsx" data-liveid="' + esc(room.id) + '">📊 엑셀(.xlsx)</button>';
@@ -16401,9 +16781,10 @@ function liveTeacherRoomHTML(room) {
           '<span class="live-count-chip"><b>' + s.done + '</b> 완료</span>' +
           '<span class="live-count-chip">평균 <b>' + (s.avg == null ? '—' : s.avg) + '</b>점</span>' +
         '</div>' +
-        '<div class="live-mini-board" id="liveMiniBoard">' + liveRankRowsHTML(room) + '</div>' +
+        growCtl +
+        '<div class="live-mini-board" id="liveMiniBoard">' + (grow ? liveGrowthTeacherRowsHTML(room) : liveRankRowsHTML(room)) + '</div>' +
         '<div class="live-room-btns">' + btns + '</div>' +
-        (isEnded ? '<p class="muted live-ended-note">✅ 마감된 방의 결과는 <b>📊 기록</b> 탭과 이번 판 엑셀 · 구글 시트에 <b>실시간 같이 풀기</b>로 저장됐어요.</p>' : '') +
+        (isEnded ? '<p class="muted live-ended-note">✅ 마감된 방의 결과는 <b>📊 기록</b> 탭과 이번 판 엑셀 · 구글 시트에 <b>실시간 같이 풀기</b>로 저장됐어요.' + (grow ? ' (TV·학생 화면에는 개인 순위 없이 <b>우리 반 성장 결과</b>만 보여요)' : '') + '</p>' : '') +
       '</div>' +
     '</div>';
 }
@@ -16475,6 +16856,13 @@ function liveCreateFromPanel() {
   var count = parseInt($('#liveCount') ? $('#liveCount').value : '10', 10) || 10;
   var perQ = Number($('#livePerQ') ? $('#livePerQ').value : 0) || 0;
   var mode = $('#liveMode') ? $('#liveMode').value : 'choice';
+  /* v10.12-off: 진행 방식 — 기본 'together'(함께 1문항씩 성장형) · 'self'(각자 속도 풀기) */
+  var pace = $('#livePace') ? $('#livePace').value : 'together';
+  if (pace !== 'self') pace = 'together';
+  var autoNext = 0;
+  if (pace === 'together') { autoNext = Number($('#liveAutoNext') ? $('#liveAutoNext').value : 0) || 0; if (autoNext !== 3 && autoNext !== 5) autoNext = 0; }
+  var showRank = (pace === 'self') && !!($('#liveShowRank') && $('#liveShowRank').checked);
+  if (pace === 'together' && !(perQ > 0)) perQ = 20;
   var got = liveCollectItems(source, gradeSel, examCode, count);
   if (got.err) { liveSetOpenStatus('❌ ' + got.err); return; }
   var items = got.items || [];
@@ -16487,6 +16875,7 @@ function liveCreateFromPanel() {
     id: code + '-' + nonce, code: code, nonce: nonce, broker: '',
     title: String(title).slice(0, 40), mode: mode, qmodes: mode === 'mixed' ? makeQmodes(items.length) : null,
     perQ: perQ, total: items.length, items: items, source: source,
+    pace: pace, autoNext: autoNext, showRank: showRank, qIdx: -1, qPhase: '', qStartAt: 0, qDeadlineAt: 0, qRevealed: null,
     rangeLabel: (source === 'exam') ? '' : rangeSummaryText(gradeSel === 'all' ? [1, 2, 3, 4, 5, 6] : [Number(gradeSel)], liveRange).head,
     school: normSchool(settings.school), grade: Number(settings.classGrade) || (gradeSel !== 'all' ? Number(gradeSel) || 0 : 0), classNum: normClassNum(settings.classNum),
     createdAt: nowIso(), startedAt: '', endedAt: '', status: 'lobby', participants: {}, results: []
@@ -16567,6 +16956,7 @@ function liveAttachTeacherConn(room, client) {
       liveMarkTeacherOffline(room);
     }
   }, 1500);
+  if (livePaceOf(room) === 'together' && room.status === 'running') liveGrowthEnsureTimer(room);
   scheduleLiveUiRefresh();
 }
 function liveMarkTeacherOffline(room) {
@@ -16628,6 +17018,7 @@ function liveResumeRoom(room) {
   scheduleLiveUiRefresh();
 }
 function liveDisconnectTeacher() {
+  try { liveGrowthStopTimers(); } catch (eGT) {}
   if (liveTConn) {
     liveTConn.closed = true;
     liveStopTeacherTimers();
@@ -16640,7 +17031,8 @@ function livePublishTeacherState(room) {
   var s = liveStatsOf(room);
   var msg = {
     k: 'state', from: 't', state: room.status, title: room.title, mode: room.mode, total: room.total, perQ: room.perQ,
-    startedAt: room.startedAt || '', joined: s.joined, ready: s.ready, done: s.done, ts: Date.now()
+    startedAt: room.startedAt || '', joined: s.joined, ready: s.ready, done: s.done, ts: Date.now(),
+    pace: livePaceOf(room), showRank: liveShowsRank(room), qIdx: (typeof room.qIdx === 'number') ? room.qIdx : -1, qPhase: room.qPhase || ''
   };
   /* v10.10-off F4: 대기 중에는 이미 반영된 학생 키 목록(pks)을 함께 보내 — 학생은 자기가 반영된 것을 보고 join 재전송을 멈춰요 */
   if (room.status === 'lobby') msg.pks = Object.keys(room.participants || {});
@@ -16651,46 +17043,287 @@ function livePublishFindDescriptor(room) {
   if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
   liveTConn.client.publish(liveFindTopic(room.code), {
     k: 'room', code: room.code, nonce: room.nonce, b: room.broker, title: room.title, mode: room.mode,
-    total: room.total, perQ: room.perQ, state: room.status, ts: Date.now()
+    total: room.total, perQ: room.perQ, state: room.status, ts: Date.now(),
+    pace: livePaceOf(room), showRank: liveShowsRank(room)
   });
 }
 function livePublishStart(room) {
   if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return false;
   return liveTConn.client.publish(liveTopic(room.code, room.nonce), {
     k: 'start', from: 't', title: room.title, mode: room.mode, perQ: room.perQ, total: room.total,
-    items: room.items, qmodes: room.qmodes || null, startedAt: room.startedAt || '', ts: Date.now()
+    items: room.items, qmodes: room.qmodes || null, startedAt: room.startedAt || '', ts: Date.now(),
+    pace: livePaceOf(room), showRank: liveShowsRank(room), autoNext: Number(room.autoNext) || 0
   });
 }
 function livePublishFinal(room) {
   if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
+  /* v10.12-off: 공개 화면 비경쟁 원칙 — 성장형·순위 숨김 방에서는 개인 점수·등수 목록을 브로드캐스트하지 않아요 */
+  if (livePaceOf(room) === 'together' || room.showRank === false) return;
   /* v10.10-off F2: TV 점수판·이번 판 기록과 같은 비교 함수(점수↓ → 번호↑ → 이름↑)로 정렬하고 동점은 같은 등수 */
   var done = (room.results || []).slice().sort(liveRankCompare);
   var ranks = liveTieRanks(done);
   var rows = done.map(function (r, i) { return { sk: r.studentKey, name: r.name, num: r.num || '', correct: Number(r.correct) || 0, total: Number(r.total) || 0, score: Number(r.score) || 0, rank: ranks[i] }; });
   liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'final', from: 't', rows: rows, ts: Date.now() });
 }
+/* ═══════════════ v10.12-off: 🌱 성장형 함께 풀기 — 1문항씩 제한시간 · 비경쟁 공개 화면 · 우리 반 집계 ═══════════════ */
+function livePaceOf(room) { return (room && room.pace === 'together') ? 'together' : 'self'; }
+/* 공개 순위 표시: 성장형은 항상 숨김 · 각자 속도는 교사가 켰을 때만(새 방 기본값 false, v10.11 이전 저장 방 undefined는 기존처럼 표시) */
+function liveShowsRank(room) { return !!(room && livePaceOf(room) !== 'together' && room.showRank !== false); }
+function liveJoinedParticipants(room) {
+  return Object.keys((room && room.participants) || {}).map(function (k) { return room.participants[k]; }).filter(function (p) { return p && p.status !== 'left'; });
+}
+function liveJoinedCount(room) { return liveJoinedParticipants(room).length; }
+function liveQuestionModeOf(room, idx) {
+  var m = normExamMode(room && room.mode);
+  if (m === 'write') return 'write';
+  if (m === 'mixed') return (room.qmodes && room.qmodes[idx] === 'write') ? 'write' : 'choice';
+  return 'choice';
+}
+function liveSubmittedCount(room, idx) {
+  var n = 0;
+  liveJoinedParticipants(room).forEach(function (p) { if (p.answers && p.answers[idx]) n++; });
+  return n;
+}
+function liveGrowthBadgeOf(cs) {
+  var avg = cs ? (Number(cs.avg) || 0) : 0;
+  if (avg >= 90) return { icon: '🌟', label: '우리 반 함께 성장 배지', desc: '모두가 빛나는 최고의 성장! 함께해서 더 반짝였어요.' };
+  if (avg >= 75) return { icon: '🌱', label: '우리 반 함께 성장 배지', desc: '한 문제씩 함께 풀며 쑥쑥 자랐어요!' };
+  if (avg >= 55) return { icon: '🌿', label: '우리 반 함께 성장 배지', desc: '틀린 문제를 이겨 내고 한 걸음 더 자랐어요!' };
+  return { icon: '🌱', label: '우리 반 함께 성장 배지', desc: '오늘의 한 걸음이 내일의 큰 성장이 돼요!' };
+}
+function liveClassSummary(room) {
+  var results = (room && Array.isArray(room.results)) ? room.results : [];
+  var total = Math.max(1, Number(room && room.total) || 1);
+  var n = results.length; if (!n) return null;
+  var sumScore = 0, sumCorrect = 0;
+  results.forEach(function (r) { sumScore += Number(r && r.score) || 0; sumCorrect += Number(r && r.correct) || 0; });
+  var tq = n * total;
+  return { students: n, avg: Math.round(sumScore / n), totalCorrect: sumCorrect, totalQuestions: tq, pct: tq ? Math.round(sumCorrect / tq * 100) : 0 };
+}
+/* 공개 브로드캐스트에는 우리 반 평균·총 맞힌 수만 — 개인 점수·이름은 절대 싣지 않아요 */
+function livePublishFinalClass(room) {
+  if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
+  var cs = liveClassSummary(room) || { students: liveJoinedCount(room), avg: 0, totalCorrect: 0, totalQuestions: liveJoinedCount(room) * Math.max(1, Number(room.total) || 1) };
+  liveTConn.client.publish(liveTopic(room.code, room.nonce), {
+    k: 'finalClass', from: 't', students: cs.students, avg: cs.avg, totalCorrect: cs.totalCorrect, totalQuestions: cs.totalQuestions, ts: Date.now()
+  });
+}
+function livePublishQCount(room) {
+  if (!room || room.status !== 'running' || room.qPhase !== 'question') return;
+  if (!liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
+  liveTConn.client.publish(liveTopic(room.code, room.nonce), {
+    k: 'qCount', from: 't', idx: room.qIdx, submitted: liveSubmittedCount(room, room.qIdx), total: liveJoinedCount(room), ts: Date.now()
+  });
+}
+function livePublishQStart(room, remainMs) {
+  if (!room || room.status !== 'running' || room.qPhase !== 'question') return;
+  if (!liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
+  var rm = (remainMs != null) ? remainMs : Math.max(0, (room.qDeadlineAt || 0) - Date.now());
+  liveTConn.client.publish(liveTopic(room.code, room.nonce), {
+    k: 'qStart', from: 't', idx: room.qIdx, total: room.total, perQ: room.perQ, remainMs: rm, startedAt: room.qStartAt || 0, ts: Date.now()
+  });
+  livePublishQCount(room);
+}
+function livePublishQReveal(room) {
+  if (!room || room.qPhase !== 'reveal' || !room.qRevealed) return;
+  if (!liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
+  var rv = room.qRevealed;
+  liveTConn.client.publish(liveTopic(room.code, room.nonce), {
+    k: 'qReveal', from: 't', idx: rv.idx, correctCount: rv.correctCount, totalSubmitted: rv.totalSubmitted, totalStudents: rv.totalStudents,
+    total: rv.totalStudents, correct: rv.correct, wrong: rv.wrong || '', explanation: rv.explanation || '', tip: rv.tip || '', sentence: rv.sentence || '', wrongTop: rv.wrongTop || null, ts: Date.now()
+  });
+}
+function liveGrowthStopTimers() {
+  if (liveGrowTimer) { clearInterval(liveGrowTimer); liveGrowTimer = null; }
+  if (liveGrowAutoTimer) { clearTimeout(liveGrowAutoTimer); liveGrowAutoTimer = null; }
+  if (liveGrowRevealTimer) { clearTimeout(liveGrowRevealTimer); liveGrowRevealTimer = null; }
+}
+function liveGrowthEnsureTimer(room) {
+  if (liveGrowTimer) return;
+  liveGrowTimer = setInterval(function () {
+    var r = liveRoom || liveActiveRoom();
+    if (!r || livePaceOf(r) !== 'together' || r.status !== 'running') { liveGrowthStopTimers(); return; }
+    var now = Date.now();
+    if (r.qPhase === 'question' && r.qDeadlineAt && now >= r.qDeadlineAt) { liveRevealQuestion(r, { auto: 'time' }); return; }
+    if (now - liveGrowTickAt >= 500) { liveGrowTickAt = now; scheduleLiveUiRefresh(); }
+  }, 150);
+}
+function liveGrowthRepublishPhase(room) {
+  if (!room || room.status !== 'running' || livePaceOf(room) !== 'together') return;
+  if (room.qPhase === 'question') livePublishQStart(room);
+  else if (room.qPhase === 'reveal') livePublishQReveal(room);
+}
+/* 정답 공개: 시간 종료 · 전원 제출 · 교사 [정답 공개] — 안 낸 학생은 시간 초과(오답)로 채워요 */
+function liveRevealQuestion(room, opts) {
+  if (!room || room.status !== 'running' || livePaceOf(room) !== 'together' || room.qPhase !== 'question') return;
+  if (liveGrowRevealTimer) { clearTimeout(liveGrowRevealTimer); liveGrowRevealTimer = null; }
+  var idx = Number(room.qIdx), item = room.items && room.items[idx]; if (!item) return;
+  var qm = liveQuestionModeOf(room, idx);
+  var parts = liveJoinedParticipants(room);
+  var correctCount = 0, submitted = 0, wrongMap = {};
+  parts.forEach(function (p) {
+    if (!p.answers) p.answers = {};
+    var a = p.answers[idx];
+    if (!a) a = p.answers[idx] = { given: '', correct: false, mode: qm, hint: false, timedOut: true, ts: Date.now() };
+    if (!a.timedOut) submitted++;
+    if (a.correct) correctCount++;
+    else { var g = norm(a.given || ''); if (g) wrongMap[g] = (wrongMap[g] || 0) + 1; }
+    p.done = Object.keys(p.answers).length;
+    p.correct = Object.keys(p.answers).reduce(function (n, k) { return n + (p.answers[k] && p.answers[k].correct ? 1 : 0); }, 0);
+    p.total = Math.max(1, Number(room.total) || 1);
+    p.score = Math.round((Number(p.correct) || 0) / p.total * 100);
+    if (p.status !== 'done') p.status = 'playing';
+  });
+  var wrongTop = Object.keys(wrongMap).map(function (g) { return { g: g, n: wrongMap[g] }; })
+    .sort(function (a, b) { return b.n - a.n || a.g.localeCompare(b.g); }).slice(0, 3);
+  var rev = { idx: idx, correctCount: correctCount, totalSubmitted: submitted, totalStudents: parts.length,
+    correct: item.correct, wrong: item.wrong || '', explanation: item.explanation || '', tip: item.tip || '', sentence: item.sentence || '', wrongTop: wrongTop, at: nowIso() };
+  room.qPhase = 'reveal'; room.qRevealed = rev; room.qRevealAt = Date.now();
+  liveSaveRooms();
+  livePublishQReveal(room);
+  livePublishTeacherState(room);
+  scheduleLiveUiRefresh(); scheduleLiveBoardRender();
+  var an = Number(room.autoNext) || 0;
+  if ((an === 3 || an === 5) && idx + 1 < (Number(room.total) || 0)) {
+    liveGrowAutoTimer = setTimeout(function () {
+      liveGrowAutoTimer = null;
+      var r = liveRoom || liveActiveRoom();
+      if (r && r.id === room.id && r.status === 'running' && r.qPhase === 'reveal' && r.qIdx === idx) liveNextQuestion(r);
+    }, an * 1000);
+  }
+}
+function liveNextQuestion(room) {
+  if (!room || room.status !== 'running' || livePaceOf(room) !== 'together' || room.qPhase !== 'reveal') return;
+  var idx = Number(room.qIdx) || 0;
+  if (idx + 1 >= (Number(room.total) || 0)) return;
+  if (liveGrowAutoTimer) { clearTimeout(liveGrowAutoTimer); liveGrowAutoTimer = null; }
+  if (liveGrowRevealTimer) { clearTimeout(liveGrowRevealTimer); liveGrowRevealTimer = null; }
+  room.qIdx = idx + 1; room.qPhase = 'question'; room.qStartAt = Date.now();
+  room.qDeadlineAt = Date.now() + Math.max(1, Number(room.perQ) || 20) * 1000; room.qRevealed = null;
+  liveSaveRooms();
+  livePublishQStart(room, room.qDeadlineAt - Date.now());
+  livePublishTeacherState(room);
+  liveGrowthEnsureTimer(room);
+  scheduleLiveUiRefresh(); scheduleLiveBoardRender();
+}
+/* 학생 답안 1문항 받기 — 교사 기기에서 정답을 다시 판정하고 개인 기록도 여기에 쌓아요 */
+function liveAcceptQAns(room, d) {
+  if (!room || livePaceOf(room) !== 'together' || room.status !== 'running' || room.qPhase !== 'question') return;
+  var idx = Number(room.qIdx); if (Number(d.idx) !== idx) return;
+  var item = room.items && room.items[idx]; if (!item) return;
+  var sk = String(d.sk || '');
+  var name = norm(d.name).slice(0, 12), num = normNum(d.num).slice(0, 3), grade = normGrade(d.grade) || 0;
+  var school = normSchool(d.school) || room.school || '', classNum = normClassNum(d.classNum) || room.classNum || '';
+  if (!validStudentKey(sk)) sk = studentKey(name, num, grade || 1, school, classNum);
+  if (!name && !num) return;
+  var qm = liveQuestionModeOf(room, idx);
+  var timedOut = !!d.timedOut;
+  var given = String(d.given == null ? '' : d.given).slice(0, 40);
+  var correct = false;
+  if (!timedOut) correct = (qm === 'write') ? isWriteAnswerCorrect(given, item.correct) : (norm(given) !== '' && norm(given) === norm(item.correct));
+  var p = room.participants[sk];
+  if (!p) {
+    p = room.participants[sk] = { sk: sk, name: name, num: num, grade: grade, school: school, classNum: classNum, joinedAt: nowIso(), ready: true, status: 'playing', done: 0, correct: 0, total: Number(room.total) || 0, score: 0, hints: 0, timeUsedSec: 0, timedOut: false, finishedAt: '', left: false, answers: {} };
+  }
+  if (name) p.name = name; if (num) p.num = num; if (grade) p.grade = grade; if (school) p.school = school; if (classNum) p.classNum = classNum;
+  if (p.status === 'left') return;
+  if (!p.answers) p.answers = {};
+  if (p.answers[idx]) return;   /* 한 문제 한 번만 · 중복 전송은 무시해요 */
+  p.answers[idx] = { given: timedOut ? '' : given, correct: correct, mode: qm, hint: !!d.hint, timedOut: timedOut, ts: Date.now() };
+  var total = Math.max(1, Number(room.total) || 1);
+  p.done = Object.keys(p.answers).length;
+  p.correct = Object.keys(p.answers).reduce(function (n, k) { return n + (p.answers[k] && p.answers[k].correct ? 1 : 0); }, 0);
+  p.total = total; p.score = Math.round((Number(p.correct) || 0) / total * 100);
+  if (p.status !== 'done') { p.status = 'playing'; p.left = false; }
+  p.lastAt = nowIso();
+  liveSaveRooms();
+  livePublishQCount(room);
+  scheduleLiveUiRefresh();
+  var joined = liveJoinedCount(room), sub = liveSubmittedCount(room, idx);
+  if (joined > 0 && sub >= joined) {
+    if (liveGrowRevealTimer) clearTimeout(liveGrowRevealTimer);
+    liveGrowRevealTimer = setTimeout(function () {
+      liveGrowRevealTimer = null;
+      var r = liveRoom || liveActiveRoom();
+      if (r && r.id === room.id && r.status === 'running' && r.qPhase === 'question' && r.qIdx === idx) liveRevealQuestion(r, { auto: 'all' });
+    }, 450);
+  }
+}
+/* 교사 기기에서 학생별 성장 결과(개인 점수·오답·단원 집계)를 확정 — 개인 기록 100% 보존 */
+function liveGrowthFinalizeResults(room) {
+  var total = Math.max(1, Number(room.total) || 1);
+  var parts = liveJoinedParticipants(room);
+  parts.forEach(function (p) {
+    if (!p.answers) p.answers = {};
+    var ans = [], wrongWords = [], itemIds = [], correct = 0, hints = Number(p.hints) || 0;
+    for (var i = 0; i < total; i++) {
+      var it = room.items && room.items[i]; if (!it) continue;
+      var a = p.answers[i];
+      if (!a) a = p.answers[i] = { given: '', correct: false, mode: liveQuestionModeOf(room, i), hint: false, timedOut: true, ts: Date.now() };
+      var ok = !!a.correct;
+      itemIds.push(it.id);
+      ans.push([it.id, ok ? 1 : 0]);
+      if (ok) correct++;
+      else wrongWords.push({ itemId: it.id, word: it.correct, given: a.given || '' });
+    }
+    p.done = itemIds.length; p.correct = correct; p.total = total; p.score = Math.round(correct / total * 100);
+    p.status = 'done'; p.finishedAt = p.finishedAt || nowIso();
+    var stMs = 0; try { stMs = new Date(room.startedAt || nowIso()).getTime(); } catch (eT) { stMs = 0; }
+    var res = {
+      studentKey: p.sk, name: p.name, num: p.num || '', number: p.num || '', grade: Number(p.grade) || 0,
+      school: normSchool(p.school || room.school), classNum: normClassNum(p.classNum || room.classNum),
+      correct: correct, total: total, score: p.score, hints: hints,
+      wrongWords: wrongWords, itemIds: itemIds, ans: ans,
+      submittedAt: p.finishedAt, timeUsedSec: stMs ? Math.max(0, Math.round((Date.now() - stMs) / 1000)) : 0,
+      attempt: 1, prevAttempts: [], timedOut: false,
+      examCode: room.code, examTitle: room.title, mode: 'live', modeLabel: '실시간 같이 풀기', liveRoomId: room.id
+    };
+    liveCommitResult(room, res);
+  });
+}
 function liveStartRoom() {
   var room = liveActiveRoom(); if (!room || room.status !== 'lobby') return;
   if (!liveTConn || liveTConn.status !== 'ready') { toast('중계 서버 연결을 기다리는 중이에요. 잠시 뒤 다시 눌러 주세요.', 2200); return; }
-  room.status = 'running'; room.startedAt = nowIso(); liveSaveRooms();
+  room.status = 'running'; room.startedAt = nowIso();
+  var grow = livePaceOf(room) === 'together';
+  if (grow) {
+    if (!(room.perQ > 0)) room.perQ = 20;
+    room.qIdx = 0; room.qPhase = 'question'; room.qStartAt = Date.now(); room.qDeadlineAt = Date.now() + room.perQ * 1000; room.qRevealed = null;
+  }
+  liveSaveRooms();
   livePublishStart(room);
+  if (grow) { livePublishQStart(room, room.perQ * 1000); liveGrowthEnsureTimer(room); }
   livePublishTeacherState(room);
   renderLiveTeacherPanel(); scheduleLiveBoardRender();
-  toast('🚀 시작! 학생 기기에 문제가 열렸어요.', 1800);
+  toast(grow ? '🌱 시작! 1번 문제가 열렸어요. 함께 풀어요!' : '🚀 시작! 학생 기기에 문제가 열렸어요.', 1800);
 }
 function liveEndRoom() {
   var room = liveRoom || liveActiveRoom(); if (!room || room.status === 'ended') return;
-  room.status = 'ended'; room.endedAt = nowIso(); liveSaveRooms();
+  var grow = livePaceOf(room) === 'together';
+  room.status = 'ended'; room.endedAt = nowIso();
+  if (grow) {
+    liveGrowthStopTimers();
+    try { liveGrowthFinalizeResults(room); } catch (eGF) {}
+  }
+  liveSaveRooms();
   if (liveTConn && liveTConn.status === 'ready' && liveTConn.client && liveTConn.client.isOpen()) {
-    liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'end', from: 't', endedAt: room.endedAt, ts: Date.now() });
-    livePublishFinal(room);
+    if (grow) {
+      /* 성장형: 개인 점수 목록(final) 금지 — 우리 반 평균·총 맞힌 수(finalClass)만 브로드캐스트 */
+      livePublishFinalClass(room);
+      liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'end', from: 't', endedAt: room.endedAt, ts: Date.now() });
+    } else {
+      liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'end', from: 't', endedAt: room.endedAt, ts: Date.now() });
+      livePublishFinal(room);
+      livePublishFinalClass(room);
+    }
     livePublishTeacherState(room);
   }
   scheduleRoundSnapshot();
   try { scheduleSheetSnapshotSync('live'); } catch (e) {}
-  toast('⏹ 방을 마감했어요. 결과가 기록·엑셀·시트에 저장됐어요.', 2400);
+  toast(grow ? '🌱 방을 마감했어요. 우리 반 성장 결과가 기록·엑셀·시트에 저장됐어요.' : '⏹ 방을 마감했어요. 결과가 기록·엑셀·시트에 저장됐어요.', 2400);
   renderLiveTeacherPanel(); scheduleLiveBoardRender();
   if (curTab === 'teacher' && teacherSub === 'records') { try { renderRecords(); } catch (e) {} }
+  if (curTab === 'status') { try { renderStatus(); } catch (e) {} }
 }
 function liveCloseRoom() {
   var room = liveRoom || liveActiveRoom(); if (!room) return;
@@ -16749,7 +17382,10 @@ function liveHandleTeacherMessage(room, topic, payload) {
     if (p.status !== 'done') { p.left = false; if (p.status !== 'playing') p.status = 'lobby'; }
     room.participants[sk] = p;
     liveSaveRooms();
-    if (room.status === 'running') livePublishStart(room);
+    if (room.status === 'running') {
+      livePublishStart(room);
+      if (livePaceOf(room) === 'together') { liveGrowthRepublishPhase(room); liveGrowthEnsureTimer(room); }
+    }
     else if (room.status === 'ended') {
       if (liveTConn && liveTConn.client && liveTConn.client.isOpen()) liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'end', from: 't', endedAt: room.endedAt || nowIso(), ts: Date.now() });
     } else livePublishTeacherState(room);
@@ -16782,7 +17418,12 @@ function liveHandleTeacherMessage(room, topic, payload) {
     if (pl && pl.status !== 'done') { pl.status = 'left'; liveSaveRooms(); scheduleLiveUiRefresh(); }
     return;
   }
-  if (d.k === 'done') { liveAcceptDone(room, d); return; }
+  if (d.k === 'qAns') { liveAcceptQAns(room, d); return; }
+  if (d.k === 'done') {
+    /* 성장형은 교사 기기에서 문항별 답안으로 결과를 이미 확정했어요 — 학생 기기 done 재전송은 중복이므로 무시 */
+    if (livePaceOf(room) === 'together') return;
+    liveAcceptDone(room, d); return;
+  }
 }
 function liveRecId(roomId, sk) { return ('r_live_' + hashStr(String(roomId) + '|' + String(sk)).toString(36)).slice(0, 46); }
 function liveRecordFromResult(room, r) {
@@ -16846,6 +17487,24 @@ function liveMergeResultIntoStats(room, res) {
   try { recordStudyDay(sk); } catch (e1) {}
   try { evaluateBadges(sk); } catch (e2) {}
 }
+/* v10.12-off: 실시간 결과(자유 풀이 done · 성장형 문항별 집계) 공용 저장 — 기록 · 통계 · 오답 단어장 · 판/시트 스냅샷 */
+function liveCommitResult(room, res) {
+  var sk = res.studentKey;
+  room.results = (room.results || []).filter(function (x) { return x && x.studentKey !== sk; });
+  room.results.push(res);
+  var rec = liveRecordFromResult(room, res);
+  var ri = -1;
+  for (var i = 0; i < records.length; i++) if (records[i] && records[i].id === rec.id) { ri = i; break; }
+  var isNew = ri === -1;
+  if (isNew) records.unshift(rec); else records[ri] = rec;
+  if (isNew) {
+    touchStudent(res.name, res.num, res.grade || 1, res.school, res.classNum);
+    liveMergeResultIntoStats(room, res);
+  }
+  save(LS.records, records); save(LS.students, students); liveSaveRooms();
+  scheduleRoundSnapshot();
+  try { scheduleSheetSnapshotSync('live'); } catch (eSnap) {}
+}
 function liveAcceptDone(room, d) {
   if (!room || !d) return;
   var sk = String(d.sk || '');
@@ -16875,20 +17534,7 @@ function liveAcceptDone(room, d) {
     submittedAt: p.finishedAt, timeUsedSec: p.timeUsedSec, attempt: 1, prevAttempts: [], timedOut: p.timedOut,
     examCode: room.code, examTitle: room.title, mode: 'live', modeLabel: '실시간 같이 풀기', liveRoomId: room.id
   };
-  room.results = (room.results || []).filter(function (x) { return x && x.studentKey !== sk; });
-  room.results.push(res);
-  var rec = liveRecordFromResult(room, res);
-  var ri = -1;
-  for (var i = 0; i < records.length; i++) if (records[i] && records[i].id === rec.id) { ri = i; break; }
-  var isNew = ri === -1;
-  if (isNew) records.unshift(rec); else records[ri] = rec;
-  if (isNew) {
-    touchStudent(name, num, p.grade || 1, school, classNum);
-    liveMergeResultIntoStats(room, res);
-  }
-  save(LS.records, records); save(LS.students, students); liveSaveRooms();
-  scheduleRoundSnapshot();
-  try { scheduleSheetSnapshotSync('live'); } catch (eSnap) {}
+  liveCommitResult(room, res);
   if (room.status === 'ended') livePublishFinal(room);
   scheduleLiveUiRefresh();
   if (curTab === 'teacher' && teacherSub === 'records') { try { renderRecords(); } catch (e) {} }
@@ -16896,7 +17542,162 @@ function liveAcceptDone(room, d) {
 }
 
 /* ── 교사: TV 실시간 점수판 (전체 화면) ── */
+/* ═══════════════ v10.12-off: 공개 화면 비경쟁화 — 이름·제출 여부만(점수·등수 없음) / 성장형 TV 화면 ═══════════════ */
+function liveNonRankRowsHTML(room) {
+  var total = Math.max(1, Number(room.total) || 1);
+  var list = Object.keys(room.participants || {}).map(function (k) { return room.participants[k]; }).filter(Boolean);
+  list.sort(function (a, b) { return liveRankCompare({ score: 0, num: a.num, name: a.name }, { score: 0, num: b.num, name: b.name }); });
+  if (!list.length) return '<div class="lvb-empty">아직 들어온 친구가 없어요.<br>학생이 QR을 찍거나 방 코드 <b>' + esc(room.code) + '</b>를 넣으면 여기에 <b>실시간</b>으로 나타나요.</div>';
+  return list.map(function (p) {
+    var doneN = Math.min(total, Number(p.done) || 0);
+    var pct = p.status === 'done' ? 100 : Math.round(doneN / total * 100);
+    var st = p.status === 'left' ? '<span class="lvb-st left">나감</span>'
+      : (p.status === 'done' ? '<span class="lvb-st done">✅ 제출 완료</span>'
+      : (p.status === 'playing' ? '<span class="lvb-st play">✏️ 풀이 중</span>'
+      : (p.ready ? '<span class="lvb-st ready">🙋 준비 완료</span>' : '<span class="lvb-st wait">대기 중</span>')));
+    return '<div class="lvb-row lvb-norank' + (p.status === 'left' ? ' left' : '') + '" data-live-sk="' + esc(p.sk || '') + '">' +
+      '<span class="lvb-name">' + esc(p.name || '') + (p.num ? ' <small>' + esc(p.num) + '번</small>' : '') + '</span>' +
+      '<span class="lvb-track"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="lvb-prog">' + doneN + '/' + total + '</span>' +
+      '<span class="lvb-state-st">' + st + '</span></div>';
+  }).join('');
+}
+function liveBoardLobbyBodyHTML(room) {
+  var url = liveInviteUrl(room), qr = liveQrSvg(url), s = liveStatsOf(room);
+  var cols2 = liveJoinedCount(room) >= 11;
+  var grow = livePaceOf(room) === 'together';
+  return '<div class="lvb-grid">' +
+    '<div class="lvb-left"><div class="lvb-qr" id="lvbQr" role="img" aria-label="실시간 같이 풀기 입장 QR 코드">' + qr + '</div>' +
+      '<div class="lvb-code-label">방 코드</div><div class="lvb-code">' + esc(String(room.code)) + '</div><div class="lvb-url">' + esc(url) + '</div></div>' +
+    '<div class="lvb-right">' +
+      '<div class="lvb-counts"><span class="lvb-c"><b>' + s.joined + '</b> 참가</span><span class="lvb-c"><b>' + s.ready + '</b> 준비</span><span class="lvb-c"><b>' + room.total + '</b>문제</span>' + (room.perQ ? '<span class="lvb-c">문항당 <b>' + room.perQ + '</b>초</span>' : '') + '</div>' +
+      '<div class="lg-lobby-note">' + (grow
+        ? '🌱 <b>한 문제씩 함께 풀어요!</b> 선생님이 시작하면 1번 문제가 열리고, 제한시간 안에 모두 같이 풀어요.<br>정답을 맞힌 친구가 몇 명인지 <b>우리 반 전체</b>로 함께 알려 줘요. (개인 순위는 없어요!)'
+        : '🏃 <b>각자 속도로 풀어요!</b> 친구 이름과 제출 현황만 보여요.<br>점수·등수는 공개 화면에 나오지 않고, 선생님 기록에만 저장돼요.') + '</div>' +
+      '<div class="lvb-list' + (cols2 ? ' lvb-cols2' : '') + '" id="lvbList" data-cols="' + (cols2 ? '2' : '1') + '">' + liveNonRankRowsHTML(room) + '</div>' +
+      '<div class="lvb-help">학생은 QR을 찍거나 주소로 들어와요 · 또는 <b>우리말 과거 시험 → 🔴 실시간 같이 풀기</b>에 방 코드를 넣어도 돼요!</div>' +
+    '</div>' +
+  '</div>';
+}
+function liveGrowthStageHTML(room) {
+  var idx = Number(room.qIdx) || 0, total = Math.max(1, Number(room.total) || 1);
+  var item = (room.items && room.items[idx]) || null;
+  if (!item) return '';
+  var qm = liveQuestionModeOf(room, idx);
+  if (room.qPhase === 'reveal' && room.qRevealed) {
+    var rv = room.qRevealed;
+    var den = Math.max(1, Number(rv.totalStudents) || 0);
+    var pct = Math.round((Number(rv.correctCount) || 0) / den * 100);
+    var wt = (rv.wrongTop || []).filter(function (x) { return x && x.n > 0; }).slice(0, 2);
+    var autoTxt = '';
+    if (room.autoNext && (idx + 1 < total)) autoTxt = '<div class="lg-auto">⏳ ' + room.autoNext + '초 뒤 다음 문제로 넘어가요…</div>';
+    return '<div class="lg-stage lg-r">' +
+      '<div class="lg-step">제 ' + (idx + 1) + ' / ' + total + '문항 · 정답 공개</div>' +
+      '<div class="lg-class-ans">우리 반 <b>' + (Number(rv.correctCount) || 0) + ' / ' + (Number(rv.totalStudents) || 0) + '명</b> 정답! <span>(' + pct + '%)</span></div>' +
+      '<div class="lg-answer-row"><span class="lg-ans-label">정답</span><b class="lg-ans-word">' + esc(rv.correct) + '</b>' + (rv.wrong ? ' <s>' + esc(rv.wrong) + '</s>' : '') + '</div>' +
+      '<div class="lg-sentence">' + sentenceBlankNode(item.sentence || rv.sentence || '', 'q-blank filled', rv.correct) + '</div>' +
+      (rv.explanation ? '<div class="lg-expl">' + esc(rv.explanation) + '</div>' : '') +
+      (rv.tip ? '<div class="lg-tip">💡 기억 팁: ' + esc(rv.tip) + '</div>' : '') +
+      (wt.length ? '<div class="lg-wrongtop">친구들이 많이 고른 답: ' + wt.map(function (x) { return esc(x.g) + ' (' + x.n + '명)'; }).join(' · ') + '</div>' : '') +
+      autoTxt +
+    '</div>';
+  }
+  var remain = Math.max(0, Math.ceil(((room.qDeadlineAt || 0) - Date.now()) / 1000));
+  var joined = liveJoinedCount(room), sub = liveSubmittedCount(room, idx);
+  var pctSub = joined ? Math.round(sub / joined * 100) : 0;
+  var optsHtml = '';
+  if (qm === 'choice') {
+    var opts = buildOpts(item, true);
+    optsHtml = '<div class="lg-opts">' + opts.map(function (o, i) { return '<span class="lg-opt"><b>' + (i + 1) + '</b> ' + esc(o) + '</span>'; }).join('') + '</div>';
+  } else {
+    optsHtml = '<div class="lg-opts"><span class="lg-opt">✍️ 빈칸에 알맞은 낱말을 직접 써요</span></div>';
+  }
+  return '<div class="lg-stage lg-q">' +
+    '<div class="lg-step">제 <b>' + (idx + 1) + '</b> / ' + total + '문항</div>' +
+    '<div class="lg-timer' + (remain <= 5 ? ' warn' : '') + '">⏱ ' + remain + '초</div>' +
+    '<div class="lg-sentence">' + sentenceBlankNode(item.sentence || '', 'q-blank', '____') + '</div>' +
+    optsHtml +
+    '<div class="lg-submit"><span class="lg-sub-n"><b>' + sub + '</b> / ' + joined + '명 제출</span><div class="lg-sub-bar"><i style="width:' + pctSub + '%"></i></div></div>' +
+  '</div>';
+}
+function liveGrowthFinalHTML(room) {
+  var cs = liveClassSummary(room);
+  if (!cs) return '<div class="lg-stage lg-f"><div class="lg-final-title">🌱 우리 반 함께 성장 결과</div><div class="lg-final-sub">아직 기록된 결과가 없어요.</div></div>';
+  var bg = liveGrowthBadgeOf(cs);
+  return '<div class="lg-stage lg-f">' +
+    '<div class="lg-final-title">🌱 우리 반 함께 성장 결과</div>' +
+    '<div class="lg-final-grid">' +
+      '<div class="lg-final-cell"><small>우리 반 평균 점수</small><b>' + cs.avg + '<span>점</span></b></div>' +
+      '<div class="lg-final-cell"><small>우리 반 총 맞힌 문제 수</small><b>' + cs.totalCorrect + ' <span>/ ' + cs.totalQuestions + '문제</span></b></div>' +
+      '<div class="lg-final-cell badge"><small>우리 반 함께 성장 배지</small><b>' + bg.icon + ' ' + esc(bg.label) + '</b><em>' + esc(bg.desc) + '</em></div>' +
+    '</div>' +
+    '<div class="lg-final-sub">우리 반 ' + cs.students + '명이 함께했어요 · 전체 정답률 ' + cs.pct + '%</div>' +
+  '</div>';
+}
+function liveGrowthBoardHTML(room) {
+  var isLobby = room.status === 'lobby', isRun = room.status === 'running', isEnded = room.status === 'ended';
+  var stateTxt = isLobby ? '🟡 대기 중 · 시작 전' : (isRun ? '🌱 함께 풀기 진행 중' : '⏹ 마감됨 · 성장 결과');
+  var btns = '';
+  if (isLobby) btns += '<button class="btn gold lvb-btn" type="button" data-liveact="start"' + ((!liveTConn || liveTConn.status !== 'ready') ? ' disabled' : '') + '>🚀 시작하기</button>';
+  else if (isRun) {
+    if (room.qPhase === 'reveal') {
+      btns += (Number(room.qIdx) + 1 < room.total)
+        ? '<button class="btn primary lvb-btn" type="button" data-liveact="nextq">다음 문제 →</button>'
+        : '<button class="btn primary lvb-btn" type="button" data-liveact="finishgrow">🏁 우리 반 성장 결과 보기</button>';
+    } else {
+      btns += '<button class="btn primary lvb-btn" type="button" data-liveact="reveal">👁 정답 공개</button>';
+    }
+    btns += '<button class="btn lvb-btn lvb-end" type="button" data-liveact="end">⏹ 마감·결과 확정</button>';
+  } else {
+    btns += '<button class="btn teal lvb-btn" type="button" data-liveact="hist-results" data-liveid="' + esc(room.id) + '">📋 결과 보기</button>';
+  }
+  btns += '<button class="btn ghost lvb-btn" type="button" data-liveact="closeboard">닫기</button>';
+  var body = '';
+  if (isLobby) body = liveBoardLobbyBodyHTML(room);
+  else if (isRun) body = liveGrowthStageHTML(room);
+  else body = liveGrowthFinalHTML(room);
+  return '<div class="lvb-wrap lg-wrap">' +
+    '<div class="lvb-top"><span class="lvb-brand"><span class="live-dot"></span>실시간 같이 풀기 · 🌱 성장형 함께 풀기 · 세종대왕의 우리말 맞춤법</span>' +
+      '<span class="lvb-topr"><span class="lvb-state ' + room.status + '">' + stateTxt + '</span>' + liveConnBadgeHTML(room) + '</span></div>' +
+    '<h2 class="lvb-title">' + esc(room.title) + '</h2>' +
+    body +
+    '<div class="lvb-btns">' + btns + '</div>' +
+  '</div>';
+}
+function liveClassBoardHTML(room) {
+  var isLobby = room.status === 'lobby', isRun = room.status === 'running', isEnded = room.status === 'ended';
+  var url = liveInviteUrl(room), qr = liveQrSvg(url);
+  var stateTxt = isLobby ? '🟡 대기 중 · 시작 전' : (isRun ? '🔴 진행 중' : '⏹ 마감됨 · 함께 성장 결과');
+  var btns = '';
+  if (isLobby) btns += '<button class="btn gold lvb-btn" type="button" data-liveact="start"' + ((!liveTConn || liveTConn.status !== 'ready') ? ' disabled' : '') + '>🚀 시작하기</button>';
+  else if (isRun) btns += '<button class="btn lvb-btn lvb-end" type="button" data-liveact="end">⏹ 마감·결과 확정</button>';
+  else btns += '<button class="btn teal lvb-btn" type="button" data-liveact="hist-results" data-liveid="' + esc(room.id) + '">📋 결과 보기</button>';
+  btns += '<button class="btn ghost lvb-btn" type="button" data-liveact="closeboard">닫기</button>';
+  var body = '';
+  if (isLobby) body = liveBoardLobbyBodyHTML(room);
+  else if (isRun) {
+    var s = liveStatsOf(room);
+    var cols2 = liveJoinedCount(room) >= 11;
+    body = '<div class="lvb-grid">' +
+      '<div class="lvb-left"><div class="lvb-qr" id="lvbQr" role="img" aria-label="실시간 같이 풀기 입장 QR 코드">' + qr + '</div><div class="lvb-code-label">방 코드</div><div class="lvb-code">' + esc(String(room.code)) + '</div><div class="lvb-url">' + esc(url) + '</div></div>' +
+      '<div class="lvb-right"><div class="lvb-counts"><span class="lvb-c"><b>' + s.joined + '</b> 참가</span><span class="lvb-c"><b>' + s.ready + '</b> 준비</span><span class="lvb-c"><b>' + s.done + '</b> 제출 완료</span><span class="lvb-c"><b>' + room.total + '</b>문제</span>' + (room.perQ ? '<span class="lvb-c">문항당 <b>' + room.perQ + '</b>초</span>' : '') + '</div>' +
+      '<div class="lg-lobby-note">🏃 <b>각자 속도로 풀어요!</b> 친구 이름과 제출 현황만 보여요.<br>점수·등수는 공개 화면에 나오지 않아요!</div>' +
+      '<div class="lvb-list' + (cols2 ? ' lvb-cols2' : '') + '" id="lvbList" data-cols="' + (cols2 ? '2' : '1') + '">' + liveNonRankRowsHTML(room) + '</div>' +
+      '<div class="lvb-help">학생은 QR을 찍거나 주소로 들어와요 · 또는 <b>우리말 과거 시험 → 🔴 실시간 같이 풀기</b>에 방 코드를 넣어도 돼요!</div></div>' +
+    '</div>';
+  } else body = liveGrowthFinalHTML(room);
+  return '<div class="lvb-wrap lg-wrap">' +
+    '<div class="lvb-top"><span class="lvb-brand"><span class="live-dot"></span>실시간 같이 풀기 · 세종대왕의 우리말 맞춤법</span>' +
+      '<span class="lvb-topr"><span class="lvb-state ' + room.status + '">' + stateTxt + '</span>' + liveConnBadgeHTML(room) + '</span></div>' +
+    '<h2 class="lvb-title">' + esc(room.title) + '</h2>' +
+    body +
+    '<div class="lvb-btns">' + btns + '</div>' +
+  '</div>';
+}
 function liveBoardHTML(room) {
+  /* v10.12-off: 성장형은 항상 비경쟁 TV 화면 · 각자 속도는 공개 순위 체크(false)면 비경쟁 화면 */
+  if (livePaceOf(room) === 'together') return liveGrowthBoardHTML(room);
+  if (room.showRank === false) return liveClassBoardHTML(room);
   var s = liveStatsOf(room);
   var url = liveInviteUrl(room);
   var qr = liveQrSvg(url);
@@ -17035,6 +17836,8 @@ function liveJoinByCode(raw, opts) {
       code: code, nonce: desc.nonce, broker: br.id, brokerName: br.name,
       roomId: code + '-' + desc.nonce, topic: liveTopic(code, desc.nonce), conn: found.client,
       title: desc.title || '실시간 같이 풀기', mode: desc.mode || 'choice', total: Number(desc.total) || 0, perQ: Number(desc.perQ) || 0,
+      pace: (desc.pace === 'together') ? 'together' : 'self', showRank: (desc.showRank === true),
+      qCount: null, finalClassMsg: null,
       state: 'lobby', roomState: desc.state || 'lobby', ready: false, joined: 0, readyCount: 0,
       joinedAt: Date.now(), lastMsgAt: Date.now(), connStatus: 'ready', reconnAttempts: 0,
       confirmed: false, joinSent: 0, joinTimer: null, reconnectTimer: null, lastRank: null, lastDone: null
@@ -17143,17 +17946,19 @@ function renderLiveLobby() {
   var ended = ls.roomState === 'ended';
   var connCls = ls.connStatus === 'ready' ? 'on' : 'wait';
   var connTxt = ls.connStatus === 'ready' ? '🟢 연결됨 · ' + esc(ls.brokerName) : '🟡 연결이 끊겨 다시 연결하는 중…';
+  var growLobby = ls.pace === 'together';
   var meta = [];
   if (ls.total) meta.push(ls.total + '문제');
   meta.push(liveModeShort(ls.mode));
+  meta.push(growLobby ? '🌱 함께 1문항씩 (성장형)' : '🏃 각자 속도 풀기');
   if (ls.perQ) meta.push('문항당 ' + ls.perQ + '초');
   var body = '';
   if (ended) {
     body = '<div class="ll-ended">선생님이 이 방을 마감했어요.<br>다음 방에서 또 만나요!</div>';
   } else {
     body = '<div class="ll-wait">' + (ls.ready
-        ? '✅ <b>준비 완료!</b> 선생님이 <b>시작하기</b>를 누르면 문제가 열려요.'
-        : '준비가 되면 아래 <b>🙋 준비 완료</b>를 눌러 주세요.<br>선생님이 시작하면 우리 반 친구들과 <b>동시에</b> 풀기 시작해요!') + '</div>' +
+        ? (growLobby ? '✅ <b>준비 완료!</b> 선생님이 시작하면 <b>1번 문제</b>부터 한 문제씩 함께 풀어요.' : '✅ <b>준비 완료!</b> 선생님이 <b>시작하기</b>를 누르면 문제가 열려요.')
+        : (growLobby ? '준비가 되면 아래 <b>🙋 준비 완료</b>를 눌러 주세요.<br>🌱 한 문제씩 제한시간 안에 함께 풀고, <b>정답·해설·우리 반 정답 수</b>를 같이 확인해요!' : '준비가 되면 아래 <b>🙋 준비 완료</b>를 눌러 주세요.<br>선생님이 시작하면 우리 반 친구들과 <b>동시에</b> 풀기 시작해요!')) + '</div>' +
       '<div class="ll-counts"><span>👥 기다리는 친구 <b>' + Math.max(ls.joined || 0, 1) + '</b>명</span><span>✅ 준비 완료 <b>' + Math.max(ls.readyCount || 0, ls.ready ? 1 : 0) + '</b>명</span></div>' +
       '<div class="ll-live-note">🔒 방이 끝나면 중계 서버에는 아무 기록도 남지 않아요. (임시 방 · 비보관)</div>';
   }
@@ -17176,6 +17981,16 @@ function liveHandleStudentMessage(topic, payload) {
   /* v10.10-off F6: 와치독 시각은 교사가 보낸 신호(state·start·end·final·pong)로만 갱신 — 다른 학생의 join/ready/prog/done 은 무시 */
   if (d.from !== 't') return;
   if (d.k === 'state' || d.k === 'start' || d.k === 'end' || d.k === 'final' || d.k === 'pong') liveStudent.lastMsgAt = Date.now();
+  /* v10.12-off: 성장형 함께 풀기 신호 — 문항 시작·정답 공개·제출 현황·우리 반 결과도 교사 신호로 시각을 갱신해요 */
+  if (d.k === 'qStart' || d.k === 'qReveal' || d.k === 'qCount' || d.k === 'finalClass') liveStudent.lastMsgAt = Date.now();
+  if (d.k === 'qCount') {
+    liveStudent.qCount = { idx: Number(d.idx), submitted: Number(d.submitted) || 0, total: Number(d.total) || 0 };
+    if (S && S.kind === 'live' && S.liveGrowth && !S.finished && S.liveStarted && S.idx === Number(d.idx) && S.answered && !S.liveRevealed) { try { renderQuestion(); } catch (eQC) {} }
+    return;
+  }
+  if (d.k === 'qStart') { liveStudentGrowthQStart(d); return; }
+  if (d.k === 'qReveal') { liveStudentGrowthReveal(d); return; }
+  if (d.k === 'finalClass') { liveUpdateClassLine(d); return; }
   if (d.k === 'state') {
     /* v10.10-off F4: 교사 state의 pks(참가 중인 학생 키)에 내가 있으면 입장이 반영된 것 → join 재전송 중단 */
     if (Array.isArray(d.pks)) {
@@ -17190,7 +18005,7 @@ function liveHandleStudentMessage(topic, payload) {
     liveStudent.readyCount = Number(d.ready) || 0;
     if (d.title) liveStudent.title = d.title;
     if (liveStudent.state === 'lobby') { if (d.state === 'ended') liveStudent.roomState = 'ended'; renderLiveLobby(); }
-    if (d.state === 'ended' && liveStudent.state === 'exam' && S && S.kind === 'live' && !S.finished) finishSession(true);
+    if (d.state === 'ended' && liveStudent.state === 'exam' && S && S.kind === 'live' && !S.finished) finishSession(S.liveGrowth ? false : true);
     return;
   }
   if (d.k === 'pong') return;
@@ -17199,7 +18014,7 @@ function liveHandleStudentMessage(topic, payload) {
     return;
   }
   if (d.k === 'end') {
-    if (liveStudent.state === 'exam' && S && S.kind === 'live' && !S.finished) finishSession(true);
+    if (liveStudent.state === 'exam' && S && S.kind === 'live' && !S.finished) finishSession(S.liveGrowth ? false : true);
     else if (liveStudent.state === 'lobby') { liveStudent.roomState = 'ended'; renderLiveLobby(); }
     return;
   }
@@ -17216,6 +18031,8 @@ function liveStudentStartExam(d) {
   liveStudent.title = d.title || liveStudent.title;
   liveStudent.mode = d.mode || liveStudent.mode;
   liveStudent.perQ = Number(d.perQ) || 0;
+  liveStudent.pace = (d.pace === 'together') ? 'together' : 'self';
+  liveStudent.showRank = (d.showRank === true);
   if (liveStudent.joinTimer) { clearInterval(liveStudent.joinTimer); liveStudent.joinTimer = null; }
   var ml = $('#modalLayer');
   if (ml && !ml.hidden && ml.classList.contains('live-lobby-layer')) closeModal();
@@ -17224,9 +18041,10 @@ function liveStudentStartExam(d) {
     title: d.title || liveStudent.title || '실시간 같이 풀기', student: current,
     code: liveStudent.code, exam: { title: d.title || liveStudent.title || '실시간 같이 풀기', mode: d.mode || 'choice' },
     perQSec: Number(d.perQ) || 0, fixedOrder: true,
-    live: { roomId: liveStudent.roomId, code: liveStudent.code, nonce: liveStudent.nonce }
+    live: { roomId: liveStudent.roomId, code: liveStudent.code, nonce: liveStudent.nonce },
+    liveGrowth: liveStudent.pace === 'together'
   });
-  liveSendProgress();
+  if (liveStudent.pace !== 'together') liveSendProgress();
   liveUpdateExamConnPill();
 }
 function liveSendProgress() {
@@ -17235,6 +18053,64 @@ function liveSendProgress() {
   var done = 0, correct = 0;
   for (var i = 0; i < S.qs.length; i++) { var a = S.answers[i]; if (a) { done++; if (a.correct) correct++; } }
   liveStudent.conn.publish(liveStudent.topic, { k: 'prog', from: 's', sk: S.student.key, done: done, correct: correct, total: S.qs.length, ts: Date.now() });
+}
+/* ═══════════════ v10.12-off: 학생 성장형 함께 풀기 — qStart(문항 열기) · qReveal(우리 반 정답·해설) · qAns(내 답) ═══════════════ */
+function liveStudentGrowthQStart(d) {
+  if (!liveStudent || liveStudent.pace !== 'together') return;
+  if (liveStudent.state !== 'exam' || !S || S.kind !== 'live' || !S.liveGrowth || S.finished) return;
+  var idx = Number(d.idx);
+  if (!(idx >= 0) || idx >= S.qs.length) return;
+  if (idx === S.idx && (S.liveStarted || S.answered || S.liveRevealed)) return;   /* 같은 문항 재수신(늦게 입장한 친구용 재발행)은 무시 */
+  if (idx < S.idx) return;
+  stopLiveQTimer();
+  S.liveStarted = true; S.idx = idx; S.answered = false; S.given = null; S.lastCorrect = null;
+  S.hintShown = false; S.hintUsedThis = false; S.writeDraft = ''; S.lastNote = null; S.timedOutThis = false;
+  S.liveRevealed = false; S.liveReveal = null;
+  S.perQSec = Number(d.perQ) || S.perQSec || 0;
+  S.qEndsAt = Date.now() + Math.max(0, Number(d.remainMs) || 0);
+  renderQuestion();
+  var layer = $('#examLayer'); if (layer) layer.scrollTop = 0;
+}
+function liveStudentGrowthReveal(d) {
+  if (!liveStudent || liveStudent.pace !== 'together') return;
+  if (liveStudent.state !== 'exam' || !S || S.kind !== 'live' || !S.liveGrowth || S.finished) return;
+  var idx = Number(d.idx);
+  if (!S.liveStarted) { S.liveStarted = true; S.idx = idx; }
+  if (idx !== S.idx || S.liveRevealed) return;
+  stopLiveQTimer();
+  if (!S.answered) {
+    /* 시간이 다 돼 답을 내지 못한 경우 — 오답(시간 초과)으로 기록하고 함께 정답을 확인해요 */
+    var q = S.qs[S.idx], item = q.item, qMode = q.mode || S.mode;
+    S.answered = true; S.given = ''; S.lastCorrect = false; S.timedOutThis = true;
+    S.wrongList.push({ itemId: item.id, word: item.correct, given: '' });
+    S.answers[S.idx] = { itemId: item.id, given: '', correct: false, mode: qMode, hint: false, timedOut: true };
+    S.lastNote = noteAnswer(item, false, '', S.student, (S.code || '1'), q.sentence);
+  }
+  var a = S.answers[S.idx]; S.lastCorrect = !!(a && a.correct);
+  S.liveRevealed = true;
+  S.liveReveal = { idx: idx, correctCount: Number(d.correctCount) || 0, totalStudents: Number(d.totalStudents) || Number(d.total) || 0, totalSubmitted: Number(d.totalSubmitted) || 0, correct: d.correct, explanation: d.explanation, tip: d.tip, wrongTop: d.wrongTop || null };
+  renderQuestion();
+}
+function liveSendQAns(idx, given, correct, mode, hint, timedOut) {
+  if (!liveStudent || liveStudent.connStatus !== 'ready' || !liveStudent.conn || !liveStudent.conn.isOpen()) return;
+  if (!S || S.kind !== 'live' || !S.student) return;
+  var st = S.student;
+  liveStudent.conn.publish(liveStudent.topic, {
+    k: 'qAns', from: 's', sk: st.key, name: st.name, num: st.num || '', grade: Number(st.grade) || 0,
+    school: normSchool(st.school || settings.school), classNum: normClassNum(st.classNum || settings.classNum),
+    idx: idx, given: String(given == null ? '' : given), correct: correct ? 1 : 0, mode: mode, hint: !!hint, timedOut: !!timedOut, ts: Date.now()
+  });
+}
+function liveClassLineHTML(d) {
+  if (!d) return '🌱 선생님이 방을 마무리하면 우리 반 성장 결과를 알려 줘요!';
+  var bg = liveGrowthBadgeOf(d);
+  return '🌱 우리 반 평균 <b>' + (Number(d.avg) || 0) + '점</b> · 우리 반 총 맞힌 문제 수 <b>' + (Number(d.totalCorrect) || 0) + ' / ' + (Number(d.totalQuestions) || 0) + '문제</b><br>🏅 ' + bg.icon + ' ' + esc(bg.label) + ' · ' + esc(bg.desc);
+}
+function liveUpdateClassLine(d) {
+  if (!liveStudent) return;
+  liveStudent.finalClassMsg = d || null;
+  var el = $('#liveClassLine');
+  if (el) el.innerHTML = liveClassLineHTML(liveStudent.finalClassMsg);
 }
 function liveStudentDone(rec, result) {
   if (!liveStudent) return;
@@ -17394,6 +18270,9 @@ function liveOnAct(act, el) {
   if (act === 'retry-join') { liveStudentRetryNow(); return; }
   if (act === 'leave') { liveStudentLeave(true); return; }
   if (act === 'start') { liveStartRoom(); return; }
+  if (act === 'reveal') { var rvRoom = liveRoom || liveActiveRoom(); if (rvRoom) liveRevealQuestion(rvRoom, { manual: true }); return; }
+  if (act === 'nextq') { var nxRoom = liveRoom || liveActiveRoom(); if (nxRoom) liveNextQuestion(nxRoom); return; }
+  if (act === 'finishgrow') { liveEndRoom(); if (liveBoardOpen) renderLiveBoardNow(); else scheduleLiveBoardRender(); return; }
   if (act === 'end') {
     var fromBoard = !!(el && el.closest && el.closest('#liveBoardWrap'));
     var room = liveRoom || liveActiveRoom(); if (!room) return;
