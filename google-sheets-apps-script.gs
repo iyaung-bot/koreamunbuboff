@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.2 · v10.9-off)
+ *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.3 · v10.10-off)
  * ═══════════════════════════════════════════════════════════════════════════
  *  준비 (처음 한 번만, 3단계)
  *   1) 구글 스프레드시트를 하나 만들고 → 상단 [확장 프로그램] → [Apps Script]
@@ -25,6 +25,7 @@
  *           오답, 졸업, 연습건수, 도장수)
  *          · 유형 '현황' = 전체 현황(snapshot) 저장 행 — 총점은 앱의 누적 점수
  *          · 유형 '시험' = 우리말 과거시험 판(saveRound) 행 — 총점은 그 판에서 맞힌 문항 수
+ *          · 유형 '실시간' = 실시간 같이 풀기 방(saveRound · round.kind='live') 행 — 총점은 그 방에서 맞힌 문항 수 (v2.3)
  *   [신규 2] '연습기록' 탭 — snapshot 의 recentSentences(연습하기: 문장 따라 쓰기·문장 만들기)를
  *        중복 없이 누적해요. (시각, 번호, 이름, 낱말, 모드, 작성 문장)
  *        같은 (시각·이름·낱말·모드) 행이 이미 있으면 건너뛰어요.
@@ -55,6 +56,13 @@
  *        · 1~41행 높이와 열 너비를 모두 지정해 리포트가 한눈에 들어와요.
  *        · 기능은 v2.1과 그대로 호환돼요(같은 웹 앱 URL·같은 요청 형식).
  *
+ *   [v2.3] 🔴 실시간 우리반 같이 풀기 반영
+ *        · saveRound 의 round.kind 가 'live'(실시간 같이 풀기 방)이면
+ *          '_기록_YYYY-MM' 누적 행의 유형을 '실시간'으로 남겨요. (총점 = 그 방에서 맞힌 문항 수)
+ *        · 교사 기기의 saveSnapshot 은 실시간 결과가 반영된 학생현황 · 오답TOP10 ·
+ *          학생별 NEIS 평가표 · 학생별 진단 리포트 원본을 그대로 담아요.
+ *        · 요청 형식은 v2.2와 100% 호환돼요(같은 웹 앱 URL · 재배포만 해 주세요).
+ *
  *  ── v1.1 그대로 100% 호환 ───────────────────────────────────────────────
  *   · saveRound : '이번 판 요약' · '학생별 기록' · '자주 틀린 단어' 3개 탭 + 같은 roundId 중복 방지 + overwrite
  *   · saveSnapshot : '학생현황'(학교·학년·반·번호·이름 기준 upsert) · '오답TOP10'(지우고 최신 TOP 10 다시 쓰기)
@@ -69,7 +77,7 @@ var SECRET_TOKEN = '';       // 예: 'sjsheet-my-class-secret' — 비워 두면
 var SPREADSHEET_ID = '';     // 비워 두면 이 스크립트가 붙어 있는 구글 시트를 사용해요
 
 var APP_NAME = 'sejong-spelling';
-var APP_VERSION = '2.2';
+var APP_VERSION = '2.3';
 var TZ = 'Asia/Seoul';
 
 /* 기존 시험 판 저장(saveRound)이 쓰는 시트 3개 — 이름과 순서를 바꾸지 마세요. */
@@ -139,7 +147,7 @@ function doGet(e) {
     tokenRequired: SECRET_TOKEN !== '',
     time: new Date().toISOString(),
     dashboard: true,
-    features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard'],
+    features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard', 'liveRound'],
     message: '세종대왕의 우리말 맞춤법 — 구글 시트 연동 서버 v' + APP_VERSION + ' 가 살아 있어요.'
   });
 }
@@ -180,7 +188,7 @@ function doPost(e) {
         tokenRequired: SECRET_TOKEN !== '',
         time: new Date().toISOString(),
         dashboard: true,
-        features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard'],
+        features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard', 'liveRound'],
         message: '연결 성공!'
       });
     }
@@ -248,7 +256,8 @@ function handleSaveRound_(payload) {
     /* v2.0: 이 판을 그 달의 '_기록_YYYY-MM' 탭에도 누적해요. (유형 '시험') */
     var monthAdded = 0, monthSheetName = '';
     try {
-      var roundMonthRows = monthRowsFromRound_(payload.sheets && payload.sheets['학생별 기록'], savedAt);
+      var roundKind = String((payload.round && payload.round.kind) || '').trim();
+      var roundMonthRows = monthRowsFromRound_(payload.sheets && payload.sheets['학생별 기록'], savedAt, roundKind);
       if (roundMonthRows.length) {
         var mr = appendMonthRows_(ss, monthKeyOf_(savedAt), roundMonthRows);
         monthAdded = mr.added;
@@ -483,7 +492,7 @@ function monthRowsFromSnapshot_(students, opts) {
 }
 
 /* saveRound 의 '학생별 기록' rows → 월별 누적 행들 (유형 '시험', 총점=맞힌 문항 수) */
-function monthRowsFromRound_(spec, savedAt) {
+function monthRowsFromRound_(spec, savedAt, roundKind) {
   var rows = (spec && Array.isArray(spec.rows)) ? spec.rows : [];
   if (!rows.length) return [];
   var headers = (spec && Array.isArray(spec.headers) && spec.headers.length) ? spec.headers : DEFAULT_HEADERS['학생별 기록'];
@@ -496,6 +505,8 @@ function monthRowsFromRound_(spec, savedAt) {
     return v == null ? '' : v;
   }
   var when = kstFormat_(savedAt || new Date(), 'yyyy-MM-dd HH:mm:ss');
+  /* v2.3: 실시간 같이 풀기 방(round.kind === 'live')은 유형을 '실시간'으로 구분해요 */
+  var logType = (String(roundKind || '').trim() === 'live') ? '실시간' : '시험';
   var out = [];
   rows.forEach(function (r) {
     if (!Array.isArray(r)) return;
@@ -505,7 +516,7 @@ function monthRowsFromRound_(spec, savedAt) {
     var wrongWords = String(cell(r, '틀린 낱말')).trim();
     var wrongN = wrongWords ? wrongWords.split(/[,;·\/]/).filter(function (s) { return String(s).trim() !== ''; }).length : 0;
     out.push([
-      when, '시험', String(cell(r, '학교')).trim(), String(cell(r, '학년')).trim(), String(cell(r, '반')).trim(),
+      when, logType, String(cell(r, '학교')).trim(), String(cell(r, '학년')).trim(), String(cell(r, '반')).trim(),
       num, name,
       numOrZero_(cell(r, '맞힌 문항')), '', '', '', wrongN, '', '', ''
     ]);

@@ -1852,13 +1852,13 @@ body{
   .stamp-name{font-size:9.5px}
 }
 
-/* v10.9-off: 선생님 미리보기 모드 배지 · 미리보기 안내 칩 */
+/* v10.10-off: 선생님 미리보기 모드 배지 · 미리보기 안내 칩 */
 .teacher-preview-badge{position:sticky;top:58px;z-index:35;display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 10px;padding:7px 10px;border-radius:12px;background:#FFF4D6;border:1.5px solid #E6C56A;color:#6B4A00;font-size:12px;font-weight:800;line-height:1.35;text-align:center;box-shadow:0 4px 12px -8px rgba(92,62,24,.45)}
 .teacher-preview-badge[hidden]{display:none}
 .bs-chip.preview{background:#FFF4D6;color:#6B4A00}
 @media (max-width:520px){.teacher-preview-badge{font-size:11px;padding:6px 8px;border-radius:10px}}
 
-/* ═══════════════ v10.9-off: ✍️ 연습하기 (문장 따라 쓰기 · 문장 만들기) ═══════════════ */
+/* ═══════════════ v10.10-off: ✍️ 연습하기 (문장 따라 쓰기 · 문장 만들기) ═══════════════ */
 #tab-practice .practice-card{display:flex;flex-direction:column;gap:12px}
 .pt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pt-pair{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -1937,6 +1937,222 @@ body{
   .app-footer{font-size:9.5px;gap:4px;padding:0 4px}
   .app-footer-icon{flex-basis:16px;width:16px;height:16px}
 }
+
+/* ═════════════ v10.10-off: 🔴 실시간 우리반 같이 풀기 (한지 & 먹빛 모던 · 단청 주홍) ═════════════ */
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#BE3A2B;box-shadow:0 0 0 3px rgba(190,58,43,.18);margin-right:5px;vertical-align:1px;animation:livePulse 1.6s infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.4}}
+.live-invite{display:flex;gap:9px;align-items:flex-start;background:#FFF4E8;border:1.5px solid #E2A08E;border-radius:16px;padding:10px 12px;margin:10px 0 2px;font-size:13px;line-height:1.5;color:#5A2A1A;text-align:left}
+.live-invite .li-ico{font-size:18px;line-height:1.25}
+.live-invite b{color:#8E2C1F}
+.live-entry-box{margin-top:12px;padding:12px;border-radius:16px;background:#FFF7EE;border:1.5px solid #E7C2B3}
+.live-entry-head{display:flex;align-items:center;gap:6px;font-weight:900;color:#8E2C1F;font-size:14.5px;margin-bottom:4px}
+.live-entry-card{border:1.5px solid #E2A08E;background:linear-gradient(180deg,#FFFDF8 0%,#FFF4E8 100%)}
+.btn.live-btn{background:#BE3A2B;color:#fff;border:1px solid #9E2A2B}
+.btn.live-btn:hover{background:#A32F22}
+.btn.live-btn:disabled{opacity:.55}
+.btn.live-end{background:#2B2420;color:#FFF3DE;border:1px solid #2B2420}
+.btn.live-end:hover{background:#3A302A}
+.live-badge{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;line-height:1.35;border:1px solid transparent}
+.live-badge.on{background:#E6F4EB;color:#16603A;border-color:#B9DEC7}
+.live-badge.wait{background:#FBF0D8;color:#7A5208;border-color:#E6C56A}
+.live-badge.off{background:#FBE8E4;color:#8E2C1F;border-color:#E2A08E}
+.live-retry{margin-left:2px;border:1px solid #C77B6B;background:#FFF7F4;color:#8E2C1F;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.live-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.live-card-sub{font-size:12.5px;color:var(--quiet);font-weight:700;line-height:1.5}
+.live-badge-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.live-form{display:flex;flex-direction:column;gap:9px}
+.live-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.live-form-note{margin:0;font-size:12.5px;line-height:1.55}
+.live-open-row{display:flex;justify-content:flex-start}
+.live-open-row .btn{width:100%}
+.live-open-status{font-size:12.5px;font-weight:800;min-height:18px}
+.live-open-status.err{color:#8E2C1F}
+.live-state-pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;vertical-align:2px;margin-left:4px;border:1px solid transparent}
+.live-state-pill.lobby{background:#FBF0D8;color:#7A5208;border-color:#E6C56A}
+.live-state-pill.running{background:#FBE8E4;color:#8E2C1F;border-color:#E2A08E}
+.live-state-pill.ended{background:#EFE7DA;color:#4A4239;border-color:#D9CDBA}
+.live-room-name{font-family:var(--ff-title);font-weight:400;font-size:21px;color:var(--ink);line-height:1.3;margin-top:4px;word-break:keep-all}
+.live-room-meta{font-size:12.5px;color:var(--quiet);font-weight:700;margin:2px 0 10px}
+.live-room-grid{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr);gap:14px;align-items:start}
+.live-code-col{display:flex;flex-direction:column;gap:7px;align-items:stretch;background:var(--fill);border:1px solid var(--line);border-radius:18px;padding:11px}
+.live-code-label{font-size:11.5px;font-weight:800;color:var(--quiet);letter-spacing:.02em;text-align:center}
+.live-code-big{font-family:var(--ff-title);font-weight:400;font-size:34px;letter-spacing:.16em;padding-left:.16em;color:var(--burgundy);text-align:center;line-height:1.15;background:var(--gold-soft);border-radius:14px;padding:8px 4px;white-space:nowrap;overflow:hidden}
+.live-qr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.live-qr svg{width:100%;max-width:150px;height:auto;display:block}
+.live-qr small{font-size:11px;color:var(--quiet);font-weight:700;text-align:center}
+.live-url{font-size:10.5px;color:var(--quiet);font-weight:700;word-break:break-all;line-height:1.45;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 7px;max-height:66px;overflow-y:auto}
+.live-room-main{display:flex;flex-direction:column;gap:9px;min-width:0}
+.live-counts{display:flex;flex-wrap:wrap;gap:6px}
+.live-count-chip{display:inline-flex;align-items:baseline;gap:4px;font-size:12px;font-weight:800;color:var(--quiet);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.live-count-chip b{font-family:var(--ff-title);font-weight:400;font-size:17px;color:var(--burgundy);line-height:1}
+.live-mini-board{background:linear-gradient(180deg,#2A1A17 0%,#16110E 100%);border-radius:18px;padding:9px 10px;display:flex;flex-direction:column;gap:5px;max-height:250px;overflow-y:auto;border:1px solid #3A2A24}
+.live-room-btns{display:flex;flex-wrap:wrap;gap:7px}
+.live-room-btns .btn{flex:1 1 120px}
+.live-ended-note{margin:0;font-size:12px}
+.live-history{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.live-history-title{font-size:12.5px;font-weight:900;color:var(--quiet)}
+.live-hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--fill);border:1px solid var(--line);border-radius:12px;padding:7px 9px}
+.live-hist-main{display:flex;flex-direction:column;min-width:0;gap:1px}
+.live-hist-main b{font-size:13px;color:var(--ink)}
+.live-hist-main span{font-size:11.5px;color:var(--quiet);font-weight:700}
+.live-hist-btns{display:flex;gap:5px;flex-wrap:wrap}
+
+/* 실시간 순위 줄 (교사 미니 보드 + TV 점수판 공통 · 어두운 배경) */
+.lvb-empty{font-size:13px;color:#D8CBB6;font-weight:700;text-align:center;line-height:1.6;padding:14px 6px}
+.lvb-empty b{color:#F7D88C}
+.lvb-row{display:grid;grid-template-columns:24px minmax(64px,1.1fr) minmax(40px,1.6fr) 40px 48px auto;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(247,216,140,.16);border-radius:12px;padding:5px 8px;min-height:34px}
+.lvb-row.top1{background:rgba(247,216,140,.18);border-color:rgba(247,216,140,.55)}
+.lvb-row.top2{background:rgba(255,255,255,.11);border-color:rgba(247,216,140,.36)}
+.lvb-row.top3{background:rgba(200,150,62,.13);border-color:rgba(247,216,140,.3)}
+.lvb-row.left{opacity:.5}
+.lvb-rank{font-family:var(--ff-title);font-weight:400;font-size:16px;color:#F7D88C;text-align:center;line-height:1}
+.lvb-name{font-size:13.5px;font-weight:800;color:#F8F0DF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lvb-name small{font-size:11px;color:#CFC3AE;font-weight:700}
+.lvb-track{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;min-width:36px}
+.lvb-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#C8963E,#F7D88C);transition:width .35s ease}
+.lvb-row.top1 .lvb-track i{background:linear-gradient(90deg,#E0A94A,#FFE29A)}
+.lvb-prog{font-size:11.5px;font-weight:800;color:#D8CBB6;text-align:right;white-space:nowrap}
+.lvb-score{font-family:var(--ff-title);font-weight:400;font-size:17px;color:#F7D88C;text-align:right;white-space:nowrap;line-height:1}
+.lvb-score small{font-family:var(--ff-body);font-size:10px;font-weight:800;color:#CFC3AE;margin-left:1px}
+.lvb-state-st{white-space:nowrap;text-align:right}
+.lvb-st{font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;display:inline-block}
+.lvb-st.done{background:#1E7A46;color:#EAFBF1}
+.lvb-st.play{background:rgba(247,216,140,.2);color:#F7D88C}
+.lvb-st.ready{background:#2F618B;color:#EAF3FF}
+.lvb-st.wait{background:rgba(255,255,255,.12);color:#D8CBB6}
+.lvb-st.left{background:rgba(255,255,255,.1);color:#B8AB96}
+
+/* 교사 TV 전체화면 실시간 점수판 */
+.modal-layer.live-layer{padding:0;align-items:stretch;justify-content:stretch;background:radial-gradient(circle at 50% 0%,#2A1A17 0%,#120E0B 62%);z-index:96}
+.modal-layer.live-layer .modal{max-width:none;width:100%;max-height:none;min-height:100vh;min-height:100dvh;border-radius:0;background:transparent;border:0;box-shadow:none;color:#F8F0DF;padding:18px 18px calc(22px + var(--safe-b));animation:none;overflow-y:auto}
+.lvb-wrap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:1180px;margin:0 auto}
+.lvb-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lvb-brand{font-size:13px;font-weight:800;color:#D9B86C;letter-spacing:.04em}
+.lvb-topr{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.lvb-state{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:rgba(200,150,62,.18);color:#F0CE82}
+.lvb-state.running{background:rgba(190,58,43,.32);color:#FFD9CE}
+.lvb-state.ended{background:rgba(255,255,255,.12);color:#CFC3AE}
+.modal-layer.live-layer .live-badge.on{background:rgba(30,122,70,.28);color:#B7F0CF;border-color:rgba(120,220,160,.35)}
+.modal-layer.live-layer .live-badge.wait{background:rgba(200,150,62,.22);color:#F7D88C;border-color:rgba(247,216,140,.35)}
+.modal-layer.live-layer .live-badge.off{background:rgba(190,58,43,.3);color:#FFD3C8;border-color:rgba(255,170,150,.4)}
+.modal-layer.live-layer .live-retry{background:rgba(255,255,255,.1);color:#FFE2DA;border-color:rgba(255,200,190,.45)}
+.lvb-title{font-family:var(--ff-title);font-weight:400;font-size:clamp(22px,3.4vw,34px);color:#FFF7E6;text-align:center;line-height:1.25;word-break:keep-all}
+.lvb-grid{display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);gap:20px;align-items:start}
+.lvb-left{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(247,216,140,.22);border-radius:22px;padding:14px 12px}
+.lvb-qr{background:#fff;border-radius:16px;padding:8px;width:100%;max-width:230px;display:flex;justify-content:center}
+.lvb-qr svg{width:100%;height:auto;display:block}
+.lvb-code-label{font-size:12px;letter-spacing:.28em;color:#D9B86C;font-weight:800;margin-top:4px}
+.lvb-code{font-family:var(--ff-title);font-weight:400;font-size:clamp(36px,5.4vw,60px);line-height:1.05;letter-spacing:.14em;color:#F7D88C;text-shadow:0 3px 0 rgba(0,0,0,.35);white-space:nowrap;padding-left:.14em;max-width:100%}
+.lvb-url{font-size:10.5px;color:#B9AC97;font-weight:700;word-break:break-all;text-align:center;line-height:1.45;max-width:100%}
+.lvb-right{display:flex;flex-direction:column;gap:9px;min-width:0}
+.lvb-counts{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.lvb-c{display:inline-flex;align-items:baseline;gap:5px;font-size:13px;font-weight:800;color:#CFC3AE;background:rgba(255,255,255,.07);border:1px solid rgba(247,216,140,.2);border-radius:999px;padding:5px 12px}
+.lvb-c b{font-family:var(--ff-title);font-weight:400;font-size:22px;color:#F7D88C;line-height:1}
+.lvb-list{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto;padding-right:2px}
+.lvb-list .lvb-row{min-height:40px;padding:6px 10px;border-radius:14px}
+.lvb-list .lvb-name{font-size:15px}
+.lvb-list .lvb-rank{font-size:19px}
+.lvb-list .lvb-score{font-size:20px}
+.lvb-list .lvb-prog{font-size:12.5px}
+.lvb-list .lvb-st{font-size:11.5px}
+.lvb-help{font-size:12px;color:#B9AC97;font-weight:700;text-align:center;line-height:1.5}
+.lvb-help b{color:#F7D88C}
+.lvb-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.lvb-btn{min-width:130px}
+.modal-layer.live-layer .btn.gold{background:#C8963E;color:#231507;border-color:#E3B767;font-weight:900}
+.modal-layer.live-layer .btn.lvb-end{background:#BE3A2B;color:#fff;border-color:#E2A08E;font-weight:900}
+.modal-layer.live-layer .btn.ghost{background:rgba(255,255,255,.12);color:#F4E9D2}
+.modal-layer.live-layer .btn:disabled{opacity:.5}
+
+/* 학생 대기실 모달 */
+.modal-layer.live-lobby-layer .modal{padding-top:14px}
+.ll-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ll-head-t{display:flex;align-items:center;gap:4px;font-family:var(--ff-title);font-weight:400;font-size:20px;color:#8E2C1F}
+.ll-title{font-size:15px;font-weight:900;color:var(--ink);line-height:1.4}
+.ll-code-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--gold-soft);border:1px solid #E6CF9F;border-radius:14px;padding:7px 10px}
+.ll-code-label{font-size:11px;font-weight:800;color:var(--gold-ink)}
+.ll-code{font-family:var(--ff-title);font-weight:400;font-size:26px;letter-spacing:.14em;color:var(--burgundy);line-height:1}
+.ll-meta{font-size:11.5px;font-weight:800;color:var(--quiet);margin-left:auto}
+.ll-who{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.ll-av{width:38px;height:38px;border-radius:50%;background:var(--burgundy);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-family:var(--ff-title);font-size:17px;flex-shrink:0}
+.ll-who b{display:block;font-size:14px;color:var(--ink)}
+.ll-who small{font-size:11.5px;color:var(--quiet);font-weight:700}
+.ll-body{display:flex;flex-direction:column;gap:8px}
+.ll-wait{font-size:13.5px;font-weight:700;color:#4A4239;line-height:1.6;background:#FFF7EE;border:1px solid #E7C2B3;border-radius:14px;padding:9px 11px;text-align:center}
+.ll-wait b{color:#8E2C1F}
+.ll-counts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ll-counts span{font-size:12.5px;font-weight:800;color:var(--quiet);background:var(--fill);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.ll-counts b{color:var(--burgundy);font-size:14px}
+.ll-live-note{font-size:11px;color:var(--faint);font-weight:700;text-align:center;line-height:1.45}
+.ll-btns{display:flex;flex-direction:column;gap:7px}
+.ll-ready.is-ready{background:var(--win);border-color:var(--win);color:#fff;opacity:1}
+.ll-ended{font-size:14px;font-weight:800;color:#8E2C1F;background:#FBE8E4;border:1px solid #E2A08E;border-radius:14px;padding:12px;text-align:center;line-height:1.6}
+
+/* 시험 화면 실시간 연결 표시 · 문항 제한시간 */
+.live-conn-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;background:#EFE7DA;color:#4A4239}
+.live-conn-pill.on{background:#E6F4EB;color:#16603A}
+.live-conn-pill.wait{background:#FBF0D8;color:#7A5208}
+.live-conn-pill.off{background:#EFE7DA;color:#6A6157}
+.q-timer{display:inline-block;font-weight:900;color:var(--burgundy);background:var(--burgundy-soft);border-radius:999px;padding:1px 8px;margin-left:4px}
+.q-timer.warn{background:#BE3A2B;color:#fff}
+.status-pill.live{background:var(--burgundy-soft);color:#8E2C1F;border:1px solid #E2A08E}
+.ms-badge.live{background:var(--burgundy-soft);color:#8E2C1F}
+
+@media (max-width:820px){
+  .live-room-grid{grid-template-columns:1fr}
+  .live-code-col{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .live-code-label{width:100%}
+  .live-code-big{flex:1 1 100%;font-size:30px}
+  .live-qr{flex:0 0 128px}
+  .live-qr svg{max-width:104px}
+  .live-url{flex:1 1 100%}
+  .lvb-grid{grid-template-columns:1fr;gap:12px}
+  .lvb-left{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .lvb-qr{max-width:150px;flex:0 0 150px}
+  .lvb-code{font-size:34px}
+  .lvb-code-label{width:100%;text-align:center}
+  .lvb-url{width:100%}
+  .lvb-list{max-height:none}
+}
+@media (max-width:520px){
+  .live-form-grid{grid-template-columns:1fr 1fr}
+  .lvb-row{grid-template-columns:20px minmax(52px,1fr) minmax(30px,1fr) 34px 42px auto;gap:5px;padding:5px 6px}
+  .lvb-name{font-size:12.5px}
+  .lvb-score{font-size:16px}
+  .lvb-st{font-size:10px;padding:2px 5px}
+}
+
+/* 짧은 가로 화면(844×390 등) — 점수판·대기실을 한 화면에 컴팩트하게 */
+@media (max-height:520px){
+  .modal-layer.live-layer .modal{padding:8px 14px}
+  .lvb-title{font-size:20px}
+  .lvb-qr{max-width:118px;padding:4px}
+  .lvb-code{font-size:30px}
+  .lvb-code-label{font-size:10px;letter-spacing:.18em}
+  .lvb-url{font-size:9.5px;line-height:1.35}
+  .lvb-left{padding:8px;gap:4px}
+  .lvb-right{gap:5px}
+  .lvb-counts{gap:5px}
+  .lvb-c{padding:3px 9px;font-size:12px}
+  .lvb-c b{font-size:17px}
+  .lvb-list{max-height:none}
+  .lvb-list .lvb-row{min-height:32px;padding:4px 9px}
+  .lvb-help{font-size:11px}
+  .lvb-btn{min-height:38px}
+  .modal-layer.live-lobby-layer .modal{padding:8px 14px;gap:4px}
+  .ll-head-t{font-size:17px}
+  .ll-title{font-size:13.5px}
+  .ll-code-row{padding:4px 8px}
+  .ll-code{font-size:21px}
+  .ll-who{padding:5px 8px}
+  .ll-av{width:30px;height:30px;font-size:14px}
+  .ll-body{gap:4px}
+  .ll-wait{padding:6px 8px;font-size:12.5px}
+  .ll-live-note{display:none}
+  .ll-btns{flex-direction:row;gap:6px}
+  .ll-btns .btn{flex:1 1 0;min-height:40px}
+}
+
 </style>
 </head>
 <body>
@@ -1960,6 +2176,9 @@ body{
         <div class="pa-portrait"><img id="heroImg" alt="세종대왕"></div>
       </div>
       <div class="pa-quote" id="heroSpeech"><span class="q" aria-hidden="true">“</span><span><b>어서 오렴!</b> 오늘은 어떤 우리말을 배워 볼까?</span></div>
+
+      <!-- v10.10-off: 실시간 같이 풀기 초대 링크(?live=)로 들어왔을 때 안내 -->
+      <div class="live-invite" id="liveInviteBanner" hidden></div>
 
       <div class="pa-saved" id="savedLoginBox" hidden>
         <div class="sl-head"><span class="sl-ico" aria-hidden="true">👋</span><span id="savedLoginLabel"></span></div>
@@ -2031,7 +2250,7 @@ body{
         <span class="rt"><b>학생 기록하기</b><small>다음에 이 기기에서 바로 로그인할 수 있어요</small></span>
       </label>
 
-      <div class="pa-foot">세종대왕의 우리말 맞춤법 v10.9-off · 배포용 · 서버 없음</div>
+      <div class="pa-foot">세종대왕의 우리말 맞춤법 v10.10-off · 배포용 · 서버 없음</div>
       <!-- 저작권 푸터 (첫 화면 맨 아래) -->
       <footer class="app-footer start-footer" role="contentinfo"><span class="app-footer-icon" aria-hidden="true"></span><span class="app-footer-text">© 2027 쫑디쌤 · 교육 목적 무료 이용 (무단 재배포·상업적 이용 금지)</span></footer>
     </div>
@@ -2177,6 +2396,17 @@ body{
             <button class="btn primary" id="btnEnterExamCode" type="button">입장</button>
           </div>
           <div id="activeExamsList" class="active-exams"></div>
+          <!-- v10.10-off: 🔴 실시간 같이 풀기 입장 -->
+          <div class="live-entry-box" id="quizLiveEntry">
+            <div class="live-entry-head"><span class="live-dot"></span>🔴 실시간 같이 풀기</div>
+            <p class="muted">선생님이 연 방에 들어가면 우리 반 친구들과 <b>동시에</b> 문제를 풀고, 점수가 교실 TV에 실시간으로 떠요!</p>
+            <div class="code-row">
+              <input id="quizLiveCode" type="text" maxlength="6" placeholder="방 코드 6자리 (예: K7M2Q9)" aria-label="실시간 같이 풀기 방 코드 6자리" autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <button class="btn live-btn" id="btnEnterQuizLive" type="button">🔴 입장</button>
+            </div>
+            <div class="err-msg" id="quizLiveErr" style="display:none"></div>
+            <div id="quizLiveStatus" class="muted"></div>
+          </div>
         </div>
       </section>
 
@@ -2209,7 +2439,7 @@ body{
             <h2>🏫 우리말 과거 시험</h2>
             <button class="btn small teal" id="btnExamTabModal" type="button">코드 입력 모달로 열기</button>
           </div>
-          <p class="tab-sub">선생님이 알려 준 <b>4자리 시험 코드</b>를 넣어 우리 반 과거시험에 응시하고, 지금까지 본 시험의 <b>나의 점수</b>를 한눈에 확인해요.</p>
+          <p class="tab-sub">선생님이 알려 준 <b>4자리 시험 코드</b>로 과거시험에 응시하거나, <b>🔴 실시간 같이 풀기</b> 방 코드로 우리 반 친구들과 <b>동시에</b> 풀어요. 지금까지 본 시험의 <b>나의 점수</b>도 한눈에 확인해요.</p>
         </div>
         <div class="card exam-tab-card">
           <h3 class="ts-title">🏫 시험 코드로 입장</h3>
@@ -2220,6 +2450,17 @@ body{
           </div>
           <div class="err-msg" id="examTabErr"></div>
           <div id="examTabActive" class="active-exams"></div>
+        </div>
+        <!-- v10.10-off: 🔴 실시간 같이 풀기 (방 코드 입장 → 대기실 → 동시 풀이) -->
+        <div class="card live-entry-card" id="examLiveCard">
+          <h3 class="ts-title"><span class="live-dot"></span>🔴 실시간 같이 풀기</h3>
+          <p class="muted">선생님이 연 <b>방 코드 6자리</b>를 넣으면 <b>대기실</b>에 들어가요. 선생님이 <b>시작하기</b>를 누르면 우리 반 친구들과 <b>같이</b> 문제를 풀고, 내 점수가 교실 TV에 실시간으로 떠요!</p>
+          <div class="code-row">
+            <input id="examLiveCode" type="text" maxlength="6" placeholder="방 코드 6자리 (예: K7M2Q9)" aria-label="실시간 같이 풀기 방 코드 6자리" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button class="btn live-btn" id="examLiveGo" type="button">🔴 입장</button>
+          </div>
+          <div class="err-msg" id="examLiveErr" style="display:none"></div>
+          <div id="examLiveStatus" class="muted"></div>
         </div>
         <div class="card my-scores-card" id="myScoresCard">
           <div class="ms-head">
@@ -2233,7 +2474,7 @@ body{
         </div>
       </section>
 
-      <!-- ⑤ v10.9-off: ✍️ 연습하기 (문장 따라 쓰기 · 문장 만들기) -->
+      <!-- ⑤ v10.10-off: ✍️ 연습하기 (문장 따라 쓰기 · 문장 만들기) -->
       <section class="tab" id="tab-practice" hidden>
         <div class="tab-head">
           <div class="tab-title-row">
@@ -2389,6 +2630,8 @@ body{
 
           <!-- 교사: 우리말 과거시험 -->
           <div id="ts-exams" class="ts-pane" hidden>
+            <!-- v10.10-off: 🔴 실시간 같이 풀기 교사 패널 (방 열기 · 코드/QR · TV 실시간 점수판) -->
+            <div class="card live-teacher-card" id="liveTeacherCard"><div id="liveTeacherPanel"></div></div>
             <div class="card exam-builder">
               <h3>🏫 우리말 과거시험 만들기</h3>
               <div class="field">
@@ -2612,7 +2855,7 @@ body{
                 <label class="btn ghost file-btn">⬆ JSON 백업 복원<input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
               </div>
             </div>
-            <div class="app-version">세종대왕의 우리말 맞춤법 <b>v10.9-off</b> · 배포용 · 서버 없음 · 💾 이 기기 저장 / 📗 구글 시트 연결 가능</div>
+            <div class="app-version">세종대왕의 우리말 맞춤법 <b>v10.10-off</b> · 배포용 · 서버 없음 · 💾 이 기기 저장 / 📗 구글 시트 연결 가능</div>
             <div class="card settings-card danger-zone">
               <h3>🧹 기록 초기화</h3>
               <p class="muted">‘학습 기록 초기화’는 기록·오답·통계·시험 결과만 지워요(학생 명단·설정·시험지는 남아요). ‘전체 데이터 초기화’는 모든 것을 처음 상태로 되돌려요.</p>
@@ -2653,7 +2896,7 @@ body{
 <!-- v10.3: 구글 시트 연동용 Apps Script 코드 (앱 안 [📋 Apps Script 코드 복사] 버튼이 이 내용을 복사해요) -->
 <script type="text/plain" id="gsheetAppsScriptCode" hidden>/**
  * ═══════════════════════════════════════════════════════════════════════════
- *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.2 · v10.9-off)
+ *  세종대왕의 우리말 맞춤법 — Google Sheets 연동용 Apps Script (v2.3 · v10.10-off)
  * ═══════════════════════════════════════════════════════════════════════════
  *  준비 (처음 한 번만, 3단계)
  *   1) 구글 스프레드시트를 하나 만들고 → 상단 [확장 프로그램] → [Apps Script]
@@ -2678,6 +2921,7 @@ body{
  *           오답, 졸업, 연습건수, 도장수)
  *          · 유형 '현황' = 전체 현황(snapshot) 저장 행 — 총점은 앱의 누적 점수
  *          · 유형 '시험' = 우리말 과거시험 판(saveRound) 행 — 총점은 그 판에서 맞힌 문항 수
+ *          · 유형 '실시간' = 실시간 같이 풀기 방(saveRound · round.kind='live') 행 — 총점은 그 방에서 맞힌 문항 수 (v2.3)
  *   [신규 2] '연습기록' 탭 — snapshot 의 recentSentences(연습하기: 문장 따라 쓰기·문장 만들기)를
  *        중복 없이 누적해요. (시각, 번호, 이름, 낱말, 모드, 작성 문장)
  *        같은 (시각·이름·낱말·모드) 행이 이미 있으면 건너뛰어요.
@@ -2708,6 +2952,13 @@ body{
  *        · 1~41행 높이와 열 너비를 모두 지정해 리포트가 한눈에 들어와요.
  *        · 기능은 v2.1과 그대로 호환돼요(같은 웹 앱 URL·같은 요청 형식).
  *
+ *   [v2.3] 🔴 실시간 우리반 같이 풀기 반영
+ *        · saveRound 의 round.kind 가 'live'(실시간 같이 풀기 방)이면
+ *          '_기록_YYYY-MM' 누적 행의 유형을 '실시간'으로 남겨요. (총점 = 그 방에서 맞힌 문항 수)
+ *        · 교사 기기의 saveSnapshot 은 실시간 결과가 반영된 학생현황 · 오답TOP10 ·
+ *          학생별 NEIS 평가표 · 학생별 진단 리포트 원본을 그대로 담아요.
+ *        · 요청 형식은 v2.2와 100% 호환돼요(같은 웹 앱 URL · 재배포만 해 주세요).
+ *
  *  ── v1.1 그대로 100% 호환 ───────────────────────────────────────────────
  *   · saveRound : '이번 판 요약' · '학생별 기록' · '자주 틀린 단어' 3개 탭 + 같은 roundId 중복 방지 + overwrite
  *   · saveSnapshot : '학생현황'(학교·학년·반·번호·이름 기준 upsert) · '오답TOP10'(지우고 최신 TOP 10 다시 쓰기)
@@ -2722,7 +2973,7 @@ var SECRET_TOKEN = '';       // 예: 'sjsheet-my-class-secret' — 비워 두면
 var SPREADSHEET_ID = '';     // 비워 두면 이 스크립트가 붙어 있는 구글 시트를 사용해요
 
 var APP_NAME = 'sejong-spelling';
-var APP_VERSION = '2.2';
+var APP_VERSION = '2.3';
 var TZ = 'Asia/Seoul';
 
 /* 기존 시험 판 저장(saveRound)이 쓰는 시트 3개 — 이름과 순서를 바꾸지 마세요. */
@@ -2792,7 +3043,7 @@ function doGet(e) {
     tokenRequired: SECRET_TOKEN !== '',
     time: new Date().toISOString(),
     dashboard: true,
-    features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard'],
+    features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard', 'liveRound'],
     message: '세종대왕의 우리말 맞춤법 — 구글 시트 연동 서버 v' + APP_VERSION + ' 가 살아 있어요.'
   });
 }
@@ -2833,7 +3084,7 @@ function doPost(e) {
         tokenRequired: SECRET_TOKEN !== '',
         time: new Date().toISOString(),
         dashboard: true,
-        features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard'],
+        features: ['monthlyLog', 'practiceLog', 'dashboard', 'menu', 'neis', 'studentDashboard', 'liveRound'],
         message: '연결 성공!'
       });
     }
@@ -2901,7 +3152,8 @@ function handleSaveRound_(payload) {
     /* v2.0: 이 판을 그 달의 '_기록_YYYY-MM' 탭에도 누적해요. (유형 '시험') */
     var monthAdded = 0, monthSheetName = '';
     try {
-      var roundMonthRows = monthRowsFromRound_(payload.sheets && payload.sheets['학생별 기록'], savedAt);
+      var roundKind = String((payload.round && payload.round.kind) || '').trim();
+      var roundMonthRows = monthRowsFromRound_(payload.sheets && payload.sheets['학생별 기록'], savedAt, roundKind);
       if (roundMonthRows.length) {
         var mr = appendMonthRows_(ss, monthKeyOf_(savedAt), roundMonthRows);
         monthAdded = mr.added;
@@ -3136,7 +3388,7 @@ function monthRowsFromSnapshot_(students, opts) {
 }
 
 /* saveRound 의 '학생별 기록' rows → 월별 누적 행들 (유형 '시험', 총점=맞힌 문항 수) */
-function monthRowsFromRound_(spec, savedAt) {
+function monthRowsFromRound_(spec, savedAt, roundKind) {
   var rows = (spec && Array.isArray(spec.rows)) ? spec.rows : [];
   if (!rows.length) return [];
   var headers = (spec && Array.isArray(spec.headers) && spec.headers.length) ? spec.headers : DEFAULT_HEADERS['학생별 기록'];
@@ -3149,6 +3401,8 @@ function monthRowsFromRound_(spec, savedAt) {
     return v == null ? '' : v;
   }
   var when = kstFormat_(savedAt || new Date(), 'yyyy-MM-dd HH:mm:ss');
+  /* v2.3: 실시간 같이 풀기 방(round.kind === 'live')은 유형을 '실시간'으로 구분해요 */
+  var logType = (String(roundKind || '').trim() === 'live') ? '실시간' : '시험';
   var out = [];
   rows.forEach(function (r) {
     if (!Array.isArray(r)) return;
@@ -3158,7 +3412,7 @@ function monthRowsFromRound_(spec, savedAt) {
     var wrongWords = String(cell(r, '틀린 낱말')).trim();
     var wrongN = wrongWords ? wrongWords.split(/[,;·\/]/).filter(function (s) { return String(s).trim() !== ''; }).length : 0;
     out.push([
-      when, '시험', String(cell(r, '학교')).trim(), String(cell(r, '학년')).trim(), String(cell(r, '반')).trim(),
+      when, logType, String(cell(r, '학교')).trim(), String(cell(r, '학년')).trim(), String(cell(r, '반')).trim(),
       num, name,
       numOrZero_(cell(r, '맞힌 문항')), '', '', '', wrongN, '', '', ''
     ]);
@@ -4327,11 +4581,12 @@ const LS = {
   customitems: 'sj_spell_custom_items_v1',
   qrCollapsed: 'sj_spell_qr_collapsed_v1',   /* v10.6-off: 첫 화면 QR 카드 접기 상태 */
   badges: 'sj_spell_badges_v1',  /* v10.7-off: 배지·단계 도장(기기 저장) */
-  practice: 'sj_spell_practice_v1'   /* v10.9-off: 연습하기(문장 따라 쓰기·문장 만들기) 기록 */
+  practice: 'sj_spell_practice_v1',   /* v10.10-off: 연습하기(문장 따라 쓰기·문장 만들기) 기록 */
+  live: 'sj_spell_live_rooms_v1'   /* v10.10-off: 실시간 같이 풀기 방 기록(교사 기기 저장) */
 };
 const SESSION_CUR = 'sj_spell_current_v1';
 const SESSION_TEACHER = 'sj_spell_teacher_unlocked';
-const APP_VERSION_LABEL = 'v10.9-off';   // 배포용 · 서버 없음
+const APP_VERSION_LABEL = 'v10.10-off';   // 배포용 · 서버 없음
 /* 저작권 푸터 문구·마크업 — 모든 화면 맨 아래 한 줄 (시험·결과 전체 화면에서 사용) */
 const APP_FOOTER_TEXT = '© 2027 쫑디쌤 · 교육 목적 무료 이용 (무단 재배포·상업적 이용 금지)';
 const APP_FOOTER_HTML = '<footer class="app-footer exam-footer" role="contentinfo"><span class="app-footer-icon" aria-hidden="true"></span><span class="app-footer-text">' + APP_FOOTER_TEXT + '</span></footer>';
@@ -4574,7 +4829,7 @@ let bankQuery = '', bankType = 'all', bankGrade = 'all', bankDiff = 'all', bankA
 let bankLimit = 20, bankSelected = {};
 let ltRecOpen = false, ltRecSelected = {}, ltRecLimit = 20, ltListLimit = 20;
 let exSource = 'random', exManualGrade = '1', exManualQuery = '', exManualSelected = [], exAutoPicked = [];
-/* ── v10.9-off: ✍️ 연습하기 상태 ── */
+/* ── v10.10-off: ✍️ 연습하기 상태 ── */
 let practiceLog = load(LS.practice, []); if (!Array.isArray(practiceLog)) practiceLog = [];
 let practiceMode = 'trace';         // 'trace' | 'make'
 let practiceGrade = '';             // '' → 학생의 학년으로 자동 설정
@@ -4914,7 +5169,7 @@ function computeStudentPoints(sk) {
       var hc = (rec.hintCorrect != null) ? (Number(rec.hintCorrect) || 0) : Math.min(Number(rec.hints) || 0, c);
       writeCorrect += c;
       hintCorrect += Math.min(Math.max(hc, 0), c);
-    } else if (rec.mode === 'class') {
+    } else if (rec.mode === 'class' || rec.mode === 'live') {
       examCount += 1;
       examPts += 20 + (Number(rec.score) || 0);
     }
@@ -4938,7 +5193,7 @@ function computeStudentPoints(sk) {
   var writePts = writeCorrect * 20 - hintCorrect * 8; // 힌트 쓰고 맞힌 문항은 +20 대신 +12
   var gradPts = gradCount * 15;
   var levelPts = levelCount ? 50 : 0;
-  /* v10.9-off: 연습하기 점수 — 문장 따라 쓰기 완주 낱말당 +10 · 문장 만들기 통과 낱말당 +15 */
+  /* v10.10-off: 연습하기 점수 — 문장 따라 쓰기 완주 낱말당 +10 · 문장 만들기 통과 낱말당 +15 */
   var prac = practiceStatsOf(sk);
   var practicePts = prac.points;
   var total = learnedPts + choicePts + writePts + gradPts + examPts + levelPts + practicePts;
@@ -5083,7 +5338,7 @@ function sanitizeStudentDoc(d, pathKey) {
   }
   return out;
 }
-var REC_MODES = { choice: 1, write: 1, 'level-test': 1, class: 1, manual: 1 };
+var REC_MODES = { choice: 1, write: 1, 'level-test': 1, class: 1, live: 1, manual: 1 };
 function sanitizeRecord(r, pathId) {
   if (!r || typeof r !== 'object') return null;
   if (r.deleted === true) return null; // 교사가 지운 기록(소프트 삭제 표시)은 되살리지 않아요
@@ -5853,6 +6108,7 @@ function showStart() {
   syncTeacherEntryVisibility();
   applyClassInfoToStartForm(true);
   renderRememberedLogin();
+  renderLiveInviteBanner();
   window.scrollTo(0, 0);
 }
 function matchedStudentByName(nm) {
@@ -5962,7 +6218,7 @@ function applyStudentGradeFilter(st) {
   learnGrade = (g >= 1 && g <= 6) ? String(g) : 'all';
   learnLimit = 20;
 }
-/* ═══════════════ v10.9-off: 선생님 미리보기 — 학생 로그인 없이 교사 모드(teacherUnlocked && !current)로
+/* ═══════════════ v10.10-off: 선생님 미리보기 — 학생 로그인 없이 교사 모드(teacherUnlocked && !current)로
    들어왔을 때 전 탭을 둘러볼 수 있되, 학생 기록(students · records · wrongbook · 도장 · 구글 시트 자동 전송)에는
    아무것도 쌓이지 않아요 ═══════════════ */
 function isTeacherPreview() { return teacherUnlocked === true && !current; }
@@ -6074,7 +6330,7 @@ function goTab(tab, force) {
   else if (tab === 'learn') renderLearn();
   else if (tab === 'quiz') { syncItemsFromCloud(); renderQuizSetup(); syncLevelTestFromCloud(); }   /* v8.1: 실력테스트 탭을 열 때 최신 세트 확인 */
   else if (tab === 'book') { renderBook(); syncItemsFromCloud(); }
-  else if (tab === 'practice') renderPractice();   /* v10.9-off: ✍️ 연습하기 */
+  else if (tab === 'practice') renderPractice();   /* v10.10-off: ✍️ 연습하기 */
   else if (tab === 'exam') { myScoreLimit = 20; renderExamTab(); syncItemsFromCloud(); }   /* v9: 과거 시험 탭 */
   else if (tab === 'teacher') renderTeacherGate();
   window.scrollTo(0, 0);
@@ -6504,10 +6760,11 @@ function myRecordsSorted() {
   return list;
 }
 function myScoreItem(row) {
-  var isExam = row.mode === 'class';
+  var isLive = row.mode === 'live';
+  var isExam = row.mode === 'class' || isLive;
   var title = isExam ? (row.examTitle || '우리말 과거시험') : (row.modeLabel || '맞춤법 문제');
   var kindLabel = row.mode === 'level-test' ? '🌟 실력테스트' : (row.mode === 'write' ? '✍️ 쓰기' : (row.mode === 'choice' ? '📝 퀴즈' : '맞춤법'));
-  var badge = isExam ? '<span class="ms-badge">🏫 과거시험</span>' : ('<span class="ms-badge other">' + kindLabel + '</span>');
+  var badge = isLive ? '<span class="ms-badge live">🔴 실시간</span>' : (isExam ? '<span class="ms-badge">🏫 과거시험</span>' : ('<span class="ms-badge other">' + kindLabel + '</span>'));
   var ww = Array.isArray(row.wrongWords) ? row.wrongWords : [];
   var pctTxt = (row.score == null) ? '—' : row.score;
   return '<div class="ms-row" data-ms-id="' + esc(row.id || '') + '">' +
@@ -6533,7 +6790,7 @@ function renderMyScores() {
     return;
   }
   var all = myRecordsSorted();
-  var examN = all.filter(function (r) { return r.mode === 'class'; }).length;
+  var examN = all.filter(function (r) { return r.mode === 'class' || r.mode === 'live'; }).length;
   var otherN = all.length - examN;
   var filterBox = $('#myScoreFilter');
   if (filterBox) setSeg(filterBox, [
@@ -6542,8 +6799,8 @@ function renderMyScores() {
     { value: 'other', label: '퀴즈·테스트 ' + otherN }
   ], myScoreFilter, function (v) { myScoreFilter = v; myScoreLimit = 20; renderMyScores(); });
   var list = all.filter(function (r) {
-    if (myScoreFilter === 'class') return r.mode === 'class';
-    if (myScoreFilter === 'other') return r.mode !== 'class';
+    if (myScoreFilter === 'class') return r.mode === 'class' || r.mode === 'live';
+    if (myScoreFilter === 'other') return r.mode !== 'class' && r.mode !== 'live';
     return true;
   });
   var sumEl = $('#myScoreSummary'), listEl = $('#myScoreList');
@@ -6697,7 +6954,9 @@ function openSession(cfg) {
     var sentSeed;
     if (cfg.kind === 'class') sentSeed = 'class|' + String(cfg.code || '') + '|' + i + '|' + it.id;
     else if (cfg.kind === 'leveltest' && cfg.seed !== undefined && cfg.seed !== null) sentSeed = 'lt|' + String(cfg.seed) + '|' + i + '|' + it.id;
-    return { item: it, mode: qm, opts: qm === 'choice' ? buildOpts(it, cfg.kind === 'class') : null, sentence: pickItemSentence(it, sentSeed) };
+    /* v10.10-off: 실시간 같이 풀기 — 교사가 보낸 문제(예문 확정)를 그대로 쓰고, 보기 순서도 모두 같게(시드 고정) */
+    var sent = (cfg.kind === 'live') ? (it.sentence || '') : pickItemSentence(it, sentSeed);
+    return { item: it, mode: qm, opts: qm === 'choice' ? buildOpts(it, cfg.kind === 'class' || cfg.kind === 'live') : null, sentence: sent };
   });
   S = {
     kind: cfg.kind, mode: cfg.mode, qs: qs, idx: 0, correct: 0, hints: 0,
@@ -6708,14 +6967,48 @@ function openSession(cfg) {
     timeLeft: cfg.timeLimitSec || 0,
     answered: false, given: null, lastCorrect: null, hintShown: false, hintUsedThis: false,
     writeDraft: '', curOpts: null, curMode: null, lastNote: null, finished: false, result: null, timerId: null,
-    top10Full: !!cfg.top10Full, top10Source: cfg.top10Source || null
+    top10Full: !!cfg.top10Full, top10Source: cfg.top10Source || null,
+    perQSec: Number(cfg.perQSec) || 0, qTimerId: null, qDeadline: 0, qTimeLeft: 0, live: cfg.live || null
   };
   var layer = $('#examLayer');
   layer.hidden = false;
   if (S.timeLimitSec) S.timerId = setInterval(tickTimer, 500);
   renderExamChrome();
+  if (S.kind === 'live') { try { liveUpdateExamConnPill(); } catch (eLC) {} }
   renderQuestion();
   layer.scrollTop = 0;
+}
+/* ── v10.10-off: 실시간 같이 풀기 문항 제한시간 (15/20/30초) ── */
+function stopLiveQTimer() {
+  if (S && S.qTimerId) { clearInterval(S.qTimerId); S.qTimerId = null; }
+}
+function paintLiveQTimer() {
+  if (!S || !S.perQSec) return;
+  var el = $('#qTimer');
+  if (el) { el.textContent = '⏱ ' + Math.max(0, S.qTimeLeft || 0) + '초'; el.classList.toggle('warn', (S.qTimeLeft || 0) <= 5); }
+}
+function startLiveQTimer() {
+  stopLiveQTimer();
+  if (!S || S.answered || S.finished || !S.perQSec) return;
+  S.qDeadline = Date.now() + S.perQSec * 1000; S.qTimeLeft = S.perQSec;
+  paintLiveQTimer();
+  S.qTimerId = setInterval(function () {
+    if (!S || S.finished) { stopLiveQTimer(); return; }
+    S.qTimeLeft = Math.max(0, Math.ceil((S.qDeadline - Date.now()) / 1000));
+    paintLiveQTimer();
+    if (S.qTimeLeft <= 0) { stopLiveQTimer(); liveQuestionTimeout(); }
+  }, 200);
+}
+function liveQuestionTimeout() {
+  if (!S || S.answered || S.finished) return;
+  var q = S.qs[S.idx], item = q.item, qMode = q.mode || S.mode;
+  S.answered = true; S.given = ''; S.lastCorrect = false;
+  S.wrongList.push({ itemId: item.id, word: item.correct, given: '' });
+  S.answers[S.idx] = { itemId: item.id, given: '', correct: false, mode: qMode, hint: false, timedOut: true };
+  S.lastNote = noteAnswer(item, false, '', S.student, (S.kind === 'class' || S.kind === 'live') ? (S.code || '1') : '', q.sentence);
+  stopSpeak(); playSfx('bad');
+  renderQuestion();
+  if (S && S.kind === 'live') liveSendProgress();
 }
 function tickTimer() {
   if (!S || S.finished) return;
@@ -6736,6 +7029,7 @@ function renderExamChrome() {
     '<div class="exam-top">' +
       '<button class="btn small ghost" type="button" data-ex="exit">✕ 나가기</button>' +
       '<div class="ex-title">' + esc(S.title) + '</div>' +
+      (S.kind === 'live' ? '<span class="live-conn-pill" id="examLiveConn">🟢 실시간 연결됨</span>' : '') +
       (S.timeLimitSec ? '<div class="exam-timer" id="examTimer">⏱ ' + fmtClock(S.timeLeft) + '</div>' : '') +
       '<button class="sound-btn" type="button" data-ex="sound" aria-label="효과음">' + (settings.sound ? '🔊' : '🔇') + '</button>' +
     '</div>' +
@@ -6790,8 +7084,9 @@ function renderQuestion() {
     '<div class="q-bubble ' + (S.answered ? (S.lastCorrect ? 'good' : 'bad') : '') + '">' + esc(bubble) + '</div></div>';
   html += '<div class="q-card">';
   html += '<div class="q-count"><span>' + (S.kind === 'top10' ? ('🔥 TOP 10 재도전 · <b class="t10-prog">' + (S.idx + 1) + '/' + len + '</b>') : ('문제 ' + (S.idx + 1) + ' / ' + len)) + '</span><span>' + esc(GRADE_NAMES[item.grade] || '') +
-    (S.mode === 'mixed' && S.kind === 'class' ? ' · ' + (qMode === 'write' ? '✍️ 직접 쓰기' : '📝 빈칸 고르기') : '') +
-    (S.hintUsedThis ? ' · 힌트 사용' : '') + '</span></div>';
+    (S.mode === 'mixed' && (S.kind === 'class' || S.kind === 'live') ? ' · ' + (qMode === 'write' ? '✍️ 직접 쓰기' : '📝 빈칸 고르기') : '') +
+    (S.hintUsedThis ? ' · 힌트 사용' : '') +
+    (S.perQSec ? ' · <span class="q-timer" id="qTimer">⏱ ' + (S.answered ? '—' : ((S.qTimeLeft || S.perQSec) + '초')) + '</span>' : '') + '</span></div>';
   var blankCls = 'q-blank', blankTxt = '____';
   if (S.answered) { blankCls = 'q-blank filled'; blankTxt = item.correct; }
   html += '<div class="q-sentence">' + sentenceBlankNode(qSentence, blankCls, blankTxt) + '</div>';
@@ -6822,6 +7117,7 @@ function renderQuestion() {
   html += '</div>';
   if (S.answered) html += feedbackHTML(item);
   body.innerHTML = html;
+  if (S.kind === 'live' && S.perQSec) { if (S.answered) stopLiveQTimer(); else startLiveQTimer(); }
   if (qMode === 'write' && !S.answered) {
     var wi = $('#writeInput');
     if (wi) {
@@ -6893,10 +7189,12 @@ function answerChoice(value) {
   S.answered = true; S.given = value; S.lastCorrect = correct;
   if (!correct) S.wrongList.push({ itemId: item.id, word: item.correct, given: value });
   S.answers[S.idx] = { itemId: item.id, given: value, correct: correct, mode: 'choice', hint: false };
-  S.lastNote = noteAnswer(item, correct, value, S.student, S.kind === 'class' ? (S.code || '1') : '', S.qs[S.idx].sentence);
+  S.lastNote = noteAnswer(item, correct, value, S.student, (S.kind === 'class' || S.kind === 'live') ? (S.code || '1') : '', S.qs[S.idx].sentence);
+  stopLiveQTimer();
   stopSpeak();
   playSfx(correct ? 'good' : 'bad');
   renderQuestion();
+  if (S.kind === 'live') liveSendProgress();
 }
 /* v10: 쓰기 채점 — 앞뒤 공백과 끝의 마침표(. 。 ． ｡) 유무는 정답/오답에 영향을 주지 않아요.
    (낱말 중간의 철자·띄어쓰기는 기존처럼 정확히 비교해요) */
@@ -6920,10 +7218,12 @@ function answerWrite() {
   S.answered = true; S.given = v; S.lastCorrect = correct;
   if (!correct) S.wrongList.push({ itemId: item.id, word: item.correct, given: v });
   S.answers[S.idx] = { itemId: item.id, given: v, correct: correct, mode: 'write', hint: !!S.hintUsedThis };
-  S.lastNote = noteAnswer(item, correct, v, S.student, S.kind === 'class' ? (S.code || '1') : '', S.qs[S.idx].sentence);
+  S.lastNote = noteAnswer(item, correct, v, S.student, (S.kind === 'class' || S.kind === 'live') ? (S.code || '1') : '', S.qs[S.idx].sentence);
+  stopLiveQTimer();
   stopSpeak();
   playSfx(correct ? 'good' : 'bad');
   renderQuestion();
+  if (S.kind === 'live') liveSendProgress();
 }
 function useHint() {
   if (!S || S.answered) return;
@@ -6954,7 +7254,7 @@ function titleForScore(score) {
 }
 function finishSession(timedOut) {
   if (!S || S.finished) return;
-  stopTimer(); stopSpeak();
+  stopTimer(); stopLiveQTimer(); stopSpeak();
   var len = S.qs.length, i, j;
   if (timedOut) {
     for (i = 0; i < len; i++) {
@@ -6962,7 +7262,7 @@ function finishSession(timedOut) {
         var it = S.qs[i].item;
         S.answers[i] = { itemId: it.id, given: '', correct: false };
         S.wrongList.push({ itemId: it.id, word: it.correct, given: '' });
-        noteAnswer(it, false, '', S.student, S.kind === 'class' ? (S.code || '1') : '', S.qs[i].sentence);
+        noteAnswer(it, false, '', S.student, (S.kind === 'class' || S.kind === 'live') ? (S.code || '1') : '', S.qs[i].sentence);
       }
     }
   }
@@ -6986,8 +7286,9 @@ function finishSession(timedOut) {
       else choiceCorrectN++;
     }
   }
+  var liveRoomId = (S.kind === 'live') ? ((S.live && S.live.roomId) ? S.live.roomId : String(S.code || '')) : '';
   var rec = {
-    id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 99999),
+    id: (S.kind === 'live') ? liveRecId(liveRoomId, S.student.key) : ('r_' + Date.now() + '_' + Math.floor(Math.random() * 99999)),
     studentKey: S.student.key, name: S.student.name, num: S.student.num || '', number: S.student.num || '', grade: Number(S.student.grade),
     school: normSchool(S.student.school), classNum: normClassNum(S.student.classNum),
     correct: correct, total: total, score: pct, hints: S.hints || 0,
@@ -6997,6 +7298,7 @@ function finishSession(timedOut) {
     memo: '', examCode: S.code || null, examTitle: S.exam ? S.exam.title : null,
     date: now, source: 'quiz'
   };
+  if (S.kind === 'live') rec.live = { roomId: liveRoomId, code: S.code || '', perQ: S.perQSec || 0 };
   var modeKey = 'choice', modeLabel = '빈칸 고르기';
   if (S.kind === 'quiz') { modeKey = 'choice'; modeLabel = '빈칸 퀴즈'; rec.source = 'quiz'; }
   else if (S.kind === 'write') { modeKey = 'write'; modeLabel = '쓰기 문제'; rec.source = 'exam'; }
@@ -7004,6 +7306,7 @@ function finishSession(timedOut) {
   else if (S.kind === 'review-write') { modeKey = 'write'; modeLabel = '오답 복습 · 쓰기'; rec.source = 'review'; }
   else if (S.kind === 'leveltest') { modeKey = 'level-test'; modeLabel = '실력 테스트'; rec.source = 'leveltest'; }
   else if (S.kind === 'class') { modeKey = 'class'; modeLabel = '우리말 과거시험 · ' + (S.exam.mode === 'mixed' ? '혼합' : (S.exam.mode === 'write' ? '쓰기' : '고르기')); rec.source = 'class'; }
+  else if (S.kind === 'live') { modeKey = 'live'; modeLabel = '실시간 같이 풀기 · ' + (S.mode === 'mixed' ? '혼합' : (S.mode === 'write' ? '쓰기' : '고르기')); rec.source = 'live'; }
   else if (S.kind === 'top10') { modeKey = (S.mode === 'write') ? 'write' : 'choice'; modeLabel = 'TOP 10 재도전 · ' + (S.mode === 'write' ? '쓰기' : '빈칸'); rec.source = 'top10'; }
   rec.mode = modeKey; rec.modeLabel = modeLabel;
 
@@ -7066,7 +7369,12 @@ function finishSession(timedOut) {
     result.examResult = res;
   }
 
-  records.unshift(rec);
+  if (S.kind === 'live') {
+    /* 같은 방 + 같은 학생은 한 줄만 — 새로고침·재전송으로 다시 제출돼도 중복 저장하지 않아요 */
+    var exRecIdx = -1;
+    for (var exR = 0; exR < records.length; exR++) if (records[exR] && records[exR].id === rec.id) { exRecIdx = exR; break; }
+    if (exRecIdx >= 0) records[exRecIdx] = rec; else records.unshift(rec);
+  } else records.unshift(rec);
   if (records.length > 3000) records.length = 3000;
   save(LS.records, records);
   scheduleRoundSnapshot();   /* v10.2: 한 판이 끝날 때마다 이 기기에 최근 10판 자동 임시 저장 */
@@ -7076,6 +7384,7 @@ function finishSession(timedOut) {
   try { scheduleSheetSnapshotSync('session'); } catch (eSnap) {}
   if (S.kind === 'top10') { try { renderTop10Cards(); renderStampBoard(); } catch (e) {} }
   S.finished = true; S.result = result;
+  if (S.kind === 'live') { try { liveStudentDone(rec, result); } catch (eLive) {} }
   S.uploadState = { pending: !!fbBase(), saved: !fbBase() };
   if (uploads.length) {
     Promise.all(uploads).then(function (rs) {
@@ -7092,6 +7401,7 @@ function finishSession(timedOut) {
 /* P8: 결과 화면에 저장 상태(저장 중 / 저장됨 / 저장 대기)를 보여줘요 */
 function savedLineText() {
   if (!S) return '';
+  if (S.kind === 'live') return '💾 내 기기에 저장됐어요 — 선생님 화면 실시간 점수판에 내 결과를 보냈어요. (임시 방 · 기록은 기기에 남아요)';
   if (S.kind === 'class') return '💾 이 기기에 저장됐어요 — 교사 화면 🏫 우리말 과거시험 결과에 남았어요. (서버 없음)';
   if (S.kind === 'top10') return '💾 이 기기에 저장됐어요 — 오답 단어장과 도장판에 반영됐어요. (서버 없음)';
   return (S.kind === 'leveltest' ? '💾 이 기기에 ‘실력 테스트’ 기록으로 저장됐어요.' : '💾 이 기기에 저장됐어요 — 교사용 대시보드 📊 기록에서 볼 수 있어요.') + ' (서버 없음)';
@@ -7102,6 +7412,7 @@ function updateResultSavedText() {
 }
 function resultTitleOf(r) {
   if (r.kind === 'class') return '우리말 과거시험 제출 완료!';
+  if (r.kind === 'live') return '실시간 같이 풀기 완료!';
   if (r.kind === 'review-choice' || r.kind === 'review-write') return '오답 복습 완료!';
   if (r.kind === 'write') return '쓰기 문제 완료!';
   if (r.kind === 'leveltest') return '실력 테스트 완료!';
@@ -7129,7 +7440,7 @@ function renderResultCard() {
   }
   var savedLine = savedLineText();
   var actions;
-  if (r.kind === 'class') {
+  if (r.kind === 'class' || r.kind === 'live') {
     actions = '<button class="btn teal" type="button" data-ex="go-book">📖 오답 단어장 보기</button>' +
       '<button class="btn ghost" type="button" data-ex="go-quiz">🎯 퀴즈로</button>';
   } else {
@@ -7144,6 +7455,7 @@ function renderResultCard() {
     '<div class="result-sub">' + r.total + '문항 중 ' + r.correct + '개 맞힘' + (r.hints ? ' · 힌트 ' + r.hints + '회 사용' : '') + (r.timedOut ? ' · ⏰ 시간이 다 되어 자동 제출했어요' : '') + '</div>' +
     '<div class="result-sub">' + esc(praise) + '</div>' + newBadgesLineHTML(r.newBadges) + ws +
     '<div class="result-sub" id="resultSavedLine" style="font-size:12.5px">' + esc(savedLine) + '</div>' +
+    (r.kind === 'live' ? '<div class="result-sub live-rank-line" id="liveRankLine">' + (liveStudent && liveStudent.lastRank ? ('🏆 우리 반 순위 <b>' + liveStudent.lastRank.rank + '등</b> / ' + liveStudent.lastRank.of + '명 · ' + liveStudent.lastRank.score + '점') : '🏆 선생님이 방을 마감하면 우리 반 순위를 알려 줘요!') + '</div>' : '') +
     '<div class="result-actions">' + actions + '</div></div>';
   $('#examLayer').innerHTML = '<div class="exam-shell"><div class="exam-top"><div class="ex-title">' + esc(S.title) + '</div>' +
     '<button class="sound-btn" type="button" data-ex="sound" aria-label="효과음">' + (settings.sound ? '🔊' : '🔇') + '</button></div>' +
@@ -7193,13 +7505,16 @@ function renderLevelResult() {
 function askExitExam() {
   if (!S) return;
   if (S.finished) { exitExam(); return; }
-  var msg = S.kind === 'class' ? '지금 나가면 아직 제출하지 않은 시험은 저장되지 않아요.'
+  var msg = S.kind === 'live' ? '지금 나가면 이번 실시간 풀이는 저장되지 않고 선생님 화면에도 전달되지 않아요.'
+    : S.kind === 'class' ? '지금 나가면 아직 제출하지 않은 시험은 저장되지 않아요.'
     : (S.kind === 'leveltest' ? '지금 나가면 이번 풀이는 기록되지 않아요. (' + (S.idx + 1) + ' / ' + S.qs.length + '번째 문제 진행 중)' : '지금 나가면 이번 풀이는 기록되지 않아요.');
   uiConfirm('그만둘까요?', msg, '그만두기', function () { exitExam(); }, '계속 풀기');
 }
 function exitExam() {
-  stopTimer(); stopSpeak();
+  stopTimer(); stopLiveQTimer(); stopSpeak();
+  var wasLive = !!(S && S.kind === 'live');
   S = null;
+  if (wasLive) { try { liveStudentLeave(false); } catch (eLv) {} }
   var l = $('#examLayer');
   l.hidden = true; l.innerHTML = '';
   if (curTab === 'status') { renderPodium(); renderRankCard(); renderTop10Cards(); renderStampBoard(); }
@@ -7490,7 +7805,19 @@ function openClassExamEntryModal() {
     '<input id="mCode" type="text" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="시험 코드" autocomplete="off" style="text-align:center;font-size:28px;letter-spacing:.25em;font-family:var(--ff-title);font-weight:900;min-height:56px">' +
     '<div class="err-msg" id="mCodeErr"></div>' + mCodeActiveHtml() +
     '<div class="modal-actions"><button class="btn ghost" type="button" data-act="close">취소</button>' +
-    '<button class="btn primary" type="button" id="mCodeGo">입장 →</button></div></div>');
+    '<button class="btn primary" type="button" id="mCodeGo">입장 →</button></div>' +
+    '<div class="live-entry-box" id="mCodeLiveBox"><div class="live-entry-head"><span class="live-dot"></span>🔴 실시간 같이 풀기</div>' +
+    '<p class="muted">선생님이 연 <b>6자리 방 코드</b>를 넣으면 <b>대기실</b>로 들어가 우리 반 친구들과 <b>동시에</b> 풀어요.</p>' +
+    '<div class="code-row"><input id="mLiveCode" type="text" maxlength="6" placeholder="방 코드 6자리" aria-label="실시간 같이 풀기 방 코드 6자리" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
+    '<button class="btn live-btn" type="button" id="mLiveGo">🔴 입장</button></div>' +
+    '<div class="err-msg" id="mLiveErr" style="display:none"></div><div class="muted" id="mLiveStatus"></div></div></div>');
+  var mInpLive = $('#mLiveCode');
+  if (mInpLive) {
+    mInpLive.addEventListener('input', function () { mInpLive.value = liveNormCode(mInpLive.value); });
+    mInpLive.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var g = $('#mLiveGo'); if (g) g.click(); } });
+  }
+  var mGoLive = $('#mLiveGo');
+  if (mGoLive) mGoLive.onclick = function () { liveJoinByCode($('#mLiveCode') ? $('#mLiveCode').value : '', {}); };
   var inp = $('#mCode');
   if (inp) inp.addEventListener('input', function () { inp.value = inp.value.replace(/\D/g, '').slice(0, 4); });
   setTimeout(function () { var i = $('#mCode'); if (i) i.focus(); }, 80);
@@ -7633,7 +7960,7 @@ function renderTeacherSub() {
   if (teacherSub === 'records') renderRecords();
   else if (teacherSub === 'wrong') renderWrongAnalysis();
   else if (teacherSub === 'students') renderRoster();
-  else if (teacherSub === 'exams') { renderExamBuilderPanel(); renderExamList(); }
+  else if (teacherSub === 'exams') { renderExamBuilderPanel(); renderExamList(); renderLiveTeacherPanel(); liveTeacherAutoResume(); }
   else if (teacherSub === 'leveltest') { renderLevelTestTeacher(); syncLevelTestFromCloud(); }
   else if (teacherSub === 'bank') { renderBank(); if (fbBase()) syncItemsFromCloud({ force: true }).then(function (ch) { if (ch && teacherSub === 'bank') { renderBankFilters(); renderBankList(); } }); }
   else if (teacherSub === 'print') renderPrintTab();
@@ -7805,7 +8132,7 @@ function filteredRecords() {
   });
 }
 function modePillClass(mode) {
-  return mode === 'choice' ? 'mode-pill' : mode === 'write' ? 'mode-pill' : mode === 'level-test' ? 'status-pill level' : mode === 'class' ? 'status-pill graduated' : 'pill';
+  return mode === 'choice' ? 'mode-pill' : mode === 'write' ? 'mode-pill' : mode === 'level-test' ? 'status-pill level' : mode === 'class' ? 'status-pill graduated' : mode === 'live' ? 'status-pill live' : 'pill';
 }
 function renderRecList() {
   var list = filteredRecords();
@@ -8547,6 +8874,8 @@ function showExamCreatedModal(exam, isRetest) {
   };
 }
 function renderExamList() {
+  /* v10.10-off: 시험을 새로 만들거나 지우면 실시간 방 열기 폼의 '만든 시험' 목록도 새로 그려요 */
+  if (typeof renderLiveTeacherPanel === 'function' && !liveRoom && curTab === 'teacher' && teacherSub === 'exams') { try { renderLiveTeacherPanel(); } catch (eLiveP) {} }
   var box = $('#examList');
   var list = exams.slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
   if (!list.length) {
@@ -8875,19 +9204,20 @@ function exportRecordsCsv(rows) {
 function ymdCompact(d) { return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
 function backupData() {
   return {
-    app: 'sejong-spelling', appVersion: 'v10.9-off', version: 1, exportedAt: nowIso(),
+    app: 'sejong-spelling', appVersion: 'v10.10-off', version: 1, exportedAt: nowIso(),
     classInfo: { school: settings.school || '', grade: settings.classGrade || '', classNum: settings.classNum || '' },
     settings: settings, students: students, records: records, stats: stats, done: doneMap,
     wrongbook: wrongbook, exams: exams, examresults: examResults, leveltests: levelTests,
     leveltestcustom: levelTestCustom,
-    /* v10.9-off: 연습하기 기록 · 도장(배지)도 백업에 함께 담아요 */ practiceLog: practiceLog, badges: badges
+    /* v10.10-off: 연습하기 기록 · 도장(배지)도 백업에 함께 담아요 */ practiceLog: practiceLog, badges: badges,
+    /* v10.10-off: 실시간 같이 풀기 방 기록도 함께 백업해요 */ liverooms: liveRooms
   };
 }
 function exportJsonBackup() {
   downloadFile('sejong-spelling-backup-' + ymdCompact(new Date()) + '.json', JSON.stringify(backupData(), null, 2), 'application/json;charset=utf-8');
   toast('JSON 백업을 만들었어요.');
 }
-/* ═══════════════ v10.9-off: koreamunbub(공유용) 백업 ↔ koreamunbuboff(배포용) 상호 호환 ═══════════════
+/* ═══════════════ v10.10-off: koreamunbub(공유용) 백업 ↔ koreamunbuboff(배포용) 상호 호환 ═══════════════
    배포용 학생 키 = g{학년}|{번호}|{이름}|{학교}|{반} (5칸) · 공유용 = g{학년}|{번호}|{이름} (3칸).
    공유용 백업(koreamunbub)을 불러오면 3칸 키를 5칸 키로 다시 이어 주고,
    학교·반은 (학생 정보 → 백업 classInfo → 백업 settings → 이 기기 설정) 순서로 채워요.
@@ -9008,7 +9338,7 @@ function compatNormalizeRoundBackup(obj) {
 }
 function applyBackup(obj) {
   if (!obj || typeof obj !== 'object') { toast('백업 파일을 읽을 수 없어요.'); return; }
-  /* v10.9-off: 공유용(koreamunbub) 백업의 3칸 학생 키 → 배포용 5칸 키로 먼저 이어 줘요 */
+  /* v10.10-off: 공유용(koreamunbub) 백업의 3칸 학생 키 → 배포용 5칸 키로 먼저 이어 줘요 */
   obj = compatUpgradeBackup(obj);
   if (obj.settings || obj.classInfo) {
     var src = (obj.settings && typeof obj.settings === 'object') ? obj.settings : {};
@@ -9056,12 +9386,14 @@ function applyBackup(obj) {
   if (obj.leveltests && typeof obj.leveltests === 'object') levelTests = obj.leveltests;
   if (obj.leveltestcustom && Array.isArray(obj.leveltestcustom.ids)) saveLevelTestCustom(obj.leveltestcustom.ids, obj.leveltestcustom.source || 'restore');
   else if (obj.leveltestcustom === null) clearLevelTestCustom();
-  /* v10.9-off: 연습하기 기록·도장은 백업에 있으면 함께 복원, 없으면 지금 것을 그대로 보존해요 */
+  /* v10.10-off: 연습하기 기록·도장은 백업에 있으면 함께 복원, 없으면 지금 것을 그대로 보존해요 */
   if (Array.isArray(obj.practiceLog)) practiceLog = obj.practiceLog.filter(function (e) { return e && typeof e === 'object'; });
+  /* v10.10-off: 실시간 같이 풀기 방 기록(백업에 있으면 복원, 없으면 지금 것 유지) */
+  if (Array.isArray(obj.liverooms)) liveRooms = obj.liverooms.filter(function (r) { return r && typeof r === 'object' && r.id && r.code && r.nonce; });
   if (obj.badges && typeof obj.badges === 'object' && !Array.isArray(obj.badges)) badges = obj.badges;
   save(LS.settings, settings); save(LS.students, students); save(LS.records, records); save(LS.stats, stats);
   save(LS.done, doneMap); save(LS.wrongbook, wrongbook); save(LS.exams, exams); save(LS.examresults, examResults); save(LS.leveltests, levelTests);
-  save(LS.practice, practiceLog); save(LS.badges, badges);
+  save(LS.practice, practiceLog); save(LS.badges, badges); save(LS.live, liveRooms);
   renderHeader();
   renderTeacherGate();
   try { if (typeof renderSettings === 'function') renderSettings(); } catch (eRS) {}
@@ -9104,7 +9436,7 @@ function roundEntryFromExamResult(r, ex) {
     classNum: normClassNum(r.classNum || settings.classNum), correct: Number(r.correct) || 0, total: Number(r.total) || 0,
     score: Number(r.score) || 0, hints: Number(r.hints) || 0,
     wrongWords: (Array.isArray(r.wrongWords) ? r.wrongWords : []).map(function (w) { return { word: (w && w.word) || '', given: (w && w.given) || '', itemId: (w && w.itemId) || '' }; }),
-    date: r.submittedAt || '', mode: 'class', modeLabel: '우리말 과거시험',
+    date: r.submittedAt || '', mode: r.mode || 'class', modeLabel: r.modeLabel || '우리말 과거시험',
     examCode: ex ? ex.code : (r.examCode || null), examTitle: ex ? ex.title : (r.examTitle || ''),
     timeUsedSec: Number(r.timeUsedSec) || 0, attempt: Number(r.attempt) || 1, timedOut: !!r.timedOut, recordId: ''
   };
@@ -9152,6 +9484,7 @@ function buildExamRound(code) {
   });
   records.forEach(function (r) {
     if (!r || String(r.examCode || '') !== code) return;
+    if (r.mode === 'live') return;   /* 실시간 같이 풀기 기록은 live: 방 판으로 따로 모여요 */
     if (r.studentKey && map[r.studentKey]) return;
     var e = roundEntryFromRecord(r); entries.push(e); if (e.studentKey) map[e.studentKey] = 1;
   });
@@ -9200,9 +9533,16 @@ function buildSessionRounds() {
   });
 }
 function computeLiveRounds() {
-  var out = [], codes = {};
+  var out = [], codes = {}, liveCodes = {};
+  /* v10.10-off: 실시간 같이 풀기 방 결과도 이번 판 기록(엑셀·MD·시트)으로 이어져요 */
+  (liveRooms || []).forEach(function (room) {
+    if (!room) return;
+    liveCodes[room.code] = true;
+    var lr = buildLiveRound(room);
+    if (lr) out.push(lr);
+  });
   Object.keys(examResults || {}).forEach(function (c) { if (Array.isArray(examResults[c]) && examResults[c].length) codes[c] = true; });
-  records.forEach(function (r) { if (r && r.examCode) codes[r.examCode] = true; });
+  records.forEach(function (r) { if (r && r.examCode && r.mode !== 'live' && !liveCodes[r.examCode]) codes[r.examCode] = true; });
   Object.keys(codes).forEach(function (code) { var round = buildExamRound(code); if (round) out.push(round); });
   out = out.concat(buildSessionRounds());
   out.sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
@@ -9272,7 +9612,7 @@ function roundEntryToRecord(e) {
     score: Number(e.score) || 0, hints: Number(e.hints) || 0, hintCorrect: 0, choiceCorrect: 0, writeCorrect: 0,
     wrongWords: (e.wrongWords || []).slice(), itemIds: [], memo: '',
     examCode: e.examCode || null, examTitle: e.examTitle || null, date: e.date || nowIso(),
-    source: e.examCode ? 'class' : 'import', mode: e.mode || (e.examCode ? 'class' : 'choice'),
+    source: e.mode === 'live' ? 'live' : (e.examCode ? 'class' : 'import'), mode: e.mode || (e.examCode ? 'class' : 'choice'),
     modeLabel: e.modeLabel || (e.examCode ? '우리말 과거시험' : '기록 불러오기')
   };
 }
@@ -9292,11 +9632,11 @@ function roundToJsonBackup(round) {
   var examRes = round.kind === 'exam' ? round.entries.map(roundEntryToExamResult) : [];
   var s = round.summary || summarizeRoundEntries(round.entries);
   return {
-    app: 'sejong-spelling', kind: 'round-backup', version: 2, appVersion: 'v10.9-off',
+    app: 'sejong-spelling', kind: 'round-backup', version: 2, appVersion: 'v10.10-off',
     exportedAt: nowIso(),
     meta: {
       roundId: round.id, title: round.title, kind: round.kind, examCode: round.examCode || null,
-      examTitle: round.kind === 'exam' ? round.title : null,
+      examTitle: (round.kind === 'exam' || round.kind === 'live') ? round.title : null,
       school: normSchool(round.school || settings.school), grade: Number(round.grade) || Number(settings.classGrade) || 0, classNum: normClassNum(round.classNum || settings.classNum),
       startedAt: round.startedAt || round.at, at: round.at, endedAt: round.at,
       count: s.count, avg: s.avg, best: s.best || null, topWrong: (s.topWrong || []).slice(0, 10)
@@ -9310,7 +9650,8 @@ function roundToMarkdown(round) {
   var lines = [];
   lines.push('# 👑 세종대왕의 우리말 맞춤법 — 이번 판 기록');
   lines.push('');
-  lines.push('- **판**: ' + mdCell(round.title) + (round.examCode ? ' (시험 코드 ' + round.examCode + ')' : ''));
+  lines.push('- **판**: ' + mdCell(round.title) + (round.examCode ? ((round.kind === 'live' ? ' (방 코드 ' : ' (시험 코드 ') + round.examCode + ')') : ''));
+  if (round.kind === 'live') lines.push('- **구분**: 🔴 실시간 같이 풀기 (임시 방 중계 · 교사 TV 실시간 점수판)');
   lines.push('- **일시**: ' + fmtDateTimeFull(round.at) + ' · **학급**: ' + mdCell(classTagOf(round) || classInfoLabel()));
   lines.push('- **학교**: ' + mdCell(round.school || settings.school || '') + ' · **학년**: ' + (round.grade ? round.grade + '학년' : '') + ' · **반**: ' + mdCell(round.classNum || settings.classNum || ''));
   lines.push('- **참여**: ' + s.count + '명 · **평균** ' + s.avg + '점' + (s.best ? ' · **최고** ' + mdCell(s.best.name) + ' ' + s.best.score + '점' : ''));
@@ -9344,7 +9685,7 @@ function roundToXlsxBytes(round) {
     ['세종대왕의 우리말 맞춤법 — 이번 판 기록 요약'],
     [],
     ['판 이름', round.title],
-    ['종류', round.kind === 'exam' ? ('우리말 과거시험' + (round.examCode ? ' (코드 ' + round.examCode + ')' : '')) : '퀴즈 · 실력 테스트'],
+    ['종류', round.kind === 'exam' ? ('우리말 과거시험' + (round.examCode ? ' (코드 ' + round.examCode + ')' : '')) : (round.kind === 'live' ? ('🔴 실시간 같이 풀기' + (round.examCode ? ' (방 코드 ' + round.examCode + ')' : '')) : '퀴즈 · 실력 테스트')],
     ['학교', round.school || settings.school || ''],
     ['학년', round.grade ? round.grade + '학년' : (settings.classGrade ? settings.classGrade + '학년' : '')],
     ['반', round.classNum || settings.classNum || ''],
@@ -9363,7 +9704,11 @@ function roundToXlsxBytes(round) {
   var rows = [head];
   round.entries.forEach(function (e, i) {
     var note = [];
-    if (round.kind === 'exam') {
+    if (round.kind === 'live') {
+      note.push('실시간 같이 풀기');
+      if (e.timeUsedSec) note.push(fmtClock(e.timeUsedSec) + ' 소요');
+      if (e.timedOut) note.push('시간 초과');
+    } else if (round.kind === 'exam') {
       if (Number(e.attempt) > 1) note.push(e.attempt + '번째 응시');
       if (e.timeUsedSec) note.push(fmtClock(e.timeUsedSec) + ' 소요');
       if (e.timedOut) note.push('시간 초과');
@@ -9474,7 +9819,7 @@ function renderRoundSavedList(saved, selId) {
   box.innerHTML = saved.map(function (r) {
     var s = r.summary || summarizeRoundEntries(r.entries || []);
     return '<button type="button" class="rs-saved-chip' + (r.id === selId ? ' on' : '') + '" data-round-pick="' + esc(r.id) + '">' +
-      (r.kind === 'exam' ? '🏫 ' : '📝 ') + esc(String(r.title || '').slice(0, 16)) + ' · ' + (s.count || 0) + '명 · 평균 ' + (s.avg || 0) + ' · ' + esc(roundShortLabel(r.at)) + '</button>';
+      (r.kind === 'exam' ? '🏫 ' : (r.kind === 'live' ? '🔴 ' : '📝 ')) + esc(String(r.title || '').slice(0, 16)) + ' · ' + (s.count || 0) + '명 · 평균 ' + (s.avg || 0) + ' · ' + esc(roundShortLabel(r.at)) + '</button>';
   }).join('');
 }
 function renderRoundSaveCard() {
@@ -9495,7 +9840,7 @@ function renderRoundSaveCard() {
   var cur = selectedRound();
   sel.innerHTML = list.map(function (r) {
     var s = r.summary || summarizeRoundEntries(r.entries || []);
-    return '<option value="' + esc(r.id) + '">' + (r.kind === 'exam' ? '🏫 ' : '📝 ') + esc(r.title) + ' · ' + s.count + '명 · 평균 ' + s.avg + '점 · ' + esc(roundShortLabel(r.at)) + '</option>';
+    return '<option value="' + esc(r.id) + '">' + (r.kind === 'exam' ? '🏫 ' : (r.kind === 'live' ? '🔴 ' : '📝 ')) + esc(r.title) + ' · ' + s.count + '명 · 평균 ' + s.avg + '점 · ' + esc(roundShortLabel(r.at)) + '</option>';
   }).join('');
   sel.value = cur.id;
   btnIds.forEach(function (id) { var b = $(id); if (b) b.disabled = false; });
@@ -9545,7 +9890,7 @@ function handleRoundJsonFile(file) {
   };
   reader.readAsText(file);
 }
-/* v10.9-off: 어떤 JSON이 왔는지 구분 — 판 기록(round-backup) / 전체 백업 / 그 밖 */
+/* v10.10-off: 어떤 JSON이 왔는지 구분 — 판 기록(round-backup) / 전체 백업 / 그 밖 */
 function isRoundBackupObj(obj) { return !!(obj && typeof obj === 'object' && obj.kind === 'round-backup' && obj.round && Array.isArray(obj.round.entries)); }
 function isFullBackupObj(obj) {
   if (!obj || typeof obj !== 'object' || isRoundBackupObj(obj)) return false;
@@ -9578,7 +9923,7 @@ function applyRoundBackup(obj, mode) {
     var added = 0;
     recs.forEach(function (r) { if (!have[r.id]) { records.unshift(r); have[r.id] = true; added++; } });
     var exAdded = 0;
-    if (round.examCode) {
+    if (round.examCode && round.kind !== 'live') {
       var code = String(round.examCode);
       var list = Array.isArray(examResults[code]) ? examResults[code] : [];
       var seen = {}; list.forEach(function (x) { if (x) seen[(x.studentKey || '') + '|' + (x.submittedAt || '')] = true; });
@@ -9602,7 +9947,7 @@ function applyRoundBackup(obj, mode) {
     roundSelId = round.id;
     records = recs;
     examResults = {};
-    if (round.examCode) {
+    if (round.examCode && round.kind !== 'live') {
       var rc = String(round.examCode);
       examResults[rc] = (Array.isArray(obj.examResults) && obj.examResults.length) ? obj.examResults.slice() : round.entries.map(roundEntryToExamResult);
       if (obj.exam && obj.exam.code && !exams.some(function (e) { return e && String(e.code) === String(obj.exam.code); })) { exams.push(obj.exam); save(LS.exams, exams); }
@@ -9683,7 +10028,7 @@ function gsheetRoundPayload(round) {
   var savedAt = nowIso();
   var cfg = gsheetCfg();
   var title = round.title || '';
-  var kindLabel = round.kind === 'exam' ? '우리말 과거시험' : '퀴즈 · 실력 테스트';
+  var kindLabel = round.kind === 'exam' ? '우리말 과거시험' : (round.kind === 'live' ? '실시간 같이 풀기' : '퀴즈 · 실력 테스트');
   var top = s.topWrong || [];
   var topLabel = top.length ? (top[0].word + ' (' + top[0].count + '회)') : '';
   var rSchool = normSchool(round.school || settings.school), rGrade = Number(round.grade) || Number(settings.classGrade) || 0, rClassNum = normClassNum(round.classNum || settings.classNum);
@@ -9693,7 +10038,11 @@ function gsheetRoundPayload(round) {
   ]];
   var studentRows = (round.entries || []).map(function (e, i) {
     var note = [];
-    if (round.kind === 'exam') {
+    if (round.kind === 'live') {
+      note.push('실시간 같이 풀기');
+      if (e.timeUsedSec) note.push(fmtClock(e.timeUsedSec) + ' 소요');
+      if (e.timedOut) note.push('시간 초과');
+    } else if (round.kind === 'exam') {
       if (Number(e.attempt) > 1) note.push(e.attempt + '번째 응시');
       if (e.timeUsedSec) note.push(fmtClock(e.timeUsedSec) + ' 소요');
       if (e.timedOut) note.push('시간 초과');
@@ -9714,12 +10063,12 @@ function gsheetRoundPayload(round) {
     ];
   });
   return {
-    action: 'saveRound', app: 'sejong-spelling', appVersion: 'v10.9-off',
+    action: 'saveRound', app: 'sejong-spelling', appVersion: 'v10.10-off',
     roundId: round.id, savedAt: savedAt, overwrite: false,
     token: cfg.token || '',
     round: {
       id: round.id, title: title, kind: round.kind || 'session', examCode: round.examCode || '',
-      examTitle: round.kind === 'exam' ? title : '',
+      examTitle: (round.kind === 'exam' || round.kind === 'live') ? title : '',
       school: rSchool, grade: rGrade, classNum: rClassNum,
       at: round.at || '', startedAt: round.startedAt || round.at || '',
       count: s.count, avg: s.avg, best: s.best || null
@@ -9841,7 +10190,7 @@ function gsheetTestConnection() {
   settings.gsheetUrl = url; settings.gsheetToken = token; save(LS.settings, settings);
   gsheetSetStatus('', '⏳ 연결 확인 중…');
   var btn = $('#btnGsheetTest'); if (btn) btn.disabled = true;
-  return gsheetPost({ action: 'ping', app: 'sejong-spelling', appVersion: 'v10.9-off', token: token, sentAt: nowIso() }, 15000).then(function (res) {
+  return gsheetPost({ action: 'ping', app: 'sejong-spelling', appVersion: 'v10.10-off', token: token, sentAt: nowIso() }, 15000).then(function (res) {
     if (btn) btn.disabled = false;
     if (res && res.ok) {
       var sh = Array.isArray(res.sheets) ? res.sheets : [];
@@ -9994,7 +10343,7 @@ function gsheetSnapshotStudent(st) {
   var ctx = badgeContextOf(sk), defs = orderedStampDefs(), stamps = [];
   var store = badges[sk];
   defs.forEach(function (d) { if ((store && store.earned && store.earned[d.id]) || d.ok(ctx)) stamps.push(d.icon + ' ' + d.name); });
-  /* v10.9-off: 연습하기(따라 쓰기·문장 만들기) 현황 */
+  /* v10.10-off: 연습하기(따라 쓰기·문장 만들기) 현황 */
   var prEntries = practiceEntriesOf(sk);
   var recentSentences = prEntries.slice(-5).reverse().map(function (e) {
     return { mode: e.mode === 'make' ? 'make' : 'trace', itemId: e.itemId || '', word: e.word || '', text: e.text || '', createdAt: e.createdAt || '' };
@@ -10052,7 +10401,7 @@ function gsheetSnapshotPayload() {
   rows.forEach(function (s) { allowed[s.key] = true; });
   var list = rows.map(gsheetSnapshotStudent);
   var top = gsheetSnapshotWrongTop10(currentClassTag() ? allowed : null);
-  /* v10.9-off: 연습하기(따라 쓰기·문장 만들기) 현황도 함께 보내요 */
+  /* v10.10-off: 연습하기(따라 쓰기·문장 만들기) 현황도 함께 보내요 */
   var rowByKey = {}; rows.forEach(function (st) { rowByKey[st.key] = st; });
   var pracAll = (practiceLog || []).filter(function (e) { return e && allowed[e.studentKey]; })
     .slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
@@ -10061,7 +10410,7 @@ function gsheetSnapshotPayload() {
     return { studentKey: e.studentKey, name: e.name || rs.name || '', num: e.num || rs.num || '', mode: e.mode === 'make' ? 'make' : 'trace', itemId: e.itemId || '', word: e.word || '', text: e.text || '', createdAt: e.createdAt || '' };
   });
   return {
-    action: 'saveSnapshot', type: 'snapshot', app: 'sejong-spelling', appVersion: 'v10.9-off',
+    action: 'saveSnapshot', type: 'snapshot', app: 'sejong-spelling', appVersion: 'v10.10-off',
     snapshotId: 'snap:' + sentAt, sentAt: sentAt, token: cfg.token || '',
     school: normSchool(settings.school), grade: Number(settings.classGrade) || 0, classNum: normClassNum(settings.classNum),
     classLabel: classInfoLabel(),
@@ -10398,7 +10747,7 @@ function buildGrowthReport(st) {
   }
   var choiceArea = aggBy(function (r) { return r.mode === 'choice'; });
   var writeArea = aggBy(function (r) { return r.mode === 'write'; });
-  var examRecs = recs.filter(function (r) { return r.mode === 'class' && recordPct(r) != null; });
+  var examRecs = recs.filter(function (r) { return (r.mode === 'class' || r.mode === 'live') && recordPct(r) != null; });
   var examArea = examRecs.length ? { count: examRecs.length, avg: Math.round(examRecs.reduce(function (s, r) { return s + recordPct(r); }, 0) / examRecs.length) } : null;
   var vocabArea = learnedCount > 0 ? { done: learnedCount, total: gradeItems.length, pct: learnPct } : null;
 
@@ -10962,6 +11311,8 @@ function bindEvents() {
     if (!st) return;
     handleRememberOnLogin(st);   // v7: 학생 기록하기 체크 → 바로 로그인용 저장 / 해제 → 삭제
     enterApp(st, 'status');
+    if (!liveInvite) liveInvite = liveParseInvite();
+    if (liveInvitePending()) setTimeout(liveHandleInvite, 60);   /* v10.10-off: ?live= 초대 링크로 들어온 학생은 바로 대기실로 */
   };
   $('#btnStart').addEventListener('click', doStartLogin);
   ['inName', 'inNum', 'inSchool', 'inClassNum'].forEach(function (id) {
@@ -11004,6 +11355,28 @@ function bindEvents() {
   $('#btnStudentPill').addEventListener('click', showStart);
   $('#btnSound').addEventListener('click', toggleSound);
   $('#btnClassQuick').addEventListener('click', openClassExamEntryModal);
+  /* v10.10-off: 🔴 실시간 같이 풀기 — 학생 입장칸 · 교사 패널 버튼 */
+  (function () {
+    function wire(si, sb) {
+      var inp = $(si), btn = $(sb); if (!btn) return;
+      btn.addEventListener('click', function () { liveJoinByCode(inp ? inp.value : '', {}); });
+      if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } });
+    }
+    wire('#inLiveCode', '#btnEnterLiveCode');
+    wire('#examLiveCode', '#examLiveGo');
+    wire('#quizLiveCode', '#btnEnterQuizLive');
+    ['#inLiveCode', '#examLiveCode', '#quizLiveCode'].forEach(function (sel) {
+      var el = $(sel); if (el) el.addEventListener('input', function () { el.value = liveNormCode(el.value); });
+    });
+    var ltp = $('#liveTeacherPanel');
+    if (ltp) {
+      ltp.addEventListener('click', function (e) {
+        var la = e.target.closest('[data-liveact]');
+        if (la) { e.preventDefault(); liveOnAct(la.getAttribute('data-liveact'), la); }
+      });
+      ltp.addEventListener('change', function (e) { if (e.target && e.target.id === 'liveSource') liveToggleSourceFields(); });
+    }
+  })();
 
   /* 탭바 */
   $('#tabbar').addEventListener('click', function (e) {
@@ -11413,7 +11786,7 @@ function bindEvents() {
       try { obj = JSON.parse(String(reader.result)); } catch (e) {}
       input.value = '';
       if (!obj || typeof obj !== 'object') { toast('JSON 백업 파일을 읽을 수 없어요.'); return; }
-      /* v10.9-off: 판 기록(round-backup) JSON 이면 판 불러오기 모달로, 전체 백업이면 복원 확인으로 */
+      /* v10.10-off: 판 기록(round-backup) JSON 이면 판 불러오기 모달로, 전체 백업이면 복원 확인으로 */
       if (isRoundBackupObj(obj)) { openRoundImportModal(obj); return; }
       if (!isFullBackupObj(obj)) { toast('이 앱에서 저장한 JSON 백업(전체 백업 · 판 기록)이 아니에요.', 2400); return; }
       var isSharedBackup = Array.isArray(obj.students) && obj.students.some(function (x) { return x && compatIsSharedKey(String(x.key || '')); });
@@ -11427,6 +11800,8 @@ function bindEvents() {
   $('#btnResetRecords').addEventListener('click', function () {
     uiConfirm('학습 기록을 모두 지울까요?', '학습 기록·오답 단어장·통계·실력 테스트 기록·우리말 과거시험 결과가 지워져요. 학생 명단, 설정, 만든 시험지는 남아요.', '기록 지우기', function () {
       records = []; stats = {}; wrongbook = {}; examResults = {}; levelTests = {}; doneMap = {}; practiceLog = [];
+      liveRooms.forEach(function (r) { r.results = []; r.participants = {}; if (r.status !== 'ended') { r.status = 'ended'; r.endedAt = r.endedAt || nowIso(); } });
+      save(LS.live, liveRooms);
       students.forEach(function (s) { s.points = 0; s.learnedCount = 0; s.quizCorrect = 0; s.writeCorrect = 0; s.graduatedCount = 0; s.examCount = 0; s.levelScore = 0; });
       pointsBaseline = {};
       roundSelId = null; try { localStorage.removeItem(ROUND_LS); } catch (eR) {}
@@ -11442,6 +11817,10 @@ function bindEvents() {
       settings = { pinHash: '', sound: true, allowRetake: true, hideTeacherBtn: false, school: '', classGrade: '', classNum: '' };
       students = []; records = []; stats = {}; wrongbook = {}; exams = []; examResults = {}; levelTests = {}; doneMap = {}; practiceLog = [];
       clearLevelTestCustom(); ltRecSelected = {}; bankSelected = {}; ltRecOpen = false;
+      try { liveDisconnectTeacher(); } catch (eLive) {}
+      try { closeLiveBoard(); } catch (eLB) {}
+      try { liveStudentLeave(false); } catch (eLS) {}
+      liveRoom = null; liveRooms = []; try { localStorage.removeItem(LS.live); } catch (eLR) {}
       roundSelId = null; try { localStorage.removeItem(ROUND_LS); } catch (eR2) {}
       try { localStorage.removeItem(GSHEET_SENT_LS); } catch (eG) {}
       try { localStorage.removeItem(GSHEET_SNAP_LS); } catch (eG2) {}
@@ -11516,6 +11895,8 @@ function bindEvents() {
   /* 모달 공통 */
   $('#modalLayer').addEventListener('click', function (e) {
     var t = e.target;
+    var liveActEl = t.closest('[data-liveact]');
+    if (liveActEl) { liveOnAct(liveActEl.getAttribute('data-liveact'), liveActEl); return; }
     var actEl = t.closest('[data-act]');
     if (actEl) {
       var a = actEl.getAttribute('data-act');
@@ -11543,7 +11924,7 @@ function bindEvents() {
     var tvEl = t.closest('[data-tv]');
     if (tvEl) { tvAction(tvEl.getAttribute('data-tv')); return; }
     var layer = $('#modalLayer');
-    if ((t === layer && !layer.classList.contains('tv-layer')) ||
+    if ((t === layer && !layer.classList.contains('tv-layer') && !layer.classList.contains('live-layer') && !layer.classList.contains('live-lobby-layer')) ||
         (layer.classList.contains('qm-layer') && t.classList && t.classList.contains('modal'))) {
       modalConfirmCb = null;
       closeModal();
@@ -11669,7 +12050,7 @@ function initStaticSelects() {
   $('#recGradeFilter').innerHTML = g;
   $('#recModeFilter').innerHTML = '<option value="all">전체 방식</option>' +
     '<option value="choice">빈칸 퀴즈</option><option value="write">쓰기 문제</option>' +
-    '<option value="level-test">실력 테스트</option><option value="class">우리말 과거시험</option><option value="manual">직접 기록</option>';
+    '<option value="level-test">실력 테스트</option><option value="class">우리말 과거시험</option><option value="live">🔴 실시간 같이 풀기</option><option value="manual">직접 기록</option>';
   $('#exManualGrade') && ($('#exManualGrade').value = '1');
 }
 
@@ -13843,7 +14224,7 @@ function badgeContextOf(sk) {
   var solved = 0, bestExam = 0;
   recs.forEach(function (r) {
     solved += Number(r.total) || 0;
-    if (r.mode === 'class') { var sc = Number(r.score) || 0; if (sc > bestExam) bestExam = sc; }
+    if (r.mode === 'class' || r.mode === 'live') { var sc = Number(r.score) || 0; if (sc > bestExam) bestExam = sc; }
   });
   var b = badgeStoreFor(sk);
   var done = doneMap[sk] || {};
@@ -14133,7 +14514,7 @@ function handleTop10Act(act, el) {
   if (act === 'go-status') { goTab('status'); return; }
 }
 
-/* ═══════════════ v10.9-off: ✍️ 연습하기 — 문장 따라 쓰기 · 문장 만들기 ═══════════════ */
+/* ═══════════════ v10.10-off: ✍️ 연습하기 — 문장 따라 쓰기 · 문장 만들기 ═══════════════ */
 function practiceItemPool(grade) {
   var g = Number(grade) || 1;
   return ITEMS.filter(function (it) { return it && Number(it.grade) === g && it.sentence && it.sentence.indexOf('____') !== -1; });
@@ -14430,6 +14811,1339 @@ function renderPracticeReview() {
   }).join('');
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   v10.10-off: 🔴 실시간 우리반 같이 풀기 (임시 방 중계 · 교사 TV 실시간 점수판)
+   - 교사가 방을 열면 6자리 방 코드 + 숨은 nonce + QR이 만들어지고,
+     공개 MQTT over WebSocket 중계(임시 채널 · retain=false · 비보관)로
+     학생 기기의 입장·진행률·점수·결과가 교사 TV 실시간 점수판에 모여요.
+   - 방이 끝나면 중계 서버에는 아무 기록도 남지 않아요.
+   - 결과는 학생 기기 기록 · 교사 기기 기록 · 이번 판 엑셀 · 구글 시트로 이어져요.
+   ═══════════════════════════════════════════════════════════════════════════ */
+var LIVE_TOPIC_ROOT = 'koreamunbuboff/live';
+var LIVE_CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+var LIVE_BROKERS = [
+  { id: 'shiftr', name: 'Shiftr 443', url: 'wss://public.cloud.shiftr.io:443/mqtt', user: 'public', pass: 'public' },
+  { id: 'emqx', name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
+  { id: 'hivemq', name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' },
+  { id: 'mosquitto', name: 'Mosquitto', url: 'wss://test.mosquitto.org:8081/mqtt' }
+];
+var LIVE_STATE_MS = 2500;
+var LIVE_JOIN_MS = 4000;
+var LIVE_KEEP_MAX = 12;
+var liveRooms = load(LS.live, []);
+if (!Array.isArray(liveRooms)) liveRooms = [];
+liveRooms = liveRooms.filter(function (r) { return r && typeof r === 'object' && r.id && r.code && r.nonce && r.status; });
+var liveRoom = null;          /* 교사: 지금 열려 있는 방 객체(liveRooms 안의 항목) */
+var liveTConn = null;         /* 교사: 중계 연결 상태 */
+var liveStudent = null;       /* 학생: 입장한 방·연결 상태 */
+var liveBoardOpen = false;
+var liveBoardTimer = null;
+var liveBoardRoomId = null;
+var liveUiTimer = null;
+var liveInvite = null;        /* 주소의 ?live=CODE&t=NONCE&b=broker 초대 정보 */
+var liveQrCache = {};
+var liveEntryBusy = false;
+var liveStudentWatchTimer = null;
+
+/* ── 공통 유틸 ── */
+function liveBrokerById(id) {
+  for (var i = 0; i < LIVE_BROKERS.length; i++) if (LIVE_BROKERS[i].id === id) return LIVE_BROKERS[i];
+  return LIVE_BROKERS[0];
+}
+function liveTopic(code, nonce) { return LIVE_TOPIC_ROOT + '/' + code + '/' + nonce; }
+function liveFindTopic(code) { return LIVE_TOPIC_ROOT + '/find/' + code; }
+function liveNormCode(v) { return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
+function liveGenCode() {
+  var used = {};
+  (liveRooms || []).forEach(function (r) { if (r && r.code) used[r.code] = true; });
+  for (var t = 0; t < 300; t++) {
+    var c = '';
+    for (var i = 0; i < 6; i++) c += LIVE_CODE_ALPHA.charAt(Math.floor(Math.random() * LIVE_CODE_ALPHA.length));
+    if (!used[c]) return c;
+  }
+  return 'LIVE' + Math.floor(10 + Math.random() * 89);
+}
+function liveGenNonce() {
+  var s = '';
+  for (var i = 0; i < 4; i++) s += Math.floor(Math.random() * 0xffffffff).toString(36);
+  return s.slice(0, 18);
+}
+function liveModeShort(m) { return m === 'write' ? '쓰기' : (m === 'mixed' ? '혼합' : '빈칸 고르기'); }
+function liveModeLabelOf(m) { return '실시간 같이 풀기 · ' + liveModeShort(m); }
+function liveQrSvg(url) {
+  if (!url) return '';
+  if (liveQrCache[url]) return liveQrCache[url];
+  var svg = '';
+  try { svg = qrSvgFor(url); } catch (e) { svg = ''; }
+  liveQrCache[url] = svg;
+  return svg;
+}
+function liveInviteUrl(room) {
+  var base = '';
+  try { base = (location.origin && location.origin !== 'null') ? (location.origin + location.pathname) : 'index.html'; } catch (e) { base = 'index.html'; }
+  base = base.replace(/[?#].*$/, '');
+  var q = [];
+  if (room.school) q.push('school=' + encodeURIComponent(room.school));
+  if (room.grade) q.push('grade=' + encodeURIComponent(String(room.grade)));
+  if (room.classNum) q.push('class=' + encodeURIComponent(room.classNum));
+  q.push('live=' + encodeURIComponent(room.code));
+  q.push('t=' + encodeURIComponent(room.nonce));
+  q.push('b=' + encodeURIComponent(room.broker));
+  return base + '?' + q.join('&');
+}
+
+/* ═══════════════ 경량 MQTT 3.1.1 over WebSocket 클라이언트 (외부 라이브러리 0) ═══════════════
+   QoS 0 · clean session · retain=false(브로커에 기록 잔류 금지) · keepalive 30초 */
+function liveMqttEncode(str) {
+  try { return new TextEncoder().encode(String(str)); }
+  catch (e) { var s = String(str), b = []; for (var i = 0; i < s.length; i++) b.push(s.charCodeAt(i) & 255); return new Uint8Array(b); }
+}
+function liveMqttDecode(buf) {
+  try { return new TextDecoder().decode(buf); }
+  catch (e) { var s = ''; for (var i = 0; i < buf.length; i++) s += String.fromCharCode(buf[i]); return s; }
+}
+function liveMqttCat(a, b) { var o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o; }
+function liveMqttVarLen(n) { var out = []; do { var b = n % 128; n = Math.floor(n / 128); if (n > 0) b = b | 128; out.push(b); } while (n > 0); return out; }
+function liveMqttPacket(type, body) { var rl = liveMqttVarLen(body.length); var o = new Uint8Array(1 + rl.length + body.length); o[0] = type; for (var i = 0; i < rl.length; i++) o[1 + i] = rl[i]; o.set(body, 1 + rl.length); return o; }
+function liveMqttStr(s) { var b = liveMqttEncode(s); var o = new Uint8Array(2 + b.length); o[0] = (b.length >> 8) & 255; o[1] = b.length & 255; o.set(b, 2); return o; }
+
+function liveMqttClient(cfg) {
+  var self = {};
+  var ws = null, rx = new Uint8Array(0), pid = 0, pingTimer = null, inflight = null, wantClose = false;
+  self.state = 'idle';
+  self.clientId = 'kmb' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  self.onmessage = null; self.onclose = null;
+  function wsSend(bytes) { if (ws && ws.readyState === 1) { try { ws.send(bytes); return true; } catch (e) {} } return false; }
+  function stopPing() { if (pingTimer) { clearInterval(pingTimer); pingTimer = null; } }
+  function startPing() { stopPing(); pingTimer = setInterval(function () { if (self.state === 'ready') wsSend(new Uint8Array([0xC0, 0x00])); }, 12000); }
+  self.connect = function (timeoutMs) {
+    if (self.state === 'ready' && ws && ws.readyState === 1) return Promise.resolve({ ok: true, err: '' });
+    if (self.state === 'connecting' && inflight) return inflight;
+    wantClose = false;
+    rx = new Uint8Array(0);
+    self.state = 'connecting';
+    inflight = new Promise(function (resolve) {
+      var settled = false, tm = null;
+      function finish(ok, err) {
+        if (settled) return; settled = true; if (tm) clearTimeout(tm); inflight = null;
+        if (!ok) { self.state = 'closed'; try { if (ws) ws.close(); } catch (e) {} }
+        resolve({ ok: ok, err: err || '' });
+      }
+      tm = setTimeout(function () { finish(false, 'timeout'); }, timeoutMs || 5000);
+      try { ws = new WebSocket(cfg.url, ['mqtt']); } catch (e) { finish(false, 'ws_error'); return; }
+      ws.binaryType = 'arraybuffer';
+      ws.onopen = function () {
+        var b = liveMqttStr('MQTT');
+        b = liveMqttCat(b, new Uint8Array([4]));
+        var fl = 0x02; if (cfg.user) fl |= 0x80; if (cfg.pass) fl |= 0x40;
+        b = liveMqttCat(b, new Uint8Array([fl, 0, 30]));
+        b = liveMqttCat(b, liveMqttStr(self.clientId));
+        if (cfg.user) b = liveMqttCat(b, liveMqttStr(cfg.user));
+        if (cfg.pass) b = liveMqttCat(b, liveMqttStr(cfg.pass));
+        wsSend(liveMqttPacket(0x10, b));
+      };
+      ws.onmessage = function (ev) {
+        try {
+          var d = ev.data instanceof ArrayBuffer ? new Uint8Array(ev.data) : (ev.data && ev.data.buffer ? new Uint8Array(ev.data.buffer) : new Uint8Array(0));
+          rx = liveMqttCat(rx, d);
+          while (rx.length >= 2) {
+            var mul = 1, rl = 0, i = 1, b = 0, more = true;
+            while (more) {
+              if (i >= rx.length) { b = -1; break; }
+              b = rx[i++]; rl += (b & 127) * mul; mul *= 128; more = !!(b & 128);
+            }
+            if (b === -1) break;
+            if (rx.length < i + rl) break;
+            var h = rx[0], pkt = rx.slice(i, i + rl);
+            rx = rx.slice(i + rl);
+            var type = h >> 4, flags = h & 15;
+            if (type === 2) {
+              var rc = pkt.length > 1 ? pkt[1] : 1;
+              if (rc === 0) { self.state = 'ready'; startPing(); finish(true); }
+              else finish(false, 'connack' + rc);
+            } else if (type === 3) {
+              var tl = (pkt[0] << 8) | pkt[1];
+              var topic = liveMqttDecode(pkt.slice(2, 2 + tl));
+              var off = 2 + tl; if (((flags >> 1) & 3) > 0) off += 2;
+              var payload = liveMqttDecode(pkt.slice(off));
+              if (self.onmessage) { try { self.onmessage(topic, payload); } catch (e2) {} }
+            }
+          }
+        } catch (e3) {}
+      };
+      ws.onerror = function () { if (!settled) finish(false, 'ws_error'); };
+      ws.onclose = function () {
+        var wasReady = self.state === 'ready';
+        self.state = 'closed'; stopPing();
+        if (!settled) finish(false, 'ws_closed');
+        if (wasReady && !wantClose && self.onclose) { try { self.onclose(); } catch (e4) {} }
+      };
+    });
+    return inflight;
+  };
+  self.subscribe = function (topic) {
+    pid = (pid % 60000) + 1;
+    var b = new Uint8Array([(pid >> 8) & 255, pid & 255]);
+    b = liveMqttCat(b, liveMqttStr(topic));
+    b = liveMqttCat(b, new Uint8Array([0]));
+    return wsSend(liveMqttPacket(0x82, b));
+  };
+  self.publish = function (topic, payloadObj) {
+    /* retain 은 항상 false — 브로커에 아무것도 남기지 않아요 */
+    var text = (typeof payloadObj === 'string') ? payloadObj : JSON.stringify(payloadObj);
+    var b = liveMqttCat(liveMqttStr(topic), liveMqttEncode(text));
+    return wsSend(liveMqttPacket(0x30, b));
+  };
+  self.isOpen = function () { return !!(ws && ws.readyState === 1 && self.state === 'ready'); };
+  self.close = function () {
+    wantClose = true; stopPing(); self.state = 'closed';
+    try { if (ws && ws.readyState === 1) ws.send(new Uint8Array([0xE0, 0x00])); } catch (e5) {}
+    try { if (ws) ws.close(); } catch (e6) {}
+  };
+  return self;
+}
+
+/* ═══════════════ 교사: 방 만들기 · 중계 연결 · 실시간 점수판 ═══════════════ */
+function liveSaveRooms() {
+  liveRooms.sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+  if (liveRooms.length > LIVE_KEEP_MAX) liveRooms = liveRooms.slice(0, LIVE_KEEP_MAX);
+  save(LS.live, liveRooms);
+}
+function liveRoomById(id) { for (var i = 0; i < liveRooms.length; i++) if (liveRooms[i] && liveRooms[i].id === id) return liveRooms[i]; return null; }
+function liveFindActiveRoom() {
+  for (var i = 0; i < liveRooms.length; i++) {
+    var r = liveRooms[i];
+    if (r && (r.status === 'lobby' || r.status === 'running')) return r;
+  }
+  return null;
+}
+function liveActiveRoom() {
+  if (liveRoom && (liveRoom.status === 'lobby' || liveRoom.status === 'running')) return liveRoom;
+  return liveFindActiveRoom();
+}
+function liveStatsOf(room) {
+  var parts = Object.keys(room.participants || {}).map(function (k) { return room.participants[k]; }).filter(Boolean);
+  var joined = 0, ready = 0, done = 0, sum = 0;
+  parts.forEach(function (p) {
+    if (p.status === 'left') return;
+    joined++;
+    if (p.ready) ready++;
+    if (p.status === 'done') { done++; sum += Number(p.score) || 0; }
+  });
+  return { joined: joined, ready: ready, done: done, avg: done ? Math.round(sum / done) : null };
+}
+function liveSortedParticipants(room) {
+  var list = Object.keys(room.participants || {}).map(function (k) { return room.participants[k]; }).filter(Boolean);
+  list.sort(function (a, b) {
+    var ac = Number(a.correct) || 0, bc = Number(b.correct) || 0;
+    if (bc !== ac) return bc - ac;
+    var ad = Number(a.done) || 0, bd = Number(b.done) || 0;
+    if (bd !== ad) return bd - ad;
+    return (Number(a.num) || 999) - (Number(b.num) || 999) || String(a.name || '').localeCompare(String(b.name || ''));
+  });
+  return list;
+}
+function liveRankRowsHTML(room) {
+  var list = liveSortedParticipants(room);
+  var total = Math.max(1, Number(room.total) || 1);
+  if (!list.length) {
+    return '<div class="lvb-empty">아직 들어온 친구가 없어요.<br>학생이 QR을 찍거나 방 코드 <b>' + esc(room.code) + '</b>를 넣으면 여기에 <b>실시간</b>으로 나타나요.</div>';
+  }
+  return list.map(function (p, i) {
+    var doneN = Math.min(total, Number(p.done) || 0);
+    var pct = p.status === 'done' ? 100 : Math.round(doneN / total * 100);
+    var score = p.status === 'done' ? (Number(p.score) || 0) : Math.round((Number(p.correct) || 0) / total * 100);
+    var st = p.status === 'done' ? '<span class="lvb-st done">✅ 완료</span>'
+      : (p.status === 'left' ? '<span class="lvb-st left">나감</span>'
+      : (p.status === 'playing' ? '<span class="lvb-st play">✏️ 풀이 중</span>'
+      : (p.ready ? '<span class="lvb-st ready">🙋 준비 완료</span>' : '<span class="lvb-st wait">대기 중</span>')));
+    return '<div class="lvb-row' + (i < 3 && p.status !== 'left' ? ' top' + (i + 1) : '') + (p.status === 'left' ? ' left' : '') + '" data-live-sk="' + esc(p.sk || '') + '">' +
+      '<span class="lvb-rank">' + (i + 1) + '</span>' +
+      '<span class="lvb-name">' + esc(p.name || '') + (p.num ? ' <small>' + esc(p.num) + '번</small>' : '') + '</span>' +
+      '<span class="lvb-track"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="lvb-prog">' + doneN + '/' + total + '</span>' +
+      '<span class="lvb-score">' + score + '<small>점</small></span>' +
+      '<span class="lvb-state-st">' + st + '</span>' +
+    '</div>';
+  }).join('');
+}
+function liveConnBadgeHTML(room) {
+  if (!liveTConn || liveTConn.roomId !== room.id) return '<span class="live-badge off">⚪ 연결 준비</span>';
+  if (liveTConn.status === 'ready') {
+    return '<span class="live-badge on" id="liveConnBadge">🟢 연결됨 · ' + esc(liveBrokerById(room.broker).name) + (liveTConn.pingMs != null ? ' · ' + liveTConn.pingMs + 'ms' : '') + '</span>';
+  }
+  if (liveTConn.status === 'connecting') return '<span class="live-badge wait" id="liveConnBadge">🟡 중계 서버에 연결하는 중…</span>';
+  return '<span class="live-badge off" id="liveConnBadge">🔴 연결이 끊겼어요 — 다시 연결하는 중… <button class="live-retry" type="button" data-liveact="retry">다시 시도</button></span>';
+}
+
+/* ── 교사 패널 (교사 → 우리말 과거시험 안) ── */
+function liveTeacherFormHTML() {
+  var gsel = '';
+  [1, 2, 3, 4, 5, 6].forEach(function (i) {
+    gsel += '<option value="' + i + '"' + (Number(settings.classGrade) === i ? ' selected' : '') + '>' + GRADE_NAMES[i] + '</option>';
+  });
+  gsel += '<option value="all">전체 학년 섞기</option>';
+  var exList = (exams || []).slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+  var exOpts = exList.length
+    ? exList.map(function (e) { return '<option value="' + esc(e.code) + '">' + esc(e.title) + ' (' + (e.items ? e.items.length : e.count) + '문제 · ' + examModeLabel(e.mode) + ')</option>'; }).join('')
+    : '<option value="">만든 우리말 과거시험이 없어요</option>';
+  var ended = liveRooms.filter(function (r) { return r && r.status === 'ended' && r.results && r.results.length; }).slice(0, 5);
+  var hist = ended.length ? ('<div class="live-history"><div class="live-history-title">🕘 최근 실시간 같이 풀기 방</div>' + ended.map(function (r) {
+    var s = liveStatsOf(r);
+    return '<div class="live-hist-row"><div class="live-hist-main"><b>' + esc(r.title) + '</b><span>' + esc(fmtDateTime(r.endedAt || r.createdAt)) + ' · ' + (r.results.length) + '명 · 평균 ' + (s.avg == null ? '—' : s.avg + '점') + ' · 코드 ' + esc(r.code) + '</span></div>' +
+      '<div class="live-hist-btns"><button class="btn tiny teal" type="button" data-liveact="hist-results" data-liveid="' + esc(r.id) + '">📋 결과·저장</button>' +
+      '<button class="btn tiny ghost" type="button" data-liveact="hist-board" data-liveid="' + esc(r.id) + '">📺 점수판</button></div></div>';
+  }).join('') + '</div>') : '';
+  return '<div class="live-card-head"><h3 class="ts-title"><span class="live-dot"></span>🔴 실시간 같이 풀기</h3>' +
+      '<span class="live-card-sub">방을 열면 6자리 코드·QR이 만들어지고, 학생들이 <b>동시에</b> 풀며 교실 TV에 점수가 실시간으로 떠요.</span></div>' +
+    '<div class="live-form">' +
+      '<label class="field"><span>방 제목 (선택)</span><input id="liveTitle" type="text" maxlength="40" autocomplete="off" placeholder="예: ' + esc((settings.classGrade ? settings.classGrade + '학년 ' : '') + '실시간 우리말 맞춤법') + '"></label>' +
+      '<div class="form-grid live-form-grid">' +
+        '<label class="field"><span>출제 범위</span><select id="liveSource">' +
+          '<option value="random">① 학년 랜덤</option><option value="wrong">② 자주 틀린 단어</option><option value="exam">③ 만든 시험 그대로</option></select></label>' +
+        '<label class="field" id="liveGradeWrap"><span>학년</span><select id="liveGrade">' + gsel + '</select></label>' +
+        '<label class="field" id="liveExamWrap" hidden><span>만든 시험</span><select id="liveExamSel">' + exOpts + '</select></label>' +
+        '<label class="field"><span>방식</span><select id="liveMode"><option value="choice">📝 빈칸 고르기</option><option value="write">✍️ 직접 쓰기</option><option value="mixed">🔀 혼합</option></select></label>' +
+        '<label class="field"><span>문항 수</span><select id="liveCount"><option value="5">5문제</option><option value="10" selected>10문제</option><option value="15">15문제</option><option value="20">20문제</option></select></label>' +
+        '<label class="field"><span>문항 제한시간</span><select id="livePerQ"><option value="0" selected>없음</option><option value="15">15초</option><option value="20">20초</option><option value="30">30초</option></select></label>' +
+      '</div>' +
+      '<p class="muted live-form-note" id="liveSourceNote">① 학년 랜덤 — 고른 학년에서 문제를 무작위로 골라요. 같은 방에 들어온 학생은 <b>모두 같은 문제·순서</b>로 풀어요.</p>' +
+      '<div class="live-open-row"><button class="btn live-btn big" id="btnLiveOpen" type="button" data-liveact="open">🔴 실시간 같이 풀기 방 열기 →</button></div>' +
+      '<div id="liveOpenStatus" class="muted live-open-status"></div>' +
+    '</div>' + hist;
+}
+function liveToggleSourceFields() {
+  var src = $('#liveSource') ? $('#liveSource').value : 'random';
+  var gw = $('#liveGradeWrap'), ew = $('#liveExamWrap'), note = $('#liveSourceNote'), modeSel = $('#liveMode'), cnt = $('#liveCount');
+  if (gw) gw.hidden = src === 'exam';
+  if (ew) ew.hidden = src !== 'exam';
+  if (modeSel) { modeSel.disabled = src === 'exam'; modeSel.title = src === 'exam' ? '만든 시험의 방식 그대로 열려요' : ''; }
+  if (cnt) { cnt.disabled = src === 'exam'; }
+  if (note) {
+    note.innerHTML = src === 'random' ? '① 학년 랜덤 — 고른 학년에서 문제를 무작위로 골라요. 같은 방에 들어온 학생은 <b>모두 같은 문제·순서</b>로 풀어요.'
+      : (src === 'wrong' ? '② 자주 틀린 단어 — 기록에서 <b>가장 많이 틀린 낱말</b>부터 골라 채워요. 기록이 적으면 학년 랜덤으로 빈자리를 채워요.'
+      : '③ 만든 시험 그대로 — 위에서 고른 우리말 과거시험의 문제·방식·문항 수를 그대로 써요. (실시간 방은 문항 수를 따로 고르지 않아요)');
+  }
+}
+function liveTeacherRoomHTML(room) {
+  var s = liveStatsOf(room);
+  var url = liveInviteUrl(room);
+  var isLobby = room.status === 'lobby', isRun = room.status === 'running', isEnded = room.status === 'ended';
+  var stateTxt = isLobby ? '🟡 대기 중' : (isRun ? '🔴 진행 중' : '⏹ 마감됨');
+  var qr = liveQrSvg(url);
+  var meta = [];
+  meta.push(room.total + '문제');
+  meta.push(liveModeShort(room.mode));
+  if (room.perQ) meta.push('문항당 ' + room.perQ + '초');
+  meta.push('코드 ' + room.code);
+  meta.push(esc(fmtDateTime(room.createdAt || '')));
+  var btns = '';
+  if (isLobby) btns += '<button class="btn primary big" type="button" data-liveact="start"' + ((!liveTConn || liveTConn.status !== 'ready') ? ' disabled' : '') + '>🚀 시작하기</button>';
+  if (isRun) btns += '<button class="btn live-end" type="button" data-liveact="end">⏹ 마감·결과 확정</button>';
+  if (isEnded) {
+    btns += '<button class="btn primary" type="button" data-liveact="hist-results" data-liveid="' + esc(room.id) + '">📋 결과 보기·저장</button>';
+    btns += '<button class="btn teal" type="button" data-liveact="hist-xlsx" data-liveid="' + esc(room.id) + '">📊 엑셀(.xlsx)</button>';
+  }
+  btns += '<button class="btn teal" type="button" data-liveact="board">📺 TV 실시간 점수판</button>';
+  btns += '<button class="btn ghost" type="button" data-liveact="closeroom">' + (isEnded ? '방 닫기' : '방 닫기(취소)') + '</button>';
+  return '<div class="live-card-head"><h3 class="ts-title"><span class="live-dot"></span>🔴 실시간 같이 풀기 <span class="live-state-pill ' + room.status + '">' + stateTxt + '</span></h3>' +
+      '<div class="live-badge-row">' + liveConnBadgeHTML(room) + '</div></div>' +
+    '<div class="live-room-name">' + esc(room.title) + '</div>' +
+    '<div class="live-room-meta">' + meta.join(' · ') + '</div>' +
+    '<div class="live-room-grid">' +
+      '<div class="live-code-col">' +
+        '<div class="live-code-label">방 코드 — 학생에게 알려 주세요</div>' +
+        '<div class="live-code-big" id="liveCodeBig">' + esc(String(room.code)) + '</div>' +
+        '<div class="live-qr" id="liveQrBox" role="img" aria-label="실시간 같이 풀기 입장 QR 코드">' + qr + '<small>QR을 찍으면 대기실로 바로 들어와요</small></div>' +
+        '<div class="live-url" id="liveUrlText">' + esc(url) + '</div>' +
+        '<button class="btn small ghost" type="button" data-liveact="copyurl">📋 주소 복사</button>' +
+      '</div>' +
+      '<div class="live-room-main">' +
+        '<div class="live-counts">' +
+          '<span class="live-count-chip"><b>' + s.joined + '</b> 참가</span>' +
+          '<span class="live-count-chip"><b>' + s.ready + '</b> 준비</span>' +
+          '<span class="live-count-chip"><b>' + s.done + '</b> 완료</span>' +
+          '<span class="live-count-chip">평균 <b>' + (s.avg == null ? '—' : s.avg) + '</b>점</span>' +
+        '</div>' +
+        '<div class="live-mini-board" id="liveMiniBoard">' + liveRankRowsHTML(room) + '</div>' +
+        '<div class="live-room-btns">' + btns + '</div>' +
+        (isEnded ? '<p class="muted live-ended-note">✅ 마감된 방의 결과는 <b>📊 기록</b> 탭과 이번 판 엑셀 · 구글 시트에 <b>실시간 같이 풀기</b>로 저장됐어요.</p>' : '') +
+      '</div>' +
+    '</div>';
+}
+function renderLiveTeacherPanel() {
+  var box = $('#liveTeacherPanel'); if (!box) return;
+  var room = liveRoom || liveFindActiveRoom();
+  if (!room) { box.innerHTML = liveTeacherFormHTML(); liveToggleSourceFields(); return; }
+  box.innerHTML = liveTeacherRoomHTML(room);
+}
+
+/* 교사 우리말 과거시험 패널을 열 때: 진행 중이던 방이 있으면 이어서 연결해요(새로고침·탭 이동 대비) */
+function liveTeacherAutoResume() {
+  if (liveRoom) return;
+  var act = liveFindActiveRoom();
+  if (!act) return;
+  var t = act.createdAt ? new Date(act.createdAt).getTime() : 0;
+  if (t && (Date.now() - t) > 6 * 3600 * 1000) return;
+  liveResumeRoom(act);
+}
+
+/* ── 교사: 방 열기 ── */
+function liveResolveItem(it) {
+  if (!it || !it.id || it.correct == null) return null;
+  var sent = '';
+  try { sent = pickItemSentence(it); } catch (e) { sent = it.sentence || ''; }
+  var choices = (Array.isArray(it.choices) && it.choices.length >= 2) ? it.choices.slice(0, 6) : null;
+  return {
+    id: String(it.id).slice(0, 12), grade: Number(it.grade) || 0, correct: String(it.correct), wrong: String(it.wrong || ''),
+    sentence: String(sent || it.sentence || '____'), explanation: String(it.explanation || ''), tip: String(it.tip || ''), choices: choices
+  };
+}
+function liveCollectItems(source, gradeSel, examCode, count) {
+  var out = [], seen = {};
+  function add(it) { if (!it || seen[it.id]) return; var r = liveResolveItem(it); if (!r) return; seen[r.id] = true; out.push(r); }
+  if (source === 'exam') {
+    var ex = (exams || []).find(function (e) { return String(e.code) === String(examCode); });
+    if (!ex || !Array.isArray(ex.items) || !ex.items.length) return { err: '고른 시험이 없어요. 먼저 우리말 과거시험을 만들거나 다른 출제 범위를 골라 주세요.', items: [] };
+    ex.items.forEach(function (id) { add(byId.get(id)); });
+    return { items: out, mode: normExamMode(ex.mode), title: ex.title, total: out.length };
+  }
+  if (source === 'wrong') {
+    try {
+      topStats().forEach(function (s) {
+        if (out.length >= count) return;
+        if (gradeSel !== 'all' && String(s.grade) !== String(gradeSel)) return;
+        add(byId.get(s.itemId) || byWord.get(s.word));
+      });
+    } catch (e) {}
+  }
+  var pool = ITEMS.filter(function (it) { return gradeSel === 'all' || String(it.grade) === String(gradeSel); });
+  var rest = shuffled(pool).filter(function (it) { return !seen[it.id]; });
+  rest.forEach(function (it) { if (out.length < count) add(it); });
+  return { items: out.slice(0, count) };
+}
+function liveSetOpenStatus(text) {
+  var el = $('#liveOpenStatus');
+  if (el) { el.textContent = text || ''; el.className = 'live-open-status' + (text && text.indexOf('❌') === 0 ? ' err' : ''); }
+}
+function liveCreateFromPanel() {
+  if (liveEntryBusy) return;
+  if (liveActiveRoom()) { toast('이미 열려 있는 실시간 방이 있어요. 먼저 방을 마감하거나 닫아 주세요.', 2400); return; }
+  var source = $('#liveSource') ? $('#liveSource').value : 'random';
+  var gradeSel = $('#liveGrade') ? $('#liveGrade').value : 'all';
+  var examCode = $('#liveExamSel') ? $('#liveExamSel').value : '';
+  var count = parseInt($('#liveCount') ? $('#liveCount').value : '10', 10) || 10;
+  var perQ = Number($('#livePerQ') ? $('#livePerQ').value : 0) || 0;
+  var mode = $('#liveMode') ? $('#liveMode').value : 'choice';
+  var got = liveCollectItems(source, gradeSel, examCode, count);
+  if (got.err) { liveSetOpenStatus('❌ ' + got.err); return; }
+  var items = got.items || [];
+  if (!items.length) { liveSetOpenStatus('❌ 문제를 준비하지 못했어요. 다른 학년이나 범위를 골라 보세요.'); return; }
+  if (source === 'exam') { mode = got.mode || mode; }
+  mode = normExamMode(mode);
+  var title = norm($('#liveTitle') ? $('#liveTitle').value : '') || (got.title ? got.title : ((settings.classGrade ? settings.classGrade + '학년 ' : '') + '실시간 맞춤법 같이 풀기'));
+  var code = liveGenCode(), nonce = liveGenNonce();
+  var room = {
+    id: code + '-' + nonce, code: code, nonce: nonce, broker: '',
+    title: String(title).slice(0, 40), mode: mode, qmodes: mode === 'mixed' ? makeQmodes(items.length) : null,
+    perQ: perQ, total: items.length, items: items, source: source,
+    school: normSchool(settings.school), grade: Number(settings.classGrade) || (gradeSel !== 'all' ? Number(gradeSel) || 0 : 0), classNum: normClassNum(settings.classNum),
+    createdAt: nowIso(), startedAt: '', endedAt: '', status: 'lobby', participants: {}, results: []
+  };
+  liveEntryBusy = true;
+  var btn = $('#btnLiveOpen'); if (btn) { btn.disabled = true; btn.textContent = '🔴 중계 서버에 연결하는 중…'; }
+  liveSetOpenStatus('⏳ 중계 서버에 연결하는 중이에요…');
+  liveOpenRoomConnection(room).then(function (res) {
+    liveEntryBusy = false;
+    if (!res || !res.ok) {
+      liveSetOpenStatus('❌ 중계 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      renderLiveTeacherPanel();
+      toast('중계 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 2600);
+      return;
+    }
+    liveRooms.unshift(room); liveSaveRooms();
+    liveRoom = room;
+    liveAttachTeacherConn(room, res.client);
+    renderLiveTeacherPanel();
+    toast('🔴 실시간 같이 풀기 방을 열었어요! 방 코드 ' + room.code, 2600);
+  });
+}
+function liveOpenRoomConnection(room) {
+  var idx = 0;
+  function tryNext() {
+    if (idx >= LIVE_BROKERS.length) return Promise.resolve({ ok: false });
+    var br = LIVE_BROKERS[idx++];
+    var client = liveMqttClient(br);
+    return client.connect(3200).then(function (r) {
+      if (r && r.ok) return { ok: true, broker: br, client: client };
+      try { client.close(); } catch (e) {}
+      return tryNext();
+    });
+  }
+  return tryNext().then(function (res) {
+    if (!res || !res.ok) return { ok: false };
+    room.broker = res.broker.id;
+    return { ok: true, client: res.client };
+  });
+}
+
+/* ── 교사: 중계 연결 유지(자동 재연결 · 수동 재시도) ── */
+function liveStopTeacherTimers() {
+  if (!liveTConn) return;
+  if (liveTConn.stateTimer) { clearInterval(liveTConn.stateTimer); liveTConn.stateTimer = null; }
+  if (liveTConn.watchdog) { clearInterval(liveTConn.watchdog); liveTConn.watchdog = null; }
+  if (liveTConn.retryTimer) { clearTimeout(liveTConn.retryTimer); liveTConn.retryTimer = null; }
+}
+function liveAttachTeacherConn(room, client) {
+  liveStopTeacherTimers();
+  var cur = liveTConn && liveTConn.client === client ? liveTConn : null;
+  if (!cur) {
+    liveTConn = { roomId: room.id, broker: room.broker, client: client, status: 'ready', err: '', pingMs: null, attempts: 0,
+      retryTimer: null, stateTimer: null, watchdog: null, lastMsgAt: Date.now(), closed: false };
+  } else {
+    cur.status = 'ready'; cur.attempts = 0; cur.lastMsgAt = Date.now();
+  }
+  client.onmessage = function (topic, payload) { liveHandleTeacherMessage(room, topic, payload); };
+  client.onclose = function () {
+    if (!liveTConn || liveTConn.client !== client || liveTConn.closed) return;
+    liveMarkTeacherOffline(room);
+  };
+  client.subscribe(liveTopic(room.code, room.nonce));
+  client.subscribe(liveFindTopic(room.code));
+  livePublishTeacherState(room);
+  liveTConn.stateTimer = setInterval(function () {
+    if (!liveTConn || liveTConn.closed) return;
+    if (liveTConn.status === 'ready') livePublishTeacherState(room);
+  }, LIVE_STATE_MS);
+  liveTConn.watchdog = setInterval(function () {
+    if (!liveTConn || liveTConn.closed || !liveTConn.client) return;
+    if (liveTConn.status !== 'ready') return;
+    /* 내가 보낸 상태 메아리가 9초 넘게 안 돌아오면(반쯤 끊긴 소켓) 끊고 다시 연결해요 */
+    var stale = Date.now() - (liveTConn.lastMsgAt || 0) > 9000;
+    if (!liveTConn.client.isOpen() || stale) {
+      try { liveTConn.client.close(); } catch (eW) {}
+      liveMarkTeacherOffline(room);
+    }
+  }, 4000);
+  scheduleLiveUiRefresh();
+}
+function liveMarkTeacherOffline(room) {
+  if (!liveTConn || liveTConn.closed) return;
+  if (liveTConn.status === 'reconnecting' || liveTConn.status === 'connecting') return;
+  liveTConn.status = 'reconnecting';
+  liveTConn.attempts = Math.min(8, (liveTConn.attempts || 0) + 1);
+  var delay = Math.min(8000, 1200 * liveTConn.attempts);
+  if (liveTConn.retryTimer) clearTimeout(liveTConn.retryTimer);
+  liveTConn.retryTimer = setTimeout(function () {
+    if (liveTConn) liveTConn.retryTimer = null;
+    liveTeacherReconnect(room);
+  }, delay);
+  scheduleLiveUiRefresh();
+}
+function liveTeacherReconnect(room) {
+  if (!liveTConn || liveTConn.closed) return;
+  if (!liveTConn.client) { liveResumeRoom(room); return; }
+  liveTConn.status = 'connecting';
+  scheduleLiveUiRefresh();
+  liveTConn.client.connect(3500).then(function (r) {
+    if (!liveTConn || liveTConn.closed) { try { if (r && r.ok) liveTConn && liveTConn.client.close(); } catch (e) {} return; }
+    if (r && r.ok) {
+      liveTConn.status = 'ready'; liveTConn.attempts = 0;
+      liveTConn.client.subscribe(liveTopic(room.code, room.nonce));
+      liveTConn.client.subscribe(liveFindTopic(room.code));
+      livePublishTeacherState(room);
+      scheduleLiveUiRefresh();
+    } else {
+      liveTConn.status = 'reconnecting';
+      liveTConn.attempts = Math.min(8, (liveTConn.attempts || 0) + 1);
+      if (liveTConn.retryTimer) clearTimeout(liveTConn.retryTimer);
+      liveTConn.retryTimer = setTimeout(function () { if (liveTConn) liveTConn.retryTimer = null; liveTeacherReconnect(room); }, Math.min(8000, 1400 * liveTConn.attempts));
+      scheduleLiveUiRefresh();
+    }
+  });
+}
+function liveTeacherReconnectNow() {
+  var room = liveRoom || liveFindActiveRoom(); if (!room) return;
+  if (!liveTConn || liveTConn.closed) { liveResumeRoom(room); return; }
+  if (liveTConn.retryTimer) { clearTimeout(liveTConn.retryTimer); liveTConn.retryTimer = null; }
+  liveTConn.status = 'connecting';
+  scheduleLiveUiRefresh();
+  liveTeacherReconnect(room);
+}
+function liveResumeRoom(room) {
+  if (!room) return;
+  if (liveTConn && liveTConn.roomId === room.id && liveTConn.client && !liveTConn.closed) return;
+  liveRoom = room;
+  var br = liveBrokerById(room.broker);
+  var client = liveMqttClient(br);
+  liveTConn = { roomId: room.id, broker: room.broker, client: client, status: 'connecting', err: '', pingMs: null, attempts: 0,
+    retryTimer: null, stateTimer: null, watchdog: null, lastMsgAt: Date.now(), closed: false };
+  client.connect(4000).then(function (r) {
+    if (!liveTConn || liveTConn.client !== client || liveTConn.closed) { try { client.close(); } catch (e) {} return; }
+    if (r && r.ok) { liveAttachTeacherConn(room, client); }
+    else { liveTConn.status = 'reconnecting'; liveTConn.attempts = 1; liveTConn.retryTimer = setTimeout(function () { if (liveTConn) liveTConn.retryTimer = null; liveTeacherReconnect(room); }, 2000); scheduleLiveUiRefresh(); }
+  });
+  scheduleLiveUiRefresh();
+}
+function liveDisconnectTeacher() {
+  if (liveTConn) {
+    liveTConn.closed = true;
+    liveStopTeacherTimers();
+    try { if (liveTConn.client) liveTConn.client.close(); } catch (e) {}
+  }
+  liveTConn = null;
+}
+function livePublishTeacherState(room) {
+  if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
+  var s = liveStatsOf(room);
+  liveTConn.client.publish(liveTopic(room.code, room.nonce), {
+    k: 'state', from: 't', state: room.status, title: room.title, mode: room.mode, total: room.total, perQ: room.perQ,
+    startedAt: room.startedAt || '', joined: s.joined, ready: s.ready, done: s.done, ts: Date.now()
+  });
+  livePublishFindDescriptor(room);
+}
+function livePublishFindDescriptor(room) {
+  if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
+  liveTConn.client.publish(liveFindTopic(room.code), {
+    k: 'room', code: room.code, nonce: room.nonce, b: room.broker, title: room.title, mode: room.mode,
+    total: room.total, perQ: room.perQ, state: room.status, ts: Date.now()
+  });
+}
+function livePublishStart(room) {
+  if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return false;
+  return liveTConn.client.publish(liveTopic(room.code, room.nonce), {
+    k: 'start', from: 't', title: room.title, mode: room.mode, perQ: room.perQ, total: room.total,
+    items: room.items, qmodes: room.qmodes || null, startedAt: room.startedAt || '', ts: Date.now()
+  });
+}
+function livePublishFinal(room) {
+  if (!room || !liveTConn || liveTConn.status !== 'ready' || !liveTConn.client || !liveTConn.client.isOpen()) return;
+  var done = (room.results || []).slice().sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.name || '').localeCompare(String(b.name || '')); });
+  var rows = done.map(function (r, i) { return { sk: r.studentKey, name: r.name, num: r.num || '', correct: Number(r.correct) || 0, total: Number(r.total) || 0, score: Number(r.score) || 0, rank: i + 1 }; });
+  liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'final', from: 't', rows: rows, ts: Date.now() });
+}
+function liveStartRoom() {
+  var room = liveActiveRoom(); if (!room || room.status !== 'lobby') return;
+  if (!liveTConn || liveTConn.status !== 'ready') { toast('중계 서버 연결을 기다리는 중이에요. 잠시 뒤 다시 눌러 주세요.', 2200); return; }
+  room.status = 'running'; room.startedAt = nowIso(); liveSaveRooms();
+  livePublishStart(room);
+  livePublishTeacherState(room);
+  renderLiveTeacherPanel(); scheduleLiveBoardRender();
+  toast('🚀 시작! 학생 기기에 문제가 열렸어요.', 1800);
+}
+function liveEndRoom() {
+  var room = liveRoom || liveActiveRoom(); if (!room || room.status === 'ended') return;
+  room.status = 'ended'; room.endedAt = nowIso(); liveSaveRooms();
+  if (liveTConn && liveTConn.status === 'ready' && liveTConn.client && liveTConn.client.isOpen()) {
+    liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'end', from: 't', endedAt: room.endedAt, ts: Date.now() });
+    livePublishFinal(room);
+    livePublishTeacherState(room);
+  }
+  scheduleRoundSnapshot();
+  try { scheduleSheetSnapshotSync('live'); } catch (e) {}
+  toast('⏹ 방을 마감했어요. 결과가 기록·엑셀·시트에 저장됐어요.', 2400);
+  renderLiveTeacherPanel(); scheduleLiveBoardRender();
+  if (curTab === 'teacher' && teacherSub === 'records') { try { renderRecords(); } catch (e) {} }
+}
+function liveCloseRoom() {
+  var room = liveRoom || liveActiveRoom(); if (!room) return;
+  function doClose() {
+    var wasEnded = room.status === 'ended';
+    if (!wasEnded) liveEndRoom();
+    liveDisconnectTeacher();
+    liveRoom = null;
+    try { tfCloseLiveBoard(); } catch (e) {}
+    renderLiveTeacherPanel();
+    toast(wasEnded ? '방을 닫았어요. 결과는 기록에 남아 있어요.' : '방을 마감하고 닫았어요. 결과는 기록에 남아 있어요.', 2200);
+  }
+  if (room.status === 'ended') {
+    uiConfirm('실시간 방을 닫을까요?', '중계 연결을 끊어요. 결과와 기록은 이 기기 · 엑셀 · 구글 시트에 그대로 남아요.', '방 닫기', doClose, '취소');
+  } else {
+    uiConfirm('실시간 방을 마감하고 닫을까요?', '아직 풀지 않은 학생은 지금까지 푼 문제로 채점되고, 방이 마감돼요.', '마감하고 닫기', doClose, '취소');
+  }
+}
+function tfCloseLiveBoard() { closeLiveBoard(); }
+function closeLiveBoard() {
+  liveBoardOpen = false; liveBoardRoomId = null;
+  if (liveBoardTimer) { clearInterval(liveBoardTimer); liveBoardTimer = null; }
+  var ml = $('#modalLayer');
+  if (ml && !ml.hidden && ml.classList.contains('live-layer')) closeModal();
+}
+
+/* ── 교사: 학생 메시지 받기 ── */
+function liveHandleTeacherMessage(room, topic, payload) {
+  if (!room || !liveTConn) return;
+  var d = null; try { d = JSON.parse(payload); } catch (e) { return; }
+  if (!d || typeof d !== 'object') return;
+  liveTConn.lastMsgAt = Date.now();
+  if (topic === liveFindTopic(room.code)) {
+    if (d.k === 'find') livePublishFindDescriptor(room);
+    return;
+  }
+  if (topic !== liveTopic(room.code, room.nonce)) return;
+  if (d.from === 't') {
+    if (d.k === 'state' && d.ts) {
+      var diff = Date.now() - Number(d.ts);
+      if (isFinite(diff) && diff >= 0 && diff < 15000) liveTConn.pingMs = Math.round(diff);
+      scheduleLiveUiRefresh();
+    }
+    return;   /* 내가 보낸 state/start/end/final 메아리는 무시 */
+  }
+  if (d.k === 'state' || d.k === 'ping') return;
+  var sk = String(d.sk || '');
+  var name = norm(d.name).slice(0, 12), num = normNum(d.num).slice(0, 3), grade = normGrade(d.grade) || 0;
+  var school = normSchool(d.school) || room.school || '', classNum = normClassNum(d.classNum) || room.classNum || '';
+  if (d.k === 'join') {
+    if (!validStudentKey(sk)) sk = studentKey(name, num, grade || 1, school, classNum);
+    if (!name && !num) return;
+    var p = room.participants[sk] || { sk: sk, joinedAt: nowIso(), ready: false, done: 0, correct: 0, total: room.total, status: 'lobby', score: 0, hints: 0, timeUsedSec: 0, timedOut: false, finishedAt: '', left: false };
+    p.name = name; p.num = num; p.grade = grade || p.grade || 0; p.school = school; p.classNum = classNum;
+    if (p.status !== 'done') { p.left = false; if (p.status !== 'playing') p.status = 'lobby'; }
+    room.participants[sk] = p;
+    liveSaveRooms();
+    if (room.status === 'running') livePublishStart(room);
+    else if (room.status === 'ended') {
+      if (liveTConn && liveTConn.client && liveTConn.client.isOpen()) liveTConn.client.publish(liveTopic(room.code, room.nonce), { k: 'end', from: 't', endedAt: room.endedAt || nowIso(), ts: Date.now() });
+    } else livePublishTeacherState(room);
+    scheduleLiveUiRefresh();
+    return;
+  }
+  if (d.k === 'ready') {
+    if (!validStudentKey(sk)) return;
+    var pr = room.participants[sk];
+    if (pr && pr.status !== 'done') { pr.ready = true; liveSaveRooms(); livePublishTeacherState(room); scheduleLiveUiRefresh(); }
+    return;
+  }
+  if (d.k === 'prog') {
+    if (!validStudentKey(sk)) return;
+    var pp = room.participants[sk] || { sk: sk, name: name, num: num, grade: grade, school: school, classNum: classNum, joinedAt: nowIso(), ready: true, status: 'lobby', done: 0, correct: 0, total: room.total, score: 0 };
+    if (name) pp.name = name;
+    var total = Math.max(1, Number(room.total) || 1);
+    pp.done = clampInt(d.done, 0, total, 0);
+    pp.correct = clampInt(d.correct, 0, total, 0);
+    pp.total = total;
+    if (pp.status !== 'done') { pp.status = 'playing'; pp.left = false; }
+    pp.lastAt = nowIso();
+    room.participants[sk] = pp;
+    scheduleLiveUiRefresh();
+    return;
+  }
+  if (d.k === 'leave') {
+    if (!validStudentKey(sk)) return;
+    var pl = room.participants[sk];
+    if (pl && pl.status !== 'done') { pl.status = 'left'; liveSaveRooms(); scheduleLiveUiRefresh(); }
+    return;
+  }
+  if (d.k === 'done') { liveAcceptDone(room, d); return; }
+}
+function liveRecId(roomId, sk) { return ('r_live_' + hashStr(String(roomId) + '|' + String(sk)).toString(36)).slice(0, 46); }
+function liveRecordFromResult(room, r) {
+  return {
+    id: liveRecId(room.id, r.studentKey), studentKey: r.studentKey, name: r.name, num: r.num || '', number: r.num || '',
+    grade: Number(r.grade) || 0, school: normSchool(r.school || room.school), classNum: normClassNum(r.classNum || room.classNum),
+    correct: Number(r.correct) || 0, total: Number(r.total) || 0, score: Number(r.score) || 0,
+    hints: Number(r.hints) || 0, hintCorrect: 0, choiceCorrect: 0, writeCorrect: 0,
+    wrongWords: (r.wrongWords || []).slice(), itemIds: (r.itemIds || []).slice(), memo: '',
+    examCode: room.code, examTitle: room.title, date: r.submittedAt || nowIso(),
+    source: 'live', mode: 'live', modeLabel: liveModeLabelOf(room.mode),
+    live: { roomId: room.id, code: room.code, title: room.title, perQ: room.perQ, startedAt: room.startedAt || '', endedAt: room.endedAt || '' }
+  };
+}
+function liveAddWrongOnTeacher(item, given, sk, examCode, sentence) {
+  if (!wrongbook[sk]) wrongbook[sk] = {};
+  var e = wrongbook[sk][item.id];
+  if (!e) {
+    e = wrongbook[sk][item.id] = { itemId: item.id, word: item.correct, wrong: item.wrong, grade: item.grade, sentence: sentence || item.sentence, explanation: item.explanation, tip: item.tip, wrongCount: 0, streak: 0, status: 'confused', lastWrongGiven: '', lastWrongAt: '', updatedAt: '' };
+  }
+  e.wrongCount = (e.wrongCount || 0) + 1; e.streak = 0; e.status = 'confused';
+  e.lastWrongGiven = norm(given) || '';
+  if (sentence) e.sentence = sentence;
+  e.lastWrongAt = nowIso(); e.updatedAt = e.lastWrongAt;
+  if (examCode) { e.examStar = true; e.starAt = e.lastWrongAt; e.starCode = String(examCode).slice(0, 4); }
+  return e;
+}
+/* 교사 기기의 통계·오답 단어장에도 실시간 결과를 한 번만 반영해요 (오답TOP10 · NEIS 평가표 · 진단 리포트 원본) */
+function liveMergeResultIntoStats(room, res) {
+  var sk = res.studentKey, name = res.name || '';
+  var ans = Array.isArray(res.ans) ? res.ans : [];
+  var wrongMap = {};
+  (res.wrongWords || []).forEach(function (w) { if (w && w.word) wrongMap[w.word] = w.given || ''; });
+  var seen = {};
+  ans.forEach(function (a) {
+    var id = a && a[0], ok = !!(a && a[1]);
+    if (!id || seen[id]) return; seen[id] = true;
+    var it = byId.get(id); if (!it) return;
+    var s = stats[it.correct];
+    if (!s) s = stats[it.correct] = { word: it.correct, grade: it.grade, itemId: it.id, wrong: 0, correct: 0, wrongForms: {}, students: {} };
+    if (!s.wrongForms) s.wrongForms = {};
+    if (!s.students) s.students = {};
+    var st = s.students[sk];
+    if (!st) st = s.students[sk] = { name: name, wrong: 0, correct: 0, forms: {} };
+    if (!st.forms) st.forms = {};
+    st.name = name;
+    if (ok) { s.correct++; st.correct++; }
+    else {
+      var given = norm(wrongMap[it.correct] || '') || '(빈칸)';
+      s.wrong++; s.wrongForms[given] = (s.wrongForms[given] || 0) + 1;
+      st.wrong++; st.forms[given] = (st.forms[given] || 0) + 1;
+    }
+  });
+  (res.wrongWords || []).forEach(function (w) {
+    if (!w || !w.itemId) return;
+    var it = byId.get(w.itemId); if (!it) return;
+    liveAddWrongOnTeacher(it, w.given, sk, res.examCode, room.startedAt || res.submittedAt);
+  });
+  save(LS.stats, stats);
+  save(LS.wrongbook, wrongbook);
+  try { recordStudyDay(sk); } catch (e1) {}
+  try { evaluateBadges(sk); } catch (e2) {}
+}
+function liveAcceptDone(room, d) {
+  if (!room || !d) return;
+  var sk = String(d.sk || '');
+  var name = norm(d.name).slice(0, 12), num = normNum(d.num).slice(0, 3), grade = normGrade(d.grade) || 0;
+  var school = normSchool(d.school) || room.school || '', classNum = normClassNum(d.classNum) || room.classNum || '';
+  if (!validStudentKey(sk)) sk = studentKey(name, num, grade || 1, school, classNum);
+  if (!name && !num) return;
+  var total = clampInt(d.total, 0, 60, Number(room.total) || 0);
+  var correct = clampInt(d.correct, 0, total, 0);
+  var score = clampInt(d.score, 0, 100, total ? Math.round(correct / total * 100) : 0);
+  var existing = room.participants[sk] || {};
+  var p = {
+    sk: sk, name: name, num: num, grade: grade || Number(existing.grade) || 0, school: school, classNum: classNum,
+    joinedAt: existing.joinedAt || nowIso(), ready: true, status: 'done', done: total, correct: correct, total: total,
+    score: score, hints: clampInt(d.hints, 0, 200, 0), timeUsedSec: clampInt(d.timeUsedSec, 0, 7200, 0), timedOut: !!d.timedOut,
+    left: false, finishedAt: String(d.finishedAt || nowIso()).slice(0, 40), lastAt: nowIso()
+  };
+  room.participants[sk] = p;
+  var res = {
+    studentKey: sk, name: name, num: num, number: num, grade: p.grade, school: school, classNum: classNum,
+    correct: correct, total: total, score: score, hints: p.hints,
+    wrongWords: (Array.isArray(d.wrongWords) ? d.wrongWords : []).slice(0, 60).map(function (w) {
+      return { itemId: (w && w.itemId) ? String(w.itemId).slice(0, 12) : '', word: String((w && w.word) || '').slice(0, 20), given: String((w && w.given) || '').slice(0, 20) };
+    }),
+    itemIds: (Array.isArray(d.itemIds) ? d.itemIds : []).filter(function (x) { return typeof x === 'string' && !!byId.get(x); }).slice(0, 60),
+    ans: (Array.isArray(d.ans) ? d.ans : []).slice(0, 60),
+    submittedAt: p.finishedAt, timeUsedSec: p.timeUsedSec, attempt: 1, prevAttempts: [], timedOut: p.timedOut,
+    examCode: room.code, examTitle: room.title, mode: 'live', modeLabel: '실시간 같이 풀기', liveRoomId: room.id
+  };
+  room.results = (room.results || []).filter(function (x) { return x && x.studentKey !== sk; });
+  room.results.push(res);
+  var rec = liveRecordFromResult(room, res);
+  var ri = -1;
+  for (var i = 0; i < records.length; i++) if (records[i] && records[i].id === rec.id) { ri = i; break; }
+  var isNew = ri === -1;
+  if (isNew) records.unshift(rec); else records[ri] = rec;
+  if (isNew) {
+    touchStudent(name, num, p.grade || 1, school, classNum);
+    liveMergeResultIntoStats(room, res);
+  }
+  save(LS.records, records); save(LS.students, students); liveSaveRooms();
+  scheduleRoundSnapshot();
+  try { scheduleSheetSnapshotSync('live'); } catch (eSnap) {}
+  if (room.status === 'ended') livePublishFinal(room);
+  scheduleLiveUiRefresh();
+  if (curTab === 'teacher' && teacherSub === 'records') { try { renderRecords(); } catch (e) {} }
+  if (curTab === 'status') { try { renderStatus(); } catch (e2) {} }
+}
+
+/* ── 교사: TV 실시간 점수판 (전체 화면) ── */
+function liveBoardHTML(room) {
+  var s = liveStatsOf(room);
+  var url = liveInviteUrl(room);
+  var qr = liveQrSvg(url);
+  var stateTxt = room.status === 'lobby' ? '🟡 대기 중 · 시작 전' : (room.status === 'running' ? '🔴 진행 중' : '⏹ 마감됨');
+  var codeSp = String(room.code);
+  var btns = '';
+  if (room.status === 'lobby') btns += '<button class="btn gold lvb-btn" type="button" data-liveact="start"' + ((!liveTConn || liveTConn.status !== 'ready') ? ' disabled' : '') + '>🚀 시작하기</button>';
+  else if (room.status === 'running') btns += '<button class="btn lvb-btn lvb-end" type="button" data-liveact="end">⏹ 마감·결과 확정</button>';
+  btns += '<button class="btn ghost lvb-btn" type="button" data-liveact="closeboard">닫기</button>';
+  return '<div class="lvb-wrap">' +
+    '<div class="lvb-top"><span class="lvb-brand"><span class="live-dot"></span>실시간 같이 풀기 · 세종대왕의 우리말 맞춤법</span>' +
+      '<span class="lvb-topr"><span class="lvb-state ' + room.status + '">' + stateTxt + '</span>' + liveConnBadgeHTML(room) + '</span></div>' +
+    '<h2 class="lvb-title">' + esc(room.title) + '</h2>' +
+    '<div class="lvb-grid">' +
+      '<div class="lvb-left">' +
+        '<div class="lvb-qr" id="lvbQr" role="img" aria-label="실시간 같이 풀기 입장 QR 코드">' + qr + '</div>' +
+        '<div class="lvb-code-label">방 코드</div>' +
+        '<div class="lvb-code">' + esc(codeSp) + '</div>' +
+        '<div class="lvb-url">' + esc(url) + '</div>' +
+      '</div>' +
+      '<div class="lvb-right">' +
+        '<div class="lvb-counts">' +
+          '<span class="lvb-c"><b>' + s.joined + '</b> 참가</span><span class="lvb-c"><b>' + s.ready + '</b> 준비</span><span class="lvb-c"><b>' + s.done + '</b> 완료</span>' +
+          (s.avg != null ? '<span class="lvb-c">평균 <b>' + s.avg + '</b>점</span>' : '') +
+          '<span class="lvb-c"><b>' + room.total + '</b>문제</span>' + (room.perQ ? '<span class="lvb-c">문항당 <b>' + room.perQ + '</b>초</span>' : '') +
+        '</div>' +
+        '<div class="lvb-list" id="lvbList">' + liveRankRowsHTML(room) + '</div>' +
+        '<div class="lvb-help">학생은 QR을 찍거나 주소로 들어와요 · 또는 <b>우리말 과거 시험 → 🔴 실시간 같이 풀기</b>에 방 코드를 넣어도 돼요!</div>' +
+        '<div class="lvb-btns">' + btns + '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+function openLiveBoard(roomId) {
+  var room = roomId ? liveRoomById(roomId) : (liveRoom || liveActiveRoom());
+  if (!room) { toast('열려 있는 실시간 방이 없어요.', 1800); return; }
+  liveBoardOpen = true; liveBoardRoomId = room.id;
+  openModal('<div class="lvb-wrap" id="liveBoardWrap"></div>', 'live-layer');
+  renderLiveBoardNow();
+  if (liveBoardTimer) clearInterval(liveBoardTimer);
+  liveBoardTimer = setInterval(function () {
+    var wrap = $('#liveBoardWrap');
+    if (!liveBoardOpen || !wrap || $('#modalLayer').hidden) { clearInterval(liveBoardTimer); liveBoardTimer = null; liveBoardOpen = false; return; }
+    renderLiveBoardNow();
+  }, 1000);
+}
+function renderLiveBoardNow() {
+  var wrap = $('#liveBoardWrap'); if (!wrap) return;
+  var room = liveBoardRoomId ? liveRoomById(liveBoardRoomId) : (liveRoom || liveActiveRoom());
+  if (!room) return;
+  var html = liveBoardHTML(room);
+  if (wrap.getAttribute('data-sig') !== html) { wrap.innerHTML = html; wrap.setAttribute('data-sig', html); }
+}
+function scheduleLiveBoardRender() {
+  if (!liveBoardOpen) return;
+  if (liveBoardTimer && false) {}
+  setTimeout(function () { if (liveBoardOpen) renderLiveBoardNow(); }, 40);
+}
+function scheduleLiveUiRefresh() {
+  if (liveUiTimer) return;
+  liveUiTimer = setTimeout(function () {
+    liveUiTimer = null;
+    try { if (curTab === 'teacher' || !$('#liveTeacherPanel') || !$('#liveTeacherPanel').offsetParent) renderLiveTeacherPanel(); } catch (e) {}
+    try { if (liveBoardOpen) renderLiveBoardNow(); } catch (e2) {}
+  }, 120);
+}
+
+/* ═══════════════ 학생: 방 찾기 · 대기실 · 실시간 풀이 ═══════════════ */
+function liveEntryErr(msg) {
+  ['#examLiveErr', '#mLiveErr', '#quizLiveErr'].forEach(function (sel) {
+    var el = $(sel);
+    if (el) { el.textContent = msg || ''; el.className = msg ? 'err-msg' : 'err-msg'; el.style.display = msg ? '' : 'none'; }
+  });
+}
+function liveParseInvite() {
+  try {
+    var q = new URLSearchParams(location.search || '');
+    var code = liveNormCode(q.get('live') || '');
+    if (code.length !== 6) return null;
+    var t = String(q.get('t') || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
+    var b = String(q.get('b') || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
+    return { code: code, nonce: t, broker: b };
+  } catch (e) { return null; }
+}
+function renderLiveInviteBanner() {
+  var b = $('#liveInviteBanner'); if (!b) return;
+  if (!liveInvite) liveInvite = liveParseInvite();
+  var show = !!(liveInvite && liveInvite.code && !current && !teacherUnlocked);
+  b.hidden = !show;
+  if (show) b.innerHTML = '<span class="li-ico">🔴</span><span><b>실시간 같이 풀기 방에 초대됐어요!</b><br>번호·이름을 넣고 <b>입장하기</b>를 누르면 <b>' + esc(liveInvite.code) + '</b> 대기실로 바로 들어가요.</span>';
+}
+function liveInvitePending() { return !!(liveInvite && liveInvite.code && current && !liveStudent); }
+function liveHandleInvite() {
+  if (!liveInvitePending()) return;
+  var inv = liveInvite; liveInvite = null;
+  var ml = $('#modalLayer'); if (ml && !ml.hidden) { try { closeModal(); } catch (e0) {} }
+  try { goTab('exam'); } catch (e) {}
+  liveJoinByCode(inv.code, { nonce: inv.nonce, broker: inv.broker });
+}
+function liveJoinByCode(raw, opts) {
+  opts = opts || {};
+  if (!current) { toast('먼저 번호·이름으로 입장해 주세요.', 2200); return Promise.resolve(false); }
+  if (isTeacherPreview()) { previewBlockedToast(); return Promise.resolve(false); }
+  var code = liveNormCode(raw);
+  if (code.length !== 6) { liveEntryErr('방 코드 6자리를 넣어 주세요. (예: K7M2Q9)'); toast('방 코드 6자리를 넣어 주세요.', 2000); return Promise.resolve(false); }
+  if (liveEntryBusy) return Promise.resolve(false);
+  if (S && !S.finished) { toast('진행 중인 문제를 마친 뒤에 들어와 주세요.', 2200); return Promise.resolve(false); }
+  if (liveStudent && (liveStudent.state === 'lobby' || liveStudent.state === 'exam')) { toast('이미 실시간 방에 들어가 있어요.', 1800); return Promise.resolve(false); }
+  if (records.some(function (r) { return r && r.mode === 'live' && r.examCode === code && r.studentKey === current.key; })) {
+    liveEntryErr('이 방은 이미 참여했어요. 같은 방에는 한 번만 참여할 수 있어요.');
+    toast('이미 참여한 방이에요. 선생님께 새 방 코드를 여쭤봐 주세요.', 2600);
+    return Promise.resolve(false);
+  }
+  liveEntryBusy = true;
+  liveEntryErr('');
+  ['#examLiveStatus', '#mLiveStatus', '#quizLiveStatus'].forEach(function (sel) { var el = $(sel); if (el) el.textContent = '🛰️ 방을 찾는 중…'; });
+  return liveFindRoom(code, opts).then(function (found) {
+    liveEntryBusy = false;
+    if (!found) {
+      liveEntryErr('방을 찾지 못했어요. 코드를 다시 확인하거나 선생님께 여쭤보세요.');
+      ['#examLiveStatus', '#mLiveStatus', '#quizLiveStatus'].forEach(function (sel) { var el = $(sel); if (el) el.textContent = ''; });
+      toast('방을 찾지 못했어요. 코드를 다시 확인해 주세요.', 2600);
+      return false;
+    }
+    if (found.closed) {
+      liveEntryErr('선생님이 이 방을 마감했어요. 새 방 코드를 여쭤봐 주세요.');
+      ['#examLiveStatus', '#mLiveStatus', '#quizLiveStatus'].forEach(function (sel) { var el = $(sel); if (el) el.textContent = ''; });
+      try { found.client.close(); } catch (e) {}
+      toast('이 방은 이미 마감됐어요.', 2200);
+      return false;
+    }
+    var br = found.broker, desc = found.desc;
+    liveStudent = {
+      code: code, nonce: desc.nonce, broker: br.id, brokerName: br.name,
+      roomId: code + '-' + desc.nonce, topic: liveTopic(code, desc.nonce), conn: found.client,
+      title: desc.title || '실시간 같이 풀기', mode: desc.mode || 'choice', total: Number(desc.total) || 0, perQ: Number(desc.perQ) || 0,
+      state: 'lobby', roomState: desc.state || 'lobby', ready: false, joined: 0, readyCount: 0,
+      joinedAt: Date.now(), lastMsgAt: Date.now(), connStatus: 'ready', reconnAttempts: 0,
+      joinTimer: null, reconnectTimer: null, lastRank: null, lastDone: null
+    };
+    found.client.onmessage = liveHandleStudentMessage;
+    found.client.onclose = liveStudentConnectionLost;
+    found.client.subscribe(liveStudent.topic);
+    liveStudentSendJoin();
+    liveStartStudentWatchdog();
+    liveStudent.joinTimer = setInterval(function () { if (liveStudent && liveStudent.state === 'lobby') liveStudentSendJoin(); }, LIVE_JOIN_MS);
+    liveInvite = null;
+    liveEntryErr('');
+    ['#examLiveStatus', '#mLiveStatus', '#quizLiveStatus'].forEach(function (sel) { var el = $(sel); if (el) el.textContent = ''; });
+    var ml = $('#modalLayer'); if (ml && !ml.hidden && (ml.classList.contains('live-entry-layer') || $('#mCode'))) closeModal();
+    openLiveLobbyModal();
+    return true;
+  });
+}
+function liveFindRoom(code, opts) {
+  opts = opts || {};
+  var order = LIVE_BROKERS.slice();
+  if (opts.broker) {
+    var fi = -1;
+    for (var i = 0; i < order.length; i++) if (order[i].id === opts.broker) { fi = i; break; }
+    if (fi > 0) { var pick = order.splice(fi, 1)[0]; order.unshift(pick); }
+  }
+  var idx = 0;
+  function tryNext() {
+    if (idx >= order.length) return Promise.resolve(null);
+    var br = order[idx++];
+    var client = liveMqttClient(br);
+    return client.connect(3000).then(function (r) {
+      if (!r || !r.ok) { try { client.close(); } catch (e) {} return tryNext(); }
+      return new Promise(function (resolve) {
+        var settled = false, timer = null;
+        function finish(v) { if (settled) return; settled = true; if (timer) clearTimeout(timer); resolve(v); }
+        var fTopic = liveFindTopic(code);
+        client.onmessage = function (topic, payload) {
+          if (topic !== fTopic) return;
+          var d = null; try { d = JSON.parse(payload); } catch (e) { return; }
+          if (!d || d.k !== 'room' || !d.nonce) return;
+          finish({ broker: br, client: client, desc: d });
+        };
+        client.subscribe(fTopic);
+        client.publish(fTopic, { k: 'find', from: 's', code: code, ts: Date.now() });
+        timer = setTimeout(function () { finish(null); }, 2600);
+      }).then(function (found) {
+        if (found) {
+          if (found.desc.state === 'ended') { try { found.client.close(); } catch (e) {} return { closed: true, broker: found.broker, client: found.client }; }
+          return found;
+        }
+        try { client.close(); } catch (e) {}
+        return tryNext();
+      });
+    });
+  }
+  return tryNext();
+}
+function liveStudentSendJoin() {
+  if (!liveStudent || !liveStudent.conn || !liveStudent.conn.isOpen()) return;
+  var st = current || {};
+  liveStudent.conn.publish(liveStudent.topic, {
+    k: 'join', from: 's', sk: st.key || '', name: st.name || '', num: st.num || '', grade: Number(st.grade) || 0,
+    school: normSchool(st.school || settings.school), classNum: normClassNum(st.classNum || settings.classNum), ts: Date.now()
+  });
+}
+/* 학생 연결 살아있음 감시 — 교사가 2.5초마다 보내는 상태가 9초 넘게 끊기면 끊긴 것으로 보고 다시 연결해요 */
+function liveStartStudentWatchdog() {
+  if (liveStudentWatchTimer) clearInterval(liveStudentWatchTimer);
+  liveStudentWatchTimer = setInterval(function () {
+    if (!liveStudent) { clearInterval(liveStudentWatchTimer); liveStudentWatchTimer = null; return; }
+    if (liveStudent.connStatus !== 'ready') return;
+    if (liveStudent.state === 'done' || liveStudent.roomState === 'ended') return;
+    if (!liveStudent.conn || !liveStudent.conn.isOpen()) { try { liveStudent.conn.close(); } catch (e0) {} liveStudentConnectionLost(); return; }
+    if (Date.now() - (liveStudent.lastMsgAt || 0) > 9000) {
+      try { liveStudent.conn.close(); } catch (e1) {}
+      liveStudentConnectionLost();
+    }
+  }, 2000);
+}
+function liveStudentReady() {
+  if (!liveStudent) return;
+  if (!liveStudent.conn || !liveStudent.conn.isOpen()) { toast('연결을 기다리는 중이에요. 잠시 뒤 다시 눌러 주세요.', 1800); return; }
+  liveStudent.ready = true;
+  liveStudent.conn.publish(liveStudent.topic, { k: 'ready', from: 's', sk: (current && current.key) || '', ts: Date.now() });
+  renderLiveLobby();
+}
+function openLiveLobbyModal() {
+  if (!liveStudent) return;
+  openModal('<div id="liveLobbyBody"></div>', 'live-lobby-layer');
+  renderLiveLobby();
+}
+function renderLiveLobby() {
+  var box = $('#liveLobbyBody'); if (!box || !liveStudent) return;
+  var ls = liveStudent, st = current || {};
+  var ended = ls.roomState === 'ended';
+  var connCls = ls.connStatus === 'ready' ? 'on' : 'wait';
+  var connTxt = ls.connStatus === 'ready' ? '🟢 연결됨 · ' + esc(ls.brokerName) : '🟡 연결이 끊겨 다시 연결하는 중…';
+  var meta = [];
+  if (ls.total) meta.push(ls.total + '문제');
+  meta.push(liveModeShort(ls.mode));
+  if (ls.perQ) meta.push('문항당 ' + ls.perQ + '초');
+  var body = '';
+  if (ended) {
+    body = '<div class="ll-ended">선생님이 이 방을 마감했어요.<br>다음 방에서 또 만나요!</div>';
+  } else {
+    body = '<div class="ll-wait">' + (ls.ready
+        ? '✅ <b>준비 완료!</b> 선생님이 <b>시작하기</b>를 누르면 문제가 열려요.'
+        : '준비가 되면 아래 <b>🙋 준비 완료</b>를 눌러 주세요.<br>선생님이 시작하면 우리 반 친구들과 <b>동시에</b> 풀기 시작해요!') + '</div>' +
+      '<div class="ll-counts"><span>👥 기다리는 친구 <b>' + Math.max(ls.joined || 0, 1) + '</b>명</span><span>✅ 준비 완료 <b>' + Math.max(ls.readyCount || 0, ls.ready ? 1 : 0) + '</b>명</span></div>' +
+      '<div class="ll-live-note">🔒 방이 끝나면 중계 서버에는 아무 기록도 남지 않아요. (임시 방 · 비보관)</div>';
+  }
+  box.innerHTML =
+    '<div class="ll-head"><div class="ll-head-t"><span class="live-dot"></span>🔴 실시간 같이 풀기</div><span class="live-badge ' + connCls + '">' + connTxt + (ls.connStatus !== 'ready' ? ' <button class="live-retry" type="button" data-liveact="retry-join">다시 시도</button>' : '') + '</span></div>' +
+    '<div class="ll-title">' + esc(ls.title) + '</div>' +
+    '<div class="ll-code-row"><span class="ll-code-label">방 코드</span><b class="ll-code">' + esc(ls.code) + '</b><span class="ll-meta">' + meta.join(' · ') + '</span></div>' +
+    '<div class="ll-who"><span class="ll-av">' + esc(initialOf(st.name || '')) + '</span><div><b>' + esc(st.name || '') + (st.num ? ' · ' + esc(st.num) + '번' : '') + '</b><small>' + esc(gradeLabel(st.grade)) + ' · 이 이름으로 참가해요</small></div></div>' +
+    '<div class="ll-body">' + body + '</div>' +
+    '<div class="ll-btns">' +
+      (ended ? '<button class="btn ghost" type="button" data-liveact="leave">나가기</button>'
+        : '<button class="btn primary big ll-ready' + (ls.ready ? ' is-ready' : '') + '" type="button" data-liveact="ready"' + (ls.ready ? ' disabled' : '') + '>' + (ls.ready ? '✅ 준비 완료 — 선생님을 기다리는 중' : '🙋 준비 완료!') + '</button>' +
+          '<button class="btn ghost" type="button" data-liveact="leave">나가기</button>') +
+    '</div>';
+}
+function liveHandleStudentMessage(topic, payload) {
+  if (!liveStudent || topic !== liveStudent.topic) return;
+  var d = null; try { d = JSON.parse(payload); } catch (e) { return; }
+  if (!d || typeof d !== 'object') return;
+  liveStudent.lastMsgAt = Date.now();
+  if (d.k === 'state') {
+    if (d.from !== 't') return;
+    liveStudent.roomState = d.state || liveStudent.roomState;
+    liveStudent.joined = Number(d.joined) || liveStudent.joined;
+    liveStudent.readyCount = Number(d.ready) || 0;
+    if (d.title) liveStudent.title = d.title;
+    if (liveStudent.state === 'lobby') { if (d.state === 'ended') liveStudent.roomState = 'ended'; renderLiveLobby(); }
+    if (d.state === 'ended' && liveStudent.state === 'exam' && S && S.kind === 'live' && !S.finished) finishSession(true);
+    return;
+  }
+  if (d.from !== 't') return;
+  if (d.k === 'start') {
+    if (liveStudent.state === 'lobby' && Array.isArray(d.items) && d.items.length) liveStudentStartExam(d);
+    return;
+  }
+  if (d.k === 'end') {
+    if (liveStudent.state === 'exam' && S && S.kind === 'live' && !S.finished) finishSession(true);
+    else if (liveStudent.state === 'lobby') { liveStudent.roomState = 'ended'; renderLiveLobby(); }
+    return;
+  }
+  if (d.k === 'final') {
+    if (Array.isArray(d.rows)) liveApplyFinalRank(d.rows);
+    return;
+  }
+}
+function liveStudentStartExam(d) {
+  if (!current || !liveStudent || liveStudent.state !== 'lobby') return;
+  var items = (d.items || []).filter(function (it) { return it && it.id && it.correct != null && it.sentence; });
+  if (!items.length) { toast('문제를 받지 못했어요. 선생님께 다시 여쭤봐 주세요.', 2400); return; }
+  liveStudent.state = 'exam';
+  liveStudent.title = d.title || liveStudent.title;
+  liveStudent.mode = d.mode || liveStudent.mode;
+  liveStudent.perQ = Number(d.perQ) || 0;
+  if (liveStudent.joinTimer) { clearInterval(liveStudent.joinTimer); liveStudent.joinTimer = null; }
+  var ml = $('#modalLayer');
+  if (ml && !ml.hidden && ml.classList.contains('live-lobby-layer')) closeModal();
+  openSession({
+    kind: 'live', mode: d.mode || 'choice', qmodes: d.qmodes || null, items: items,
+    title: d.title || liveStudent.title || '실시간 같이 풀기', student: current,
+    code: liveStudent.code, exam: { title: d.title || liveStudent.title || '실시간 같이 풀기', mode: d.mode || 'choice' },
+    perQSec: Number(d.perQ) || 0, fixedOrder: true,
+    live: { roomId: liveStudent.roomId, code: liveStudent.code, nonce: liveStudent.nonce }
+  });
+  liveSendProgress();
+  liveUpdateExamConnPill();
+}
+function liveSendProgress() {
+  if (!liveStudent || liveStudent.state !== 'exam' || !liveStudent.conn || !liveStudent.conn.isOpen()) return;
+  if (!S || S.kind !== 'live' || !S.student) return;
+  var done = 0, correct = 0;
+  for (var i = 0; i < S.qs.length; i++) { var a = S.answers[i]; if (a) { done++; if (a.correct) correct++; } }
+  liveStudent.conn.publish(liveStudent.topic, { k: 'prog', from: 's', sk: S.student.key, done: done, correct: correct, total: S.qs.length, ts: Date.now() });
+}
+function liveStudentDone(rec, result) {
+  if (!liveStudent) return;
+  liveStudent.state = 'done';
+  if (liveStudent.joinTimer) { clearInterval(liveStudent.joinTimer); liveStudent.joinTimer = null; }
+  var ans = [];
+  if (S && S.qs) ans = S.qs.map(function (q, i) { var a = S.answers[i]; return [q.item.id, a && a.correct ? 1 : 0]; });
+  var payload = {
+    k: 'done', from: 's', sk: rec.studentKey, name: rec.name, num: rec.num || '', grade: rec.grade,
+    school: rec.school, classNum: rec.classNum, correct: rec.correct, total: rec.total, score: rec.score,
+    hints: rec.hints || 0, wrongWords: rec.wrongWords || [], itemIds: rec.itemIds || [], ans: ans,
+    timeUsedSec: S ? Math.max(0, Math.round((Date.now() - S.startedAt) / 1000)) : 0,
+    timedOut: !!(result && result.timedOut), finishedAt: rec.date, ts: Date.now()
+  };
+  liveStudent.lastDone = payload;
+  if (liveStudent.conn && liveStudent.conn.isOpen()) liveStudent.conn.publish(liveStudent.topic, payload);
+}
+function liveApplyFinalRank(rows) {
+  if (!current) return;
+  var rank = 0, me = null;
+  for (var i = 0; i < rows.length; i++) if (rows[i] && rows[i].sk === current.key) { rank = i + 1; me = rows[i]; break; }
+  if (!rank || !me) return;
+  if (liveStudent) liveStudent.lastRank = { rank: rank, of: rows.length, score: Number(me.score) || 0 };
+  var el = $('#liveRankLine');
+  if (el) el.innerHTML = '🏆 우리 반 순위 <b>' + rank + '등</b> / ' + rows.length + '명 · ' + (Number(me.score) || 0) + '점';
+}
+function liveStudentConnectionLost() {
+  if (!liveStudent) return;
+  liveStudent.connStatus = 'reconnecting';
+  try { renderLiveLobby(); } catch (e) {}
+  liveUpdateExamConnPill();
+  scheduleLiveStudentReconnect();
+}
+function scheduleLiveStudentReconnect() {
+  if (!liveStudent || liveStudent.reconnectTimer) return;
+  liveStudent.reconnAttempts = Math.min(8, (liveStudent.reconnAttempts || 0) + 1);
+  var delay = Math.min(8000, 1200 * liveStudent.reconnAttempts);
+  liveStudent.reconnectTimer = setTimeout(function () {
+    if (!liveStudent) return;
+    liveStudent.reconnectTimer = null;
+    var ls = liveStudent;
+    ls.conn.connect(3500).then(function (r) {
+      if (!liveStudent || liveStudent !== ls) return;
+      if (r && r.ok) {
+        ls.connStatus = 'ready'; ls.reconnAttempts = 0;
+        ls.conn.onmessage = liveHandleStudentMessage;
+        ls.conn.onclose = liveStudentConnectionLost;
+        ls.conn.subscribe(ls.topic);
+        liveStudentSendJoin();
+        if (ls.state === 'exam' && S && S.kind === 'live' && !S.finished) liveSendProgress();
+        if (ls.lastDone) ls.conn.publish(ls.topic, ls.lastDone);
+        try { renderLiveLobby(); } catch (e1) {}
+        liveUpdateExamConnPill();
+      } else {
+        ls.connStatus = 'reconnecting';
+        try { renderLiveLobby(); } catch (e2) {}
+        liveUpdateExamConnPill();
+        scheduleLiveStudentReconnect();
+      }
+    });
+  }, delay);
+}
+function liveStudentRetryNow() {
+  if (!liveStudent) return;
+  if (liveStudent.reconnectTimer) { clearTimeout(liveStudent.reconnectTimer); liveStudent.reconnectTimer = null; }
+  if (liveStudent.connStatus === 'ready' && liveStudent.conn && liveStudent.conn.isOpen()) return;
+  liveStudent.reconnAttempts = 0;
+  scheduleLiveStudentReconnect();
+}
+function liveStudentLeave(manual) {
+  var ls = liveStudent; if (!ls) return;
+  if (liveStudentWatchTimer) { clearInterval(liveStudentWatchTimer); liveStudentWatchTimer = null; }
+  if (ls.joinTimer) { clearInterval(ls.joinTimer); ls.joinTimer = null; }
+  if (ls.reconnectTimer) { clearTimeout(ls.reconnectTimer); ls.reconnectTimer = null; }
+  try {
+    if (ls.conn && ls.conn.isOpen() && ls.state !== 'done') ls.conn.publish(ls.topic, { k: 'leave', from: 's', sk: (current && current.key) || '', ts: Date.now() });
+  } catch (e) {}
+  try { if (ls.conn) ls.conn.close(); } catch (e2) {}
+  liveStudent = null;
+  var ml = $('#modalLayer');
+  if (ml && !ml.hidden && ml.classList.contains('live-lobby-layer')) closeModal();
+  if (manual) toast('실시간 방에서 나왔어요.', 1600);
+}
+function liveUpdateExamConnPill() {
+  var el = $('#examLiveConn'); if (!el) return;
+  if (!liveStudent) { el.textContent = '⚪ 실시간 연결 없음'; el.className = 'live-conn-pill off'; return; }
+  if (liveStudent.connStatus === 'ready' && liveStudent.conn && liveStudent.conn.isOpen()) { el.textContent = '🟢 실시간 연결됨'; el.className = 'live-conn-pill on'; }
+  else { el.textContent = '🟡 재연결 중…'; el.className = 'live-conn-pill wait'; }
+}
+
+/* ── 실시간 방 결과: 이번 판 · 엑셀 · 구글 시트로 이어 주기 ── */
+function buildLiveRound(room) {
+  if (!room || !Array.isArray(room.results) || !room.results.length) return null;
+  var exLike = { code: room.code, title: room.title };
+  var entries = room.results.map(function (r) { return roundEntryFromExamResult(r, exLike); });
+  entries.sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.name).localeCompare(String(b.name)); });
+  var latest = '', earliest = '';
+  entries.forEach(function (e) {
+    if (String(e.date || '') > latest) latest = String(e.date || '');
+    if (!earliest || String(e.date || '') < earliest) earliest = String(e.date || '');
+  });
+  var summary = summarizeRoundEntries(entries);
+  var first = entries[0] || {};
+  return {
+    id: 'live:' + room.id, kind: 'live', examCode: room.code, title: room.title,
+    at: room.endedAt || latest || nowIso(), startedAt: room.startedAt || room.createdAt || earliest || nowIso(),
+    school: normSchool(first.school || room.school || settings.school), grade: Number(room.grade) || Number(first.grade) || 0, classNum: normClassNum(first.classNum || room.classNum),
+    entries: entries.slice(0, ROUND_MAX_ENTRIES), summary: summary
+  };
+}
+function openLiveResultsModal(roomId) {
+  var room = liveRoomById(roomId); if (!room) { toast('방 기록을 찾을 수 없어요.', 1800); return; }
+  var round = buildLiveRound(room); if (!round) { toast('저장할 결과가 없어요.', 1800); return; }
+  openModal(modalHead('📋 ' + room.title + ' · 실시간 같이 풀기 결과') +
+    '<div class="modal-body" id="liveResultsBody"></div>' +
+    '<div class="modal-actions exam-save-actions"><button class="btn primary" type="button" id="lrXlsx">📊 엑셀</button>' +
+    '<button class="btn teal" type="button" id="lrJson">💾 JSON</button>' +
+    '<button class="btn ghost" type="button" id="lrMd">📝 MD</button>' +
+    '<button class="btn" type="button" id="lrGsheet">📗 시트에 저장</button>' +
+    '<button class="btn ghost" type="button" data-liveact="board" data-liveid="' + esc(room.id) + '">📺 점수판 다시 보기</button>' +
+    '<button class="btn ghost" type="button" data-act="close">닫기</button></div>');
+  var body = $('#liveResultsBody');
+  var s = round.summary || {};
+  var rlist = round.entries.slice().sort(function (a, b) { return (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.name).localeCompare(String(b.name)); });
+  body.innerHTML = '<p class="muted"><b>' + rlist.length + '명 참여</b> · 평균 <b>' + (s.avg || 0) + '점</b> · 방 코드 ' + esc(room.code) + ' · ' + esc(liveModeShort(room.mode)) + (room.perQ ? ' · 문항당 ' + room.perQ + '초' : '') + '</p>' +
+    '<div class="result-table">' + rlist.map(function (r, i) {
+      var ww = r.wrongWords || [];
+      return '<div class="er-row"><div class="er-main">' +
+        '<div class="er-name"><span class="pill">' + (i + 1) + '등</span> ' + esc(r.name) + (r.num ? ' <span class="pill">' + esc(r.num) + '번</span>' : '') + ' <span class="pill grade-pill">' + gradeLabel(r.grade) + '</span>' + (r.timedOut ? ' <span class="pill">⏰ 시간 초과</span>' : '') + '</div>' +
+        '<div class="er-meta">' + esc(fmtDateTime(r.date)) + (r.timeUsedSec ? ' · ' + fmtClock(r.timeUsedSec) + ' 소요' : '') + (r.hints ? ' · 힌트 ' + r.hints + '회' : '') + '</div>' +
+        (ww.length ? '<div class="rec-wrong" style="margin-top:4px">' + ww.map(function (w) { return '<span class="wchip"><b>' + esc(w.word) + '</b>' + (w.given ? ' ← ' + esc(w.given) : '') + '</span>'; }).join('') + '</div>' : '') +
+        '</div><div class="er-score">' + r.correct + '/' + r.total + '<span style="font-size:12px;color:var(--quiet)"> · ' + r.score + '점</span></div></div>';
+    }).join('') + '</div>';
+  var rr = function () { return buildLiveRound(liveRoomById(roomId)); };
+  $('#lrXlsx').onclick = function () { var x = rr(); if (x) exportRoundXlsx(x); };
+  $('#lrJson').onclick = function () { var x = rr(); if (x) exportRoundJson(x); };
+  $('#lrMd').onclick = function () { var x = rr(); if (x) exportRoundMd(x); };
+  $('#lrGsheet').onclick = function () { var x = rr(); if (x) gsheetSendRound(x, { btn: $('#lrGsheet'), fromExam: true }); };
+}
+
+/* ── 실시간 공통 동작(버튼 위임) ── */
+function liveOnAct(act, el) {
+  if (!act) return;
+  var id = el ? el.getAttribute('data-liveid') : '';
+  if (act === 'open') { liveCreateFromPanel(); return; }
+  if (act === 'ready') { liveStudentReady(); return; }
+  if (act === 'retry-join') { liveStudentRetryNow(); return; }
+  if (act === 'leave') { liveStudentLeave(true); return; }
+  if (act === 'start') { liveStartRoom(); return; }
+  if (act === 'end') {
+    var fromBoard = !!(el && el.closest && el.closest('#liveBoardWrap'));
+    var room = liveRoom || liveActiveRoom(); if (!room) return;
+    uiConfirm('방을 마감하고 결과를 확정할까요?', '아직 풀지 않은 학생은 지금까지 푼 문제로 채점돼요. 결과는 기록 · 엑셀 · 구글 시트에 저장돼요.', '마감·결과 확정', function () {
+      liveEndRoom();
+      if (fromBoard) openLiveBoard(room.id);
+    }, '계속 풀기');
+    return;
+  }
+  if (act === 'closeboard') { closeLiveBoard(); return; }
+  if (act === 'closeroom') { liveCloseRoom(); return; }
+  if (act === 'retry') { liveTeacherReconnectNow(); return; }
+  if (act === 'copyurl') {
+    var rm = liveRoom || liveActiveRoom() || liveRoomById(id);
+    if (!rm) return;
+    copyTextClipboard(liveInviteUrl(rm), '📋 실시간 같이 풀기 입장 주소를 복사했어요. (방 코드 ' + rm.code + ')', '📋 입장 주소', '아래 주소를 길게 눌러 전체 선택한 뒤 복사하세요.');
+    return;
+  }
+  if (act === 'board') {
+    var rb = id ? liveRoomById(id) : (liveRoom || liveActiveRoom());
+    if (!rb) return;
+    openLiveBoard(rb.id);
+    return;
+  }
+  if (act === 'hist-results') { openLiveResultsModal(id); return; }
+  if (act === 'hist-xlsx') { var rh = liveRoomById(id); var rhRound = rh ? buildLiveRound(rh) : null; if (rhRound) exportRoundXlsx(rhRound); return; }
+  if (act === 'hist-board') { openLiveBoard(id); return; }
+}
+
 /* ═══════════════ 시작 ═══════════════ */
 function init() {
   $('#heroImg').src = IMG.explainCut;
@@ -14456,7 +16170,7 @@ function init() {
 
   /* v10.5-off: 서버 없음 — 주기적인 서버 확인(폴링) 없이 이 기기에 저장된 기록만 사용해요. */
   if (teacherUrlParamWanted()) { showShell('teacher'); }
-  else if (current) { seedPointsBaseline(current.key); applyStudentGradeFilter(current); showShell('status'); }
+  else if (current) { seedPointsBaseline(current.key); applyStudentGradeFilter(current); showShell('status'); liveInvite = liveParseInvite(); if (liveInvitePending()) setTimeout(liveHandleInvite, 80); }
   else showStart();
   updateOutboxBadge();
 }
